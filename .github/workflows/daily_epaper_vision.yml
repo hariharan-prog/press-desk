@@ -1,0 +1,111 @@
+name: Daily ePaper Gemini Vision (Parallel Matrix)
+
+on:
+  workflow_run:
+    workflows: ["Daily ePaper Harvester"]
+    types:
+      - completed
+  schedule:
+    # 08:00 AM IST (02:30 UTC) morning print editions
+    - cron: "30 2 * * *"
+    # 01:00 PM IST (07:30 UTC) catch-up for late regional uploads
+    - cron: "30 7 * * *"
+  workflow_dispatch:
+    inputs:
+      max_pages:
+        description: "Main news pages per PDF (default 5 skips front ad jackets)"
+        required: false
+        default: "5"
+        type: string
+      max_papers:
+        description: "Optional cap per language (0 = all papers in each language)"
+        required: false
+        default: "0"
+        type: string
+      dispatch_emails:
+        description: "Trigger subscriber email digests after all languages finish"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: epaper-gemini-vision
+  cancel-in-progress: false
+
+jobs:
+  vision_by_language:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        language:
+          - English
+          - Tamil
+          - Telugu
+          - Malayalam
+          - Kannada
+          - Hindi
+          - Marathi
+          - Bengali
+          - Gujarati
+          - Punjabi
+          - Odia
+          - Assamese
+          - Urdu
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install lightweight Vision PDF dependencies
+        run: pip install pymupdf requests beautifulsoup4 gdown python-dotenv
+
+      - name: Run Gemini Vision for ${{ matrix.language }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          HARVEST_SYNC_TOKEN: ${{ secrets.HARVEST_SYNC_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: "gemini-3-flash-preview"
+          PRESSDESK_SITE_URL: ${{ secrets.PRESSDESK_SITE_URL }}
+        run: |
+          MAX_PAGES="${{ github.event.inputs.max_pages }}"
+          MAX_PAGES="${MAX_PAGES:-5}"
+          ARGS="--language ${{ matrix.language }} --max-pages $MAX_PAGES --dpi 160 --workers 1 --keep-days 2"
+          if [ -n "${{ github.event.inputs.max_papers }}" ] && [ "${{ github.event.inputs.max_papers }}" != "0" ]; then
+            ARGS="$ARGS --max-papers ${{ github.event.inputs.max_papers }}"
+          fi
+          python pipeline/vision_processor.py $ARGS
+
+  notify_subscribers:
+    needs: vision_by_language
+    if: ${{ always() && (github.event_name == 'workflow_run' || github.event_name == 'schedule' || github.event.inputs.dispatch_emails == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger email digest dispatch
+        env:
+          HARVEST_SYNC_TOKEN: ${{ secrets.HARVEST_SYNC_TOKEN }}
+          PRESSDESK_SITE_URL: ${{ secrets.PRESSDESK_SITE_URL }}
+        run: |
+          SITE="${PRESSDESK_SITE_URL:-https://pressdesk-epaper.vercel.app}"
+          if [ -n "$HARVEST_SYNC_TOKEN" ]; then
+            curl -sfS -X POST "$SITE/api/smart-news/dispatch-all" \
+              -H "Authorization: Bearer $HARVEST_SYNC_TOKEN" \
+              -H "Content-Type: application/json" \
+              -d '{}' || echo "Dispatch returned non-2xx (non-fatal)"
+          else
+            echo "HARVEST_SYNC_TOKEN not set; skipping email dispatch."
+          fi
