@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import difflib
 import hashlib
+import json
 import logging
 import os
 import re
@@ -498,42 +499,145 @@ def deduplicate_articles(articles: list[dict[str, Any]]) -> list[dict[str, Any]]
     return kept
 
 
+_TRANSLATOR_LOCK = threading.Lock()
+_DEEP_TRANSLATOR_FAILS = 0
+_DEEP_TRANSLATOR_DISABLED_UNTIL = 0.0
+_GEMINI_DISABLED_UNTIL = 0.0
+
+
+def _translate_via_gemini(items: list[str], source_lang: str) -> list[str] | None:
+    """Translate a batch of strings via Gemini REST API when GEMINI_API_KEY is configured."""
+    global _GEMINI_DISABLED_UNTIL
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key or not items:
+        return None
+
+    with _TRANSLATOR_LOCK:
+        if time.monotonic() < _GEMINI_DISABLED_UNTIL:
+            return None
+
+    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    prompt = (
+        f"Translate each string in the following JSON array from {source_lang} into clear, "
+        "accurate English news prose. Preserve all proper nouns, numbers, dates, locations, "
+        "and quotes. Return ONLY a JSON array of translated strings with the exact same length "
+        "and order as the input array.\n\n"
+        f"{json.dumps(items, ensure_ascii=False)}"
+    )
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": 0.1,
+            "responseMimeType": "application/json",
+        },
+    }
+
+    for attempt in range(1, 3):
+        try:
+            resp = requests.post(
+                url,
+                params={"key": api_key},
+                json=payload,
+                timeout=60,
+            )
+            if resp.status_code in (401, 403):
+                LOG.warning("Gemini API returned HTTP %d — disabling Gemini for this run.", resp.status_code)
+                with _TRANSLATOR_LOCK:
+                    _GEMINI_DISABLED_UNTIL = time.monotonic() + 3600
+                return None
+            if resp.status_code == 429:
+                wait = 2.0 * attempt
+                LOG.warning("Gemini rate limit (429) — retrying in %.1fs (%d/2).", wait, attempt)
+                time.sleep(wait)
+                continue
+            resp.raise_for_status()
+            data = resp.json()
+            candidates = data.get("candidates") or []
+            if not candidates:
+                return None
+            raw_text = (
+                candidates[0].get("content", {}).get("parts", [{}])[0].get("text", "").strip()
+            )
+            if raw_text.startswith("```"):
+                raw_text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text, flags=re.IGNORECASE).strip()
+            parsed = json.loads(raw_text)
+            if isinstance(parsed, list) and len(parsed) == len(items):
+                return [str(x).strip() if x is not None else items[i] for i, x in enumerate(parsed)]
+            LOG.warning(
+                "Gemini returned mismatched batch length (%s vs %d) — falling back.",
+                len(parsed) if isinstance(parsed, list) else type(parsed).__name__,
+                len(items),
+            )
+            return None
+        except Exception as exc:  # noqa: BLE001
+            LOG.warning("Gemini translation attempt %d/2 failed: %s", attempt, exc)
+            if attempt < 2:
+                time.sleep(1.5)
+    return None
+
+
 def translate_batch_to_english(texts: list[str], source_lang: str) -> list[str]:
-    """Batch-translate strings via free deep-translator with retries & backoff."""
+    """Batch-translate strings via Gemini REST API (if configured) or deep-translator with circuit breaker."""
+    global _DEEP_TRANSLATOR_FAILS, _DEEP_TRANSLATOR_DISABLED_UNTIL
     src_code = TRANSLATOR_LANG_MAP.get(source_lang, "auto")
     if src_code == "en" or not texts:
         return texts
 
-    from deep_translator import GoogleTranslator
-
-    translator = GoogleTranslator(source=src_code, target="en")
     out: list[str] = []
     sep = "\n<<<SN_SEP>>>\n"
-
     batch: list[str] = []
     batch_len = 0
 
     def flush(items: list[str]) -> None:
+        global _DEEP_TRANSLATOR_FAILS, _DEEP_TRANSLATOR_DISABLED_UNTIL
         if not items:
             return
+
+        # 1. Preferred on cloud runners: Gemini REST API (no scraping IP blocks)
+        gemini_out = _translate_via_gemini(items, source_lang)
+        if gemini_out is not None:
+            out.extend(gemini_out)
+            time.sleep(0.25)
+            return
+
+        # 2. Free fallback: deep-translator with fail-fast circuit breaker
+        with _TRANSLATOR_LOCK:
+            if time.monotonic() < _DEEP_TRANSLATOR_DISABLED_UNTIL:
+                out.extend(items)
+                return
+
+        from deep_translator import GoogleTranslator
+
+        translator = GoogleTranslator(source=src_code, target="en")
         joined = sep.join(items)
-        for attempt in range(1, MAX_RETRIES + 1):
+        for attempt in range(1, 3):
             try:
                 translated = translator.translate(joined) or joined
                 parts = translated.split("<<<SN_SEP>>>")
+                with _TRANSLATOR_LOCK:
+                    _DEEP_TRANSLATOR_FAILS = 0
                 if len(parts) == len(items):
                     out.extend([p.strip() for p in parts])
-                    time.sleep(0.35)
+                    time.sleep(0.3)
                     return
-                # Fallback to per-item translation if separator was altered
                 for item in items:
                     out.append((translator.translate(item[:4500]) or item).strip())
-                    time.sleep(0.25)
+                    time.sleep(0.2)
                 return
             except Exception as exc:  # noqa: BLE001
-                wait = 1.5 * (2 ** (attempt - 1))
-                LOG.warning("Translation retry %d/%d (%s) — sleeping %.1fs", attempt, MAX_RETRIES, exc, wait)
+                wait = 1.0 * attempt
+                LOG.warning("Translation retry %d/2 (%s) — sleeping %.1fs", attempt, exc, wait)
                 time.sleep(wait)
+
+        with _TRANSLATOR_LOCK:
+            _DEEP_TRANSLATOR_FAILS += 1
+            if _DEEP_TRANSLATOR_FAILS >= 3:
+                _DEEP_TRANSLATOR_DISABLED_UNTIL = time.monotonic() + 600
+                LOG.warning(
+                    "deep-translator failed %d batches in a row — circuit breaker open for 10 min (skipping blocked retries).",
+                    _DEEP_TRANSLATOR_FAILS,
+                )
         out.extend(items)
 
     for text in texts:
@@ -816,7 +920,10 @@ def main() -> int:
 
     LOG.info("Starting pipeline for %d ePaper(s) | date=%s | dpi=%d | workers=%d", len(papers), args.date, args.dpi, args.workers)
     state = load_state()
-    all_rows: list[dict[str, Any]] = []
+    total_extracted = 0
+    total_upserted = 0
+    last_row: dict[str, Any] | None = None
+    sync_lock = threading.Lock()
 
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
         futures = {
@@ -834,20 +941,40 @@ def main() -> int:
             for paper in papers
         }
         for future in as_completed(futures):
-            rows = future.result()
-            all_rows.extend(rows)
+            paper = futures[future]
+            try:
+                rows = future.result()
+            except Exception as exc:  # noqa: BLE001
+                LOG.error("[%s] Unhandled paper error: %s", paper.get("name"), exc)
+                continue
+            if not rows or args.dry_run:
+                continue
+            total_extracted += len(rows)
+            last_row = rows[-1]
+            # Incremental sync after EVERY paper so progress is never lost
+            with sync_lock:
+                try:
+                    summary = upsert_articles_to_supabase(rows, keep_days=0)
+                    if summary:
+                        total_upserted += int(summary.get("upserted") or 0)
+                        LOG.info("[%s] Synced %d article(s) to Supabase (total=%d).", paper.get("name"), len(rows), total_upserted)
+                except Exception as exc:  # noqa: BLE001
+                    LOG.error("[%s] Supabase incremental sync failed: %s", paper.get("name"), exc)
 
     if args.dry_run:
         LOG.info("Dry run finished for %d ePaper(s).", len(papers))
         return 0
 
-    LOG.info("Total extracted articles ready for Supabase: %d", len(all_rows))
-    if all_rows:
-        summary = upsert_articles_to_supabase(all_rows, keep_days=args.keep_days)
-        LOG.info("Supabase sync summary: %s", summary)
+    LOG.info("Total extracted=%d | total upserted=%d", total_extracted, total_upserted)
+    if last_row is not None and args.keep_days > 0:
+        try:
+            prune_summary = upsert_articles_to_supabase([last_row], keep_days=args.keep_days)
+            LOG.info("Supabase retention prune summary: %s", prune_summary)
+        except Exception as exc:  # noqa: BLE001
+            LOG.warning("Supabase retention prune failed: %s", exc)
 
     auto_dispatch = args.dispatch_emails or os.getenv("AUTO_DISPATCH_EMAILS", "").lower() in ("1", "true", "yes")
-    if auto_dispatch and all_rows:
+    if auto_dispatch and total_upserted > 0:
         try:
             trigger_email_dispatch()
         except Exception as exc:  # noqa: BLE001

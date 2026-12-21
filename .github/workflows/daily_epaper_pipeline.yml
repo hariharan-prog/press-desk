@@ -84,6 +84,7 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
           HARVEST_SYNC_TOKEN: ${{ secrets.HARVEST_SYNC_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PRESSDESK_SITE_URL: ${{ secrets.PRESSDESK_SITE_URL }}
           PIPELINE_DPI: "250"
           PIPELINE_MAX_WORKERS: "2"
