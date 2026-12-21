@@ -244,3 +244,73 @@ export async function sendSmartNewsEmails(
     };
   }
 }
+
+export async function sendSingleArticleEmail(
+  preferences: SmartNewsPreferences,
+  article: SmartNewsArticle
+): Promise<
+  | { ok: true; messageId: string }
+  | { ok: false; configured: boolean; error: string }
+> {
+  const smtp = getSmtpConfig();
+  if (!smtp) {
+    return {
+      ok: false,
+      configured: false,
+      error: "Email delivery is not configured yet. Set SMTP_HOST, SMTP_USER, and SMTP_PASS environment variables.",
+    };
+  }
+
+  const transporter = nodemailer.createTransport({
+    host: smtp.host,
+    port: smtp.port,
+    secure: smtp.secure,
+    auth: {
+      user: smtp.user,
+      pass: smtp.pass,
+    },
+  });
+
+  const subtitle = `${article.category} · ${article.paperName} (${article.language}, Page ${article.pageNumber}) · ${article.editionDate}`;
+  const footer = "Shared individually from PressDesk Smart News";
+
+  const bodyHtml = `
+    <tr>
+      <td style="padding:18px 0;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#b9382c;margin-bottom:8px;">
+          ${escapeHtml(article.category)} &middot; ${escapeHtml(article.paperName)} (${escapeHtml(article.language)}, p.${article.pageNumber})
+        </div>
+        <div style="font-family:Georgia,serif;font-size:21px;font-weight:700;line-height:1.35;color:#141b24;margin-bottom:8px;">
+          ${escapeHtml(article.headlineEn)}
+        </div>
+        ${
+          article.originalHeadline && article.originalHeadline !== article.headlineEn
+            ? `<div style="font-size:12px;color:#6c7582;font-style:italic;margin-bottom:10px;">${escapeHtml(article.originalHeadline)}</div>`
+            : ""
+        }
+        <div style="font-size:14px;line-height:1.6;color:#141b24;background:#f6f3ed;border:1px solid #e5dfd3;border-radius:10px;padding:12px 14px;margin-bottom:14px;">
+          <strong>Summary:</strong> ${escapeHtml(article.summaryEn)}
+        </div>
+        <div style="font-size:14px;line-height:1.65;color:#3d4652;white-space:pre-line;">
+          ${escapeHtml(article.fullTextEn || article.summaryEn)}
+        </div>
+      </td>
+    </tr>`;
+
+  try {
+    const info = await transporter.sendMail({
+      from: smtp.from,
+      to: preferences.email,
+      subject: `[${article.category}] ${article.headlineEn}`,
+      text: buildTextBody(article.headlineEn, subtitle, [article]),
+      html: wrapEmailLayout(article.headlineEn, subtitle, footer, bodyHtml),
+    });
+    return { ok: true, messageId: info.messageId };
+  } catch (err) {
+    return {
+      ok: false,
+      configured: true,
+      error: err instanceof Error ? err.message : "Failed to send article email.",
+    };
+  }
+}

@@ -69,6 +69,8 @@ export default function SmartNewsHomePage() {
   const [activeArticle, setActiveArticle] = useState<SmartNewsArticle | null>(null);
 
   const [sendingEmail, setSendingEmail] = useState(false);
+  const [sendingArticleId, setSendingArticleId] = useState<string | null>(null);
+  const [sentArticleIds, setSentArticleIds] = useState<string[]>([]);
   const [emailStatus, setEmailStatus] = useState<{
     type: "success" | "error";
     text: string;
@@ -115,7 +117,7 @@ export default function SmartNewsHomePage() {
     });
   };
 
-  const handleSendEmailDigest = async (mode: "digest" | "separate" | "both") => {
+  const handleSendEmailDigest = async () => {
     if (!preferences) return;
     setEmailStatus(null);
     setSendingEmail(true);
@@ -123,13 +125,11 @@ export default function SmartNewsHomePage() {
       const res = await fetch("/api/smart-news/send-email", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId: preferences.userId, mode }),
+        body: JSON.stringify({ userId: preferences.userId, mode: "digest" }),
       });
       const data = (await res.json()) as {
         ok?: boolean;
         sentTo?: string;
-        emailsSent?: number;
-        sentCategories?: string[];
         sentCount?: number;
         error?: string;
       };
@@ -140,15 +140,9 @@ export default function SmartNewsHomePage() {
         });
         return;
       }
-      const modeLabel =
-        mode === "digest"
-          ? "entire digest"
-          : mode === "separate"
-          ? `separate emails (${data.sentCategories?.join(", ") || "categories"})`
-          : "entire digest + separate category emails";
       setEmailStatus({
         type: "success",
-        text: `Sent ${data.emailsSent ?? 1} email(s) [${modeLabel}] covering ${data.sentCount ?? 0} stories to ${data.sentTo ?? preferences.email}.`,
+        text: `Sent entire digest (${data.sentCount ?? 0} stories) to ${data.sentTo ?? preferences.email}.`,
       });
     } catch {
       setEmailStatus({
@@ -157,6 +151,45 @@ export default function SmartNewsHomePage() {
       });
     } finally {
       setSendingEmail(false);
+    }
+  };
+
+  const handleSendSingleArticle = async (article: SmartNewsArticle) => {
+    if (!preferences) return;
+    setEmailStatus(null);
+    setSendingArticleId(article.id);
+    try {
+      const res = await fetch("/api/smart-news/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId: preferences.userId, articleId: article.id }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        sentTo?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setEmailStatus({
+          type: "error",
+          text: data.error ?? "Could not send this story.",
+        });
+        return;
+      }
+      setSentArticleIds((prev) =>
+        prev.includes(article.id) ? prev : [...prev, article.id]
+      );
+      setEmailStatus({
+        type: "success",
+        text: `Sent "${article.headlineEn.slice(0, 60)}${article.headlineEn.length > 60 ? "…" : ""}" to ${data.sentTo ?? preferences.email}.`,
+      });
+    } catch {
+      setEmailStatus({
+        type: "error",
+        text: "Network error while sending this story.",
+      });
+    } finally {
+      setSendingArticleId(null);
     }
   };
 
@@ -259,7 +292,7 @@ export default function SmartNewsHomePage() {
                       <FileText className="h-3 w-3" />
                       {(feed?.source === "supabase" || feed?.source === "ocr") && feed.pipeline
                         ? `Live OCR: ${feed.totalPapers} papers · ${feed.totalAvailableArticles} stories (${feed.pipeline.targetDpi} DPI)`
-                        : "Sample Preview Feed — Run bot/ocr_translator.py with GEMINI_API_KEY to load all 51 papers"}
+                        : "Sample Preview Feed — Run Daily ePaper OCR & Translation Pipeline to load live papers"}
                     </span>
                     <span className="text-[11px] text-[var(--ink-secondary)]">
                       {visibleArticles.length} stories matched
@@ -277,39 +310,19 @@ export default function SmartNewsHomePage() {
 
                 <div className="flex flex-wrap items-center gap-2">
                   {emailEnabled && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => void handleSendEmailDigest("digest")}
-                        disabled={sendingEmail}
-                        className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-[var(--ink-border)] bg-[var(--paper-bg)] px-3.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)] disabled:opacity-60"
-                      >
+                    <button
+                      type="button"
+                      onClick={() => void handleSendEmailDigest()}
+                      disabled={sendingEmail}
+                      className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-[#14202e] px-4 text-xs font-semibold text-[#f6f3ed] hover:bg-[#1e3a5f] disabled:opacity-60 dark:bg-[#5b93d6] dark:text-[#0f141b]"
+                    >
+                      {sendingEmail ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
                         <Mail className="h-3.5 w-3.5" />
-                        Entire Digest
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => void handleSendEmailDigest("separate")}
-                        disabled={sendingEmail}
-                        className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-[var(--ink-border)] bg-[var(--paper-bg)] px-3.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)] disabled:opacity-60"
-                      >
-                        <Mail className="h-3.5 w-3.5" />
-                        Separate Emails
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => void handleSendEmailDigest("both")}
-                        disabled={sendingEmail}
-                        className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-[#14202e] px-4 text-xs font-semibold text-[#f6f3ed] hover:bg-[#1e3a5f] disabled:opacity-60 dark:bg-[#5b93d6] dark:text-[#0f141b]"
-                      >
-                        {sendingEmail ? (
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        ) : (
-                          <Mail className="h-3.5 w-3.5" />
-                        )}
-                        {sendingEmail ? "Sending…" : "Send Both"}
-                      </button>
-                    </>
+                      )}
+                      {sendingEmail ? "Sending…" : "Entire Digest"}
+                    </button>
                   )}
 
                   <Link
@@ -437,14 +450,42 @@ export default function SmartNewsHomePage() {
                         >
                           {article.paperName}
                         </Link>
-                        <button
-                          type="button"
-                          onClick={() => setActiveArticle(article)}
-                          className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--ink-border)] bg-[var(--paper-bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)]"
-                        >
-                          <BookOpen className="h-3 w-3" />
-                          Read full
-                        </button>
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          {emailEnabled && (
+                            <button
+                              type="button"
+                              onClick={() => void handleSendSingleArticle(article)}
+                              disabled={sendingArticleId === article.id}
+                              aria-label={`Send "${article.headlineEn}" via email`}
+                              className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors disabled:opacity-60 ${
+                                sentArticleIds.includes(article.id)
+                                  ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300"
+                                  : "border-[var(--accent-press)]/30 bg-[var(--accent-press)]/10 text-[var(--accent-press)] hover:bg-[var(--accent-press)]/20"
+                              }`}
+                            >
+                              {sendingArticleId === article.id ? (
+                                <Loader2 className="h-3 w-3 animate-spin" />
+                              ) : sentArticleIds.includes(article.id) ? (
+                                <CheckCircle2 className="h-3 w-3" />
+                              ) : (
+                                <Mail className="h-3 w-3" />
+                              )}
+                              {sendingArticleId === article.id
+                                ? "Sending…"
+                                : sentArticleIds.includes(article.id)
+                                ? "Sent"
+                                : "Send"}
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => setActiveArticle(article)}
+                            className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--ink-border)] bg-[var(--paper-bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)]"
+                          >
+                            <BookOpen className="h-3 w-3" />
+                            Read full
+                          </button>
+                        </div>
                       </div>
                     </article>
                   );
@@ -523,17 +564,40 @@ export default function SmartNewsHomePage() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-3 border-t border-[var(--ink-border)] bg-[var(--paper-subtle)] px-5 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--ink-border)] bg-[var(--paper-subtle)] px-5 py-3">
               <span className="text-[11px] text-[var(--ink-secondary)]">
                 {activeArticle.editionDate}
                 {activeArticle.effectiveDpi ? ` · ${activeArticle.effectiveDpi} DPI OCR` : ""}
               </span>
-              <Link
-                href={`/paper/${activeArticle.paperSlug}?tab=epaper`}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#14202e] px-3 text-xs font-semibold text-[#f6f3ed] hover:bg-[#1e3a5f] dark:bg-[#5b93d6] dark:text-[#0f141b]"
-              >
-                Open Original ePaper
-              </Link>
+              <div className="flex items-center gap-2">
+                {emailEnabled && (
+                  <button
+                    type="button"
+                    onClick={() => void handleSendSingleArticle(activeArticle)}
+                    disabled={sendingArticleId === activeArticle.id}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--accent-press)]/30 bg-[var(--paper-surface)] px-3 text-xs font-semibold text-[var(--accent-press)] hover:bg-[var(--paper-bg)] disabled:opacity-60"
+                  >
+                    {sendingArticleId === activeArticle.id ? (
+                      <Loader2 className="h-3 w-3 animate-spin" />
+                    ) : sentArticleIds.includes(activeArticle.id) ? (
+                      <CheckCircle2 className="h-3 w-3 text-emerald-600" />
+                    ) : (
+                      <Mail className="h-3 w-3" />
+                    )}
+                    {sendingArticleId === activeArticle.id
+                      ? "Sending…"
+                      : sentArticleIds.includes(activeArticle.id)
+                      ? "Sent"
+                      : "Send this story"}
+                  </button>
+                )}
+                <Link
+                  href={`/paper/${activeArticle.paperSlug}?tab=epaper`}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#14202e] px-3 text-xs font-semibold text-[#f6f3ed] hover:bg-[#1e3a5f] dark:bg-[#5b93d6] dark:text-[#0f141b]"
+                >
+                  Open Original ePaper
+                </Link>
+              </div>
             </div>
           </div>
         </div>
