@@ -671,7 +671,7 @@ def build_summary(english_content: str, max_chars: int = 420) -> str:
 
 
 def classify_category(english_headline: str, english_content: str) -> str:
-    """Zero-cost deterministic keyword classifier across the 11 Smart News categories."""
+    """Zero-cost deterministic word-boundary keyword classifier across the 11 Smart News categories."""
     head_l = (english_headline or "").lower()
     body_l = (english_content or "")[:1500].lower()
     best_cat = "National"
@@ -680,9 +680,10 @@ def classify_category(english_headline: str, english_content: str) -> str:
     for category, keywords in CATEGORY_KEYWORDS.items():
         score = 0
         for kw in keywords:
-            if kw in head_l:
+            pattern = r"\b" + re.escape(kw) + r"\b"
+            if re.search(pattern, head_l):
                 score += 3
-            elif kw in body_l:
+            elif re.search(pattern, body_l):
                 score += 1
         if score > best_score:
             best_score = score
