@@ -516,8 +516,16 @@ def _translate_via_gemini(items: list[str], source_lang: str) -> list[str] | Non
         if time.monotonic() < _GEMINI_DISABLED_UNTIL:
             return None
 
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    configured_model = os.getenv("GEMINI_MODEL", "gemini-3-flash-preview").strip() or "gemini-3-flash-preview"
+    fallback_models = [
+        configured_model,
+        "gemini-3-flash-preview",
+        "gemini-3.1-flash-lite-preview",
+        "gemini-flash-latest",
+        "gemini-3.5-flash",
+    ]
+    # Deduplicate while preserving order
+    models_to_try = list(dict.fromkeys(fallback_models))
     prompt = (
         f"Translate each string in the following JSON array from {source_lang} into clear, "
         "accurate English news prose. Preserve all proper nouns, numbers, dates, locations, "
@@ -533,7 +541,8 @@ def _translate_via_gemini(items: list[str], source_lang: str) -> list[str] | Non
         },
     }
 
-    for attempt in range(1, 3):
+    for model in models_to_try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         try:
             resp = requests.post(
                 url,
@@ -546,16 +555,18 @@ def _translate_via_gemini(items: list[str], source_lang: str) -> list[str] | Non
                 with _TRANSLATOR_LOCK:
                     _GEMINI_DISABLED_UNTIL = time.monotonic() + 3600
                 return None
-            if resp.status_code == 429:
-                wait = 2.0 * attempt
-                LOG.warning("Gemini rate limit (429) — retrying in %.1fs (%d/2).", wait, attempt)
-                time.sleep(wait)
+            if resp.status_code == 404:
+                LOG.warning("Gemini model '%s' returned 404 — trying next fallback model.", model)
+                continue
+            if resp.status_code in (429, 503):
+                LOG.warning("Gemini model '%s' returned HTTP %d — trying next fallback model.", model, resp.status_code)
+                time.sleep(1.0)
                 continue
             resp.raise_for_status()
             data = resp.json()
             candidates = data.get("candidates") or []
             if not candidates:
-                return None
+                continue
             raw_text = (
                 candidates[0].get("content", {}).get("parts", [{}])[0].get("text", "").strip()
             )
@@ -565,15 +576,14 @@ def _translate_via_gemini(items: list[str], source_lang: str) -> list[str] | Non
             if isinstance(parsed, list) and len(parsed) == len(items):
                 return [str(x).strip() if x is not None else items[i] for i, x in enumerate(parsed)]
             LOG.warning(
-                "Gemini returned mismatched batch length (%s vs %d) — falling back.",
+                "Gemini model '%s' returned mismatched batch length (%s vs %d) — falling back.",
+                model,
                 len(parsed) if isinstance(parsed, list) else type(parsed).__name__,
                 len(items),
             )
             return None
         except Exception as exc:  # noqa: BLE001
-            LOG.warning("Gemini translation attempt %d/2 failed: %s", attempt, exc)
-            if attempt < 2:
-                time.sleep(1.5)
+            LOG.warning("Gemini model '%s' failed: %s", model, exc)
     return None
 
 
