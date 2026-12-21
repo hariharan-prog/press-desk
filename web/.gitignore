@@ -1,0 +1,7 @@
+node_modules/
+.next/
+data/users.json
+data/smart-news-users.json
+data/.session_secret
+public/downloads/
+.env*.local

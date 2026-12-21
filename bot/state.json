@@ -1,0 +1,1195 @@
+{
+  "drive_ids": {
+    "1-55nf1M19GQoH7xRz3v-U9TufvT7sFde": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:59:52.216336+00:00",
+      "drive_id": "1-55nf1M19GQoH7xRz3v-U9TufvT7sFde",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Odia\\Sambad\\Sambad_2026-12-19.pdf",
+      "sha256": "9e7b84e83d5af192a2b0a4dbcb61a9ffae2e4b6f6d8d2426caa9d063f41d40e0",
+      "slug": "sambad",
+      "source_url": "https://dailyepaper.in/sambad-epaper-free-download-2026/"
+    },
+    "1-UC8FXWhbT84ogiXymeDe-jVCEtZK51U": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:10:15.544979+00:00",
+      "drive_id": "1-UC8FXWhbT84ogiXymeDe-jVCEtZK51U",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\English\\The Times of India\\The Times of India_2026-12-21.pdf",
+      "sha256": "649c7f5adcb6985eeb84f03d08f875ae6f640233b3277387693386f53ecc67f0",
+      "slug": "times-of-india",
+      "source_url": "https://dailyepaper.in/times-of-india-epaper-pdf-free-download-2026/"
+    },
+    "128yAYU4LHFUHSvHecjvH5O6FRMvJcYoV": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:10:28.121897+00:00",
+      "drive_id": "128yAYU4LHFUHSvHecjvH5O6FRMvJcYoV",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Hindi\\Amar Ujala\\Amar Ujala_2026-12-21.pdf",
+      "sha256": "a17c785bab6a239a7a79f4c3c35eae131046fff87dfa20a3ac9bd09036a6916f",
+      "slug": "amar-ujala",
+      "source_url": "https://dailyepaper.in/amar-ujala-newspaper-free-download-2026/"
+    },
+    "136MBYH4_-9kB2ZB9_d1xOsezfSaHu-jc": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:53:12.104325+00:00",
+      "drive_id": "136MBYH4_-9kB2ZB9_d1xOsezfSaHu-jc",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Telugu\\Sakshi\\Sakshi_2026-12-19.pdf",
+      "sha256": "2db81b2b29266f6e3338142a15307f3895ce321e79a03ead9c26b1ddbd665842",
+      "slug": "sakshi",
+      "source_url": "https://dailyepaper.in/sakshi-epaper-free-download-2026/"
+    },
+    "14-u6sqcNQZrYaLRv_laDK6l5Zn5lHMWL": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:57:55.234353+00:00",
+      "drive_id": "14-u6sqcNQZrYaLRv_laDK6l5Zn5lHMWL",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Gujarati\\Gujarat Samachar\\Gujarat Samachar_2026-12-19.pdf",
+      "sha256": "1541d293fb59e1412d7c2923fc284c550982d4fa3d336516f9846ddb2ff4429a",
+      "slug": "gujarat-samachar",
+      "source_url": "https://dailyepaper.in/gujarat-samachar-epaper-free-download-2026/"
+    },
+    "14euMZoGdLtoHGSGHIPhrMUN6iIf3tO3r": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:46:14.433843+00:00",
+      "drive_id": "14euMZoGdLtoHGSGHIPhrMUN6iIf3tO3r",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\English\\Hindustan Times\\Hindustan Times_2026-12-19.pdf",
+      "sha256": "9ed8e4b006c7145d4023dc809fc381d221db53a97d1a728b8cbc1acbeca37531",
+      "slug": "hindustan-times",
+      "source_url": "https://dailyepaper.in/hindustan-times-epaper-download-2026/"
+    },
+    "16YIuiZMbSTNFoFfA7tA6InovAvK8HmSr": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:11:16.107825+00:00",
+      "drive_id": "16YIuiZMbSTNFoFfA7tA6InovAvK8HmSr",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Hindi\\Navbharat Times\\Navbharat Times_2026-12-21.pdf",
+      "sha256": "72ec8fecb8d0dcad0aa5072f8c59a15b992aa125b5625cbd26f60d6f94410e34",
+      "slug": "navbharat-times",
+      "source_url": "https://dailyepaper.in/navbharat-times-epaper-free-download-2026/"
+    },
+    "17y0HVyOlkdzTk3z230l56PXQLE4BLrnW": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:52:43.727465+00:00",
+      "drive_id": "17y0HVyOlkdzTk3z230l56PXQLE4BLrnW",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Telugu\\Andhra Jyothy\\Andhra Jyothy_2026-12-19.pdf",
+      "sha256": "cd6c9aea6c7d4890e8faf25ebab7989f378e531d0be2acf29c3a9482afda9837",
+      "slug": "andhra-jyothy",
+      "source_url": "https://dailyepaper.in/andhra-jyothi-epaper-free-download-2026/"
+    },
+    "181tSs09YCnkYzCmfhjxIUdKdjayM148r": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:58:35.026132+00:00",
+      "drive_id": "181tSs09YCnkYzCmfhjxIUdKdjayM148r",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Punjabi\\Ajit\\Ajit_2026-12-19.pdf",
+      "sha256": "416bdb84e0d1c7a912e18ff6905bd6948d5d705c81ee6e3c1612cd3e8fce2dc4",
+      "slug": "ajit",
+      "source_url": "https://dailyepaper.in/ajit-punjabi-epaper-pdf-free-download-2026/"
+    },
+    "19egiTAAFui8FYvT-QRT_IJcBfC6fNWO-": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:49:55.993130+00:00",
+      "drive_id": "19egiTAAFui8FYvT-QRT_IJcBfC6fNWO-",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Hindi\\Dainik Bhaskar\\Dainik Bhaskar_2026-12-19.pdf",
+      "sha256": "6cdad4d07260e79b23933325bd8747014d04b3e160164b199a28fb726ac5c400",
+      "slug": "dainik-bhaskar",
+      "source_url": "https://dailyepaper.in/dainik-bhaskar-epaper-free-downlaod-2026/"
+    },
+    "1ACCTKfefK0eO2zvbbrvstBTRmXZeV5Gm": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:58:05.292130+00:00",
+      "drive_id": "1ACCTKfefK0eO2zvbbrvstBTRmXZeV5Gm",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Gujarati\\NavGujarat Samay\\NavGujarat Samay_2026-12-19.pdf",
+      "sha256": "eb4739e790560d942575b1255a12bfbca49a7e88ff0b80cb0d5290cfe5d7f2b2",
+      "slug": "navgujarat-samay",
+      "source_url": "https://dailyepaper.in/navgujarat-samay-epaper-free-download-2026/"
+    },
+    "1AaT1x71XSzltAMSZisAJkR0gXxP0i66Z": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:49:33.879553+00:00",
+      "drive_id": "1AaT1x71XSzltAMSZisAJkR0gXxP0i66Z",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Hindi\\Amar Ujala\\Amar Ujala_2026-12-19.pdf",
+      "sha256": "f15a1b6c0cdceec07f7d3c30b1ed98ad2d3787923c9abe68ef32429d74061233",
+      "slug": "amar-ujala",
+      "source_url": "https://dailyepaper.in/amar-ujala-newspaper-free-download-2026/"
+    },
+    "1B7Lo0A-JpQiRRBJuRyWwNzOqh7ujdiZg": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:11:39.140493+00:00",
+      "drive_id": "1B7Lo0A-JpQiRRBJuRyWwNzOqh7ujdiZg",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Tamil\\Dinakaran\\Dinakaran_2026-12-21.pdf",
+      "sha256": "b679f1e5ad255aa77f6b81a625451761d08bb8e00b835c2fa100fc079bfc4cd0",
+      "slug": "dinakaran",
+      "source_url": "https://dailyepaper.in/dinakaran-epaper-free-download-2026/"
+    },
+    "1CXO5-8h26LqWQ1mrPyGpYdRZAL_QuZ0Q": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:11:58.681455+00:00",
+      "drive_id": "1CXO5-8h26LqWQ1mrPyGpYdRZAL_QuZ0Q",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Tamil\\Hindu Tamil Thisai\\Hindu Tamil Thisai_2026-12-21.pdf",
+      "sha256": "f2ed1085d7ec115044458d5c1a920040dd2967133ba850f5066f1a03e6bb42ff",
+      "slug": "the-hindu-tamil",
+      "source_url": "https://dailyepaper.in/the-hindu-tamil-epaper-free-download-2026/"
+    },
+    "1F4p3nNUt_8LlvkBZ4Zq-4dsQ-iGXEHvf": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:28:31.180662+00:00",
+      "drive_id": "1F4p3nNUt_8LlvkBZ4Zq-4dsQ-iGXEHvf",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Tamil\\Dina Thanthi\\Dina Thanthi_2026-12-19.pdf",
+      "sha256": "e82538fd02935902940dabbd544d7a17019f7d5a87071592b79dd2feede41077",
+      "slug": "dina-thanthi",
+      "source_url": "https://dailyepaper.in/daily-thanthi-epaper-pdf/"
+    },
+    "1H8W3Wn9Nxw7BnWX2XWbehzQRk4ChRSV6": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:10:41.033043+00:00",
+      "drive_id": "1H8W3Wn9Nxw7BnWX2XWbehzQRk4ChRSV6",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Hindi\\Dainik Bhaskar\\Dainik Bhaskar_2026-12-21.pdf",
+      "sha256": "85e8f3ddb22dc13a251c65674abd0946f574a0fb6163d7bdf7bc1566d6ffe024",
+      "slug": "dainik-bhaskar",
+      "source_url": "https://dailyepaper.in/dainik-bhaskar-epaper-free-downlaod-2026/"
+    },
+    "1HwS1rRZBT_iZzC-XoWo0K7Fsu6kh91kl": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:57:05.246979+00:00",
+      "drive_id": "1HwS1rRZBT_iZzC-XoWo0K7Fsu6kh91kl",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Bengali\\Anandabazar Patrika\\Anandabazar Patrika_2026-12-19.pdf",
+      "sha256": "195c1c19c7b3fc6159ed3bed2570fc15c36ebd7cb134b7b7ddbda5a54f2c90a8",
+      "slug": "anandabazar-patrika",
+      "source_url": "https://dailyepaper.in/anandabazar-patrika-epaper-free-download-2026/"
+    },
+    "1I0UTa2WTDs8xvdTFWI5nTVlaHKCmsFM1": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:28:02.049700+00:00",
+      "drive_id": "1I0UTa2WTDs8xvdTFWI5nTVlaHKCmsFM1",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\English\\The Times of India\\The Times of India_2026-12-19.pdf",
+      "sha256": "8f7a88fef4048638c2f96f7f7a3a5a16a91916fd77bb750936c4174752de9dc4",
+      "slug": "times-of-india",
+      "source_url": "https://dailyepaper.in/times-of-india-epaper-pdf-free-download-2026/"
+    },
+    "1L2x83v13TDyaaDRjUo6Rysg211bfe0v7": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:11:04.731420+00:00",
+      "drive_id": "1L2x83v13TDyaaDRjUo6Rysg211bfe0v7",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Hindi\\Hindustan Hindi\\Hindustan Hindi_2026-12-21.pdf",
+      "sha256": "d55a3203c0e841d703e3641b6693f1fc073858772e861e80335ac1adce39f350",
+      "slug": "hindustan-hindi",
+      "source_url": "https://dailyepaper.in/hindustan-epaper-2025/"
+    },
+    "1LCMy9I4JH0PMY35AgFMrPJQglixXO81j": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:56:36.671211+00:00",
+      "drive_id": "1LCMy9I4JH0PMY35AgFMrPJQglixXO81j",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Marathi\\Maharashtra Times\\Maharashtra Times_2026-12-19.pdf",
+      "sha256": "1cefb378ebc150e386e7f2ac578efbb0b9b4fd49a35d7a36855be0b7c2294e00",
+      "slug": "maharashtra-times",
+      "source_url": "https://dailyepaper.in/maharashtra-times-epaper-free-download-2026/"
+    },
+    "1MigN4MWvPOwNpZotX3dA3MdGLpvW6uoP": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:55:48.755780+00:00",
+      "drive_id": "1MigN4MWvPOwNpZotX3dA3MdGLpvW6uoP",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Marathi\\Divya Marathi\\Divya Marathi_2026-12-19.pdf",
+      "sha256": "1ae6670e60667d4c90eafec2984d736788e967d3bf0f167f1ddd070fd9bfb4b4",
+      "slug": "divya-marathi",
+      "source_url": "https://dailyepaper.in/divya-marathi-epaper-free-download-2026/"
+    },
+    "1NcFr6938aL4RRT9c-fwcap_A9JYgYswT": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:52:19.999356+00:00",
+      "drive_id": "1NcFr6938aL4RRT9c-fwcap_A9JYgYswT",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Tamil\\Dinakaran\\Dinakaran_2026-12-19.pdf",
+      "sha256": "17926d96d3f02535454a76eeba6657b7be3bdea61d4c0c094ef32baefa168789",
+      "slug": "dinakaran",
+      "source_url": "https://dailyepaper.in/dinakaran-epaper-free-download-2026/"
+    },
+    "1O12IcmY_RNY-jUjHRpmMdirch5ywd7fh": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:55:37.660746+00:00",
+      "drive_id": "1O12IcmY_RNY-jUjHRpmMdirch5ywd7fh",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Kannada\\Vijaya Karnataka\\Vijaya Karnataka_2026-12-19.pdf",
+      "sha256": "2ae1009667812b1cd1574166de21a5647fdc51c942e726ce413f99bf5bab832a",
+      "slug": "vijaya-karnataka",
+      "source_url": "https://dailyepaper.in/vijay-karnataka-epaper-free-download-2026/"
+    },
+    "1Qf0uT_wh7GkwrW2qX7zoz1CXv1OclAet": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:54:16.222361+00:00",
+      "drive_id": "1Qf0uT_wh7GkwrW2qX7zoz1CXv1OclAet",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Malayalam\\Malayala Manorama\\Malayala Manorama_2026-12-19.pdf",
+      "sha256": "8096c1c25c0123192e68b1464016ea0375f074150fd390ab3bfcfbe85d2b103e",
+      "slug": "malayala-manorama",
+      "source_url": "https://dailyepaper.in/malayala-manorama-epaper-today-download-2026/"
+    },
+    "1SK7DH_HKFYRQQD7zJ49mai_upQ7uvezQ": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:56:00.863375+00:00",
+      "drive_id": "1SK7DH_HKFYRQQD7zJ49mai_upQ7uvezQ",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Marathi\\Lokmat\\Lokmat_2026-12-19.pdf",
+      "sha256": "3c68a0eb551c5b175afe91631d940f8ee97eb613f8a594623a4d88e3872768bd",
+      "slug": "lokmat",
+      "source_url": "https://dailyepaper.in/lokmat-epaper-download-2026/"
+    },
+    "1TNVufIuA2xcgeiJ13SaYIhR234MeheUd": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:09:46.640684+00:00",
+      "drive_id": "1TNVufIuA2xcgeiJ13SaYIhR234MeheUd",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\English\\Hindustan Times\\Hindustan Times_2026-12-21.pdf",
+      "sha256": "19c4697c1cf0428436cddbc91e8f56fe11e115a039dbe64f249cd24b09d1b425",
+      "slug": "hindustan-times",
+      "source_url": "https://dailyepaper.in/hindustan-times-epaper-download-2026/"
+    },
+    "1TgOEZW8iEsKHGDASrrqc9UpnRTkzlFG8": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T14:00:54.950838+00:00",
+      "drive_id": "1TgOEZW8iEsKHGDASrrqc9UpnRTkzlFG8",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Urdu\\Siasat Daily\\Siasat Daily_2026-12-19.pdf",
+      "sha256": "8ce1ce66bf10c8a15743b3e60da5d4175117b0866dbca7b3c3113e1f2d332e78",
+      "slug": "siasat-daily",
+      "source_url": "https://dailyepaper.in/siasat-daily-epaper-free-download-2026/"
+    },
+    "1TkF96i3CQgfBUhBtvA0WHdGG6WgWWgD1": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T14:00:22.488822+00:00",
+      "drive_id": "1TkF96i3CQgfBUhBtvA0WHdGG6WgWWgD1",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Assamese\\Dainik Janambhumi\\Dainik Janambhumi_2026-12-19.pdf",
+      "sha256": "e907058577a1cfd7890e6804ea963f8f8e8948e3de8fb9987275acb2ce76b4e9",
+      "slug": "dainik-janambhumi",
+      "source_url": "https://dailyepaper.in/dainik-janambhumi-epaper-free-download-2026/"
+    },
+    "1VsgfTMMT8HZ6SjuUQ5v7f0j7w7ATrnIQ": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:54:48.713567+00:00",
+      "drive_id": "1VsgfTMMT8HZ6SjuUQ5v7f0j7w7ATrnIQ",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Kannada\\Kannada Prabha\\Kannada Prabha_2026-12-19.pdf",
+      "sha256": "5c964b3c81503f01e52eb4939b6f5b930157f9e125a2eaeffa6b3d3be521665d",
+      "slug": "kannada-prabha",
+      "source_url": "https://dailyepaper.in/kannada-prabha-epaper-free-download-2026/"
+    },
+    "1XRTjafEb5yWbOBIWQ8zikKKoZLlStPRR": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:55:09.950215+00:00",
+      "drive_id": "1XRTjafEb5yWbOBIWQ8zikKKoZLlStPRR",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Kannada\\Udayavani\\Udayavani_2026-12-19.pdf",
+      "sha256": "68a341af68f841868c1144a380843e122ee03f214021d981d2cb532263ab5c6a",
+      "slug": "udayavani",
+      "source_url": "https://dailyepaper.in/udayavani-epaper-free-download-2026/"
+    },
+    "1XXZivgTKiu_1xm7Q0Z43lC5omsghgbAp": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T14:00:04.593639+00:00",
+      "drive_id": "1XXZivgTKiu_1xm7Q0Z43lC5omsghgbAp",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Assamese\\Asomiya Pratidin\\Asomiya Pratidin_2026-12-19.pdf",
+      "sha256": "be00c863c739a3dc6bae2d00aa2036a98c5d1406793884752a3eec490a0ff2b1",
+      "slug": "asomiya-pratidin",
+      "source_url": "https://dailyepaper.in/asomiya-pratidin-epaper-free-download-2026/"
+    },
+    "1Y--QVa4jTrfkc5TUxL3s8M1a6aupoDve": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:59:36.250781+00:00",
+      "drive_id": "1Y--QVa4jTrfkc5TUxL3s8M1a6aupoDve",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Odia\\Samaja\\Samaja_2026-12-19.pdf",
+      "sha256": "0c1e8d68d7b5631c74c25ca7d7abb7c9df21bdbf7e64a67f266482baf34a1ebc",
+      "slug": "samaja",
+      "source_url": "https://dailyepaper.in/the-samaja-epaper-free-download-2026/"
+    },
+    "1Y08WTOU4PEX0ljcCVADXI_oRAgpxeGCN": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:52:25.553864+00:00",
+      "drive_id": "1Y08WTOU4PEX0ljcCVADXI_oRAgpxeGCN",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Tamil\\Dinamani\\Dinamani_2026-12-19.pdf",
+      "sha256": "ee13056fb99f69b4fa4bfceffc169451bd7571c09392f5a590392106b5c057c5",
+      "slug": "dinamani",
+      "source_url": "https://dailyepaper.in/dinamani-epaper-free-download-2026/"
+    },
+    "1YQD-tFSA1Ok-7Pp27NxZ1rrJnmB3uXCY": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:56:51.757218+00:00",
+      "drive_id": "1YQD-tFSA1Ok-7Pp27NxZ1rrJnmB3uXCY",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Marathi\\Pudhari\\Pudhari_2026-12-19.pdf",
+      "sha256": "40529048480093b9f685d1893a336324cb4b0ad4e894bc8224774e7138e78b35",
+      "slug": "pudhari",
+      "source_url": "https://dailyepaper.in/pudhari-epaper-free-download-2026/"
+    },
+    "1_18eNtXnWaNNmaD7hRD2rOLylpv4cNuK": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:45:58.498077+00:00",
+      "drive_id": "1_18eNtXnWaNNmaD7hRD2rOLylpv4cNuK",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\English\\Deccan Herald\\Deccan Herald_2026-12-19.pdf",
+      "sha256": "cf2f853bb4e609d39447caaf1955283bc883bfb24e53a7a2d1f9f36f62ab743f",
+      "slug": "deccan-herald",
+      "source_url": "https://dailyepaper.in/deccan-herald-epaper-feb-2026/"
+    },
+    "1aGUjHiD0SWtNV7r0uuhYA5vgtsbuY3jI": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:10:00.155142+00:00",
+      "drive_id": "1aGUjHiD0SWtNV7r0uuhYA5vgtsbuY3jI",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\English\\The Economic Times\\The Economic Times_2026-12-21.pdf",
+      "sha256": "ce0f84ad4c87c70f714db61dff13cbb9fa93cf935dce90794278e6ec97840116",
+      "slug": "economic-times",
+      "source_url": "https://dailyepaper.in/economic-times-newspaper-today-2026/"
+    },
+    "1aRQ7maDjHIH1ou_mx331cvp1y1pOQfed": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:09:10.055056+00:00",
+      "drive_id": "1aRQ7maDjHIH1ou_mx331cvp1y1pOQfed",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\English\\Business Standard\\Business Standard_2026-12-21.pdf",
+      "sha256": "90999c54f89392ccf7fa2e2802072eff61fb4c70ac289e4af82ddc68e85cb6a5",
+      "slug": "business-standard",
+      "source_url": "https://dailyepaper.in/business-standard-epaper-feb-2026/"
+    },
+    "1dIRiS6ZvT95a0IA1cLn0199NAq6Mmk3J": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:10:50.899117+00:00",
+      "drive_id": "1dIRiS6ZvT95a0IA1cLn0199NAq6Mmk3J",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Hindi\\Dainik Jagran\\Dainik Jagran_2026-12-21.pdf",
+      "sha256": "3dfe5debdca597707fbe27ea706dc911828ffb438c58ffc645da75c16df654f4",
+      "slug": "dainik-jagran",
+      "source_url": "https://dailyepaper.in/dainik-jagran-newspaper-free-download-2026/"
+    },
+    "1dhq6OqJyJFubOmGd0qtDjrkyVZafJ_EW": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:58:57.371642+00:00",
+      "drive_id": "1dhq6OqJyJFubOmGd0qtDjrkyVZafJ_EW",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Punjabi\\Punjabi Jagran\\Punjabi Jagran_2026-12-19.pdf",
+      "sha256": "5a6bf2dee8c7b9da63182eb369e34578daa3784c68fd76ceb70d0e92322d19d4",
+      "slug": "punjabi-jagran",
+      "source_url": "https://dailyepaper.in/punjabi-jagran-epaper-free-download-2026/"
+    },
+    "1fX5hvaHhgXo0WAMe74IsONv2g_K4Httc": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:56:13.546641+00:00",
+      "drive_id": "1fX5hvaHhgXo0WAMe74IsONv2g_K4Httc",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Marathi\\Loksatta\\Loksatta_2026-12-19.pdf",
+      "sha256": "ee536e8c5bc3093d9b8030589df81179c37f936aea89ac95f2e0553fec92b8f0",
+      "slug": "loksatta",
+      "source_url": "https://dailyepaper.in/loksatta-newspaper-free-download-2026/"
+    },
+    "1hNNXYU1ViiRzxop8Q7Ltx0TYqV_LlOeB": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:53:32.912442+00:00",
+      "drive_id": "1hNNXYU1ViiRzxop8Q7Ltx0TYqV_LlOeB",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Malayalam\\Chandrika\\Chandrika_2026-12-19.pdf",
+      "sha256": "972f8a6ba02b616f3aa52d9094b6eb4c4350e6b88c5046787959f59517f6bfd3",
+      "slug": "chandrika",
+      "source_url": "https://dailyepaper.in/chandrika-epaper-free-download-2026/"
+    },
+    "1iP40mJP4tYreWZPe_S8wcgyitCBumIem": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:09:28.952388+00:00",
+      "drive_id": "1iP40mJP4tYreWZPe_S8wcgyitCBumIem",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\English\\Deccan Herald\\Deccan Herald_2026-12-21.pdf",
+      "sha256": "d261f27303ba99f0f78b3c1e8348fd4d0842224f9b82f8e301e924f916c890f9",
+      "slug": "deccan-herald",
+      "source_url": "https://dailyepaper.in/deccan-herald-epaper-feb-2026/"
+    },
+    "1lePe-kPV9OSbXbyruXLr9ACs5ImYOQsM": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:50:03.788453+00:00",
+      "drive_id": "1lePe-kPV9OSbXbyruXLr9ACs5ImYOQsM",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Hindi\\Dainik Jagran\\Dainik Jagran_2026-12-19.pdf",
+      "sha256": "f3262a9d4ab057a0f323a007d41a37c8f572f9246288d58461a2fdf588ead2c4",
+      "slug": "dainik-jagran",
+      "source_url": "https://dailyepaper.in/dainik-jagran-newspaper-free-download-2026/"
+    },
+    "1m5kAAnLE-t_-7yIescuoSEX5UVFkFSGe": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:52:12.308390+00:00",
+      "drive_id": "1m5kAAnLE-t_-7yIescuoSEX5UVFkFSGe",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Hindi\\Navbharat Times\\Navbharat Times_2026-12-19.pdf",
+      "sha256": "5d9abd36d75799652e8d4d5b0cd754b96b16ca6fe297eb427c47fb0bfe0ebae6",
+      "slug": "navbharat-times",
+      "source_url": "https://dailyepaper.in/navbharat-times-epaper-free-download-2026/"
+    },
+    "1mJEu85bRV2owZbR-l-7TXWlT7m7vA9w-": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:12:10.159976+00:00",
+      "drive_id": "1mJEu85bRV2owZbR-l-7TXWlT7m7vA9w-",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Telugu\\Andhra Jyothy\\Andhra Jyothy_2026-12-21.pdf",
+      "sha256": "4e591fac8a8e090555aed0b9a33b386f57769791dbfc23eb8800e2714a6f32a5",
+      "slug": "andhra-jyothy",
+      "source_url": "https://dailyepaper.in/andhra-jyothi-epaper-free-download-2026/"
+    },
+    "1nQf5vX1GOPXGlmphTWvTbLJeoXibllrA": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:55:20.596008+00:00",
+      "drive_id": "1nQf5vX1GOPXGlmphTWvTbLJeoXibllrA",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Kannada\\Vartha Bharati\\Vartha Bharati_2026-12-19.pdf",
+      "sha256": "b2e692c495443fa152de9f4d4943c4f621f6e38913ac7b440183b2d28547a345",
+      "slug": "vartha-bharati",
+      "source_url": "https://dailyepaper.in/vartha-bharati-epaper-free-download-2026/"
+    },
+    "1njMVSnqD41BEFXF9EWI5p906JqixXwWj": {
+      "date": "2026-09-03",
+      "downloaded_at": "2026-12-20T13:59:06.359736+00:00",
+      "drive_id": "1njMVSnqD41BEFXF9EWI5p906JqixXwWj",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Odia\\Pragativadi\\Pragativadi_2026-09-03.pdf",
+      "sha256": "33fc9dd8a4812f2449e89641ae8849dd34b77f52e501c82ca9cdeebc81ea9ae4",
+      "slug": "pragativadi",
+      "source_url": "https://dailyepaper.in/pragativadi-epaper-free-download-2026/"
+    },
+    "1orfVAmrQzVXYN0Xp_sU0GFJW9FXzqy-8": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:57:30.837434+00:00",
+      "drive_id": "1orfVAmrQzVXYN0Xp_sU0GFJW9FXzqy-8",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Bengali\\Sangbad Pratidin\\Sangbad Pratidin_2026-12-19.pdf",
+      "sha256": "6fb3ae966b2e60a1ad3480719c14538decc8371efeda10b257ac041d20c6aef7",
+      "slug": "sangbad-pratidin",
+      "source_url": "https://dailyepaper.in/sangbad-pratidin-epaper-free-download-2026/"
+    },
+    "1piR5vo6sEQVYhQKVRQtowQp4Ibklf_-j": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:50:46.339800+00:00",
+      "drive_id": "1piR5vo6sEQVYhQKVRQtowQp4Ibklf_-j",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Hindi\\Hindustan Hindi\\Hindustan Hindi_2026-12-19.pdf",
+      "sha256": "b1a5cacea1e02a71cf20f050ce9f8daf87fa078ca951c61207e264bc7dd1e616",
+      "slug": "hindustan-hindi",
+      "source_url": "https://dailyepaper.in/hindustan-epaper-2025/"
+    },
+    "1qHUm6W8ZcQ4qLMXnNTH-eh4XrZqenW5l": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:53:43.827840+00:00",
+      "drive_id": "1qHUm6W8ZcQ4qLMXnNTH-eh4XrZqenW5l",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Malayalam\\Janmabhumi\\Janmabhumi_2026-12-19.pdf",
+      "sha256": "8ac191c94d8654a2a3b98fef118f47599cd9a1e718e73589be2b410acc706e9d",
+      "slug": "janmabhumi",
+      "source_url": "https://dailyepaper.in/janmabhumi-epaper-free-download-2026/"
+    },
+    "1qkthbNoCwnphubcBK5trRlycBEjENm3o": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:52:34.018990+00:00",
+      "drive_id": "1qkthbNoCwnphubcBK5trRlycBEjENm3o",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Tamil\\Hindu Tamil Thisai\\Hindu Tamil Thisai_2026-12-19.pdf",
+      "sha256": "0d541b45c1ef6c5381c8b036d64a5dfcb42786baeb719e43fd90a79f40528626",
+      "slug": "the-hindu-tamil",
+      "source_url": "https://dailyepaper.in/the-hindu-tamil-epaper-free-download-2026/"
+    },
+    "1rEHdbtSjIx9dC7N1MX4a5fBQcBPA175r": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:52:58.460522+00:00",
+      "drive_id": "1rEHdbtSjIx9dC7N1MX4a5fBQcBPA175r",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Telugu\\Namasthe Telangana\\Namasthe Telangana_2026-12-19.pdf",
+      "sha256": "685d5859bc5724288cf3215f960e39f96520f1142f4cdc6741df8be988661848",
+      "slug": "namasthe-telangana",
+      "source_url": "https://dailyepaper.in/namasthe-telangana-epaper-free-download-2026/"
+    },
+    "1rPd5_iNs_jX50XkT9w46mIOFK7Lkv9LE": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:58:18.808038+00:00",
+      "drive_id": "1rPd5_iNs_jX50XkT9w46mIOFK7Lkv9LE",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Gujarati\\Sandesh\\Sandesh_2026-12-19.pdf",
+      "sha256": "91feb86cfd50d042f798f6d70f100b1f7db67db7ca450828efeb3bb6743311b9",
+      "slug": "sandesh",
+      "source_url": "https://dailyepaper.in/sandesh-epaper-free-download-2026/"
+    },
+    "1rZ4g1o2h7MLRIlEl7e_mO_BXAbizAaSO": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:28:44.591863+00:00",
+      "drive_id": "1rZ4g1o2h7MLRIlEl7e_mO_BXAbizAaSO",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Telugu\\Eenadu\\Eenadu_2026-12-19.pdf",
+      "sha256": "1bc0be3099530bd35e7718aa23e917af29d30cef69e9160421192093761137cc",
+      "slug": "eenadu",
+      "source_url": "https://dailyepaper.in/eenadu-epaper-free-download-2026/"
+    },
+    "1t-PyRhYydKSEIi2nHUdWoOrcXgrBhKSq": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:54:35.490132+00:00",
+      "drive_id": "1t-PyRhYydKSEIi2nHUdWoOrcXgrBhKSq",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Malayalam\\Suprabhaatham\\Suprabhaatham_2026-12-19.pdf",
+      "sha256": "472421840f795b5f2067236dc392a94cc30c70f3bf08d1a6ae688fa1858b64e7",
+      "slug": "suprabhaatham",
+      "source_url": "https://dailyepaper.in/suprabhaatham-epaper-free-download-2026/"
+    },
+    "1tPYx7b5u5afS6EJx4mnz9x5Dfmqw41Lh": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:11:47.808408+00:00",
+      "drive_id": "1tPYx7b5u5afS6EJx4mnz9x5Dfmqw41Lh",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Tamil\\Dinamani\\Dinamani_2026-12-21.pdf",
+      "sha256": "3acac14de3fc0735c12a2f97460c9b74aed92335670dde47c6c8859896191a64",
+      "slug": "dinamani",
+      "source_url": "https://dailyepaper.in/dinamani-epaper-free-download-2026/"
+    },
+    "1tgtmQV8zfrMFA-LZOVwDuu0paqsy1JCZ": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:54:59.049756+00:00",
+      "drive_id": "1tgtmQV8zfrMFA-LZOVwDuu0paqsy1JCZ",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Kannada\\Prajavani\\Prajavani_2026-12-19.pdf",
+      "sha256": "0a1c178e77264af723155797698fd5dccfa5ca1aa85708efc778d04dc1936fef",
+      "slug": "prajavani",
+      "source_url": "https://dailyepaper.in/prajavani-epaper-free-download-2026/"
+    },
+    "1uClaX6QagJY6q3rbJZLXDzEgtS4vsGCX": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:54:04.737365+00:00",
+      "drive_id": "1uClaX6QagJY6q3rbJZLXDzEgtS4vsGCX",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Malayalam\\Madhyamam\\Madhyamam_2026-12-19.pdf",
+      "sha256": "8b7b1e560adb09007c82712a0777cbfb4d6ee4da2ba67c102d334a7769f0ec45",
+      "slug": "madhyamam",
+      "source_url": "https://dailyepaper.in/madhyamam-epaper-free-download-2026/"
+    },
+    "1v8TgGO9pob5tAn_fbj4t0A11t2L4CVrW": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:57:16.417130+00:00",
+      "drive_id": "1v8TgGO9pob5tAn_fbj4t0A11t2L4CVrW",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Bengali\\Ei Samay\\Ei Samay_2026-12-19.pdf",
+      "sha256": "73e13c52ffe2f4869afcee0624d580e511fc20a4bbe4e3dfac1da1c5f46d10ba",
+      "slug": "ei-samay",
+      "source_url": "https://dailyepaper.in/ei-samay-epaper-free-download-2026/"
+    },
+    "1vh2qZlWz-x35SNN0nlWfhdM4rzaFAKml": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:47:22.153433+00:00",
+      "drive_id": "1vh2qZlWz-x35SNN0nlWfhdM4rzaFAKml",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\English\\The Economic Times\\The Economic Times_2026-12-19.pdf",
+      "sha256": "2a166eb6cf937e887ad4131e7973ddb09259537a4d4493f40f24e7e2a0e2c616",
+      "slug": "economic-times",
+      "source_url": "https://dailyepaper.in/economic-times-newspaper-today-2026/"
+    },
+    "1wfRVZnlBcVPkaBv_CVLrGnOiwvgelFCc": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:58:46.075139+00:00",
+      "drive_id": "1wfRVZnlBcVPkaBv_CVLrGnOiwvgelFCc",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Punjabi\\Jag Bani\\Jag Bani_2026-12-19.pdf",
+      "sha256": "6a277b0608ed1a95b690fc388a0dd11aa60fd0e7b8915c50c95496c2e4c2e166",
+      "slug": "jag-bani",
+      "source_url": "https://dailyepaper.in/jagbani-epaper-free-download-2026/"
+    },
+    "1wgpXZz2IZiE74HFOLHMpWVBEcde9Ex7E": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:59:23.320820+00:00",
+      "drive_id": "1wgpXZz2IZiE74HFOLHMpWVBEcde9Ex7E",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Odia\\Prameya\\Prameya_2026-12-19.pdf",
+      "sha256": "ee0ac8a7b24f37bcc0866075e6cc282aa8850b8fe87e9fe4a460e3fd85dbaa6d",
+      "slug": "prameya",
+      "source_url": "https://dailyepaper.in/prameya-epaper-free-download-2026/"
+    },
+    "1wzKtl2No_i3NSe3XC9__ii_Mk_0RaJaS": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T14:00:35.733940+00:00",
+      "drive_id": "1wzKtl2No_i3NSe3XC9__ii_Mk_0RaJaS",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Urdu\\Inquilab\\Inquilab_2026-12-19.pdf",
+      "sha256": "4cbb44053ceb540312ed07ce5566a57952d61c88f6d32e5b8f765d77d44eb8af",
+      "slug": "inquilab",
+      "source_url": "https://dailyepaper.in/inquilab-epaper-free-download-2026/"
+    },
+    "1xl2G4PrsFW8MMlomkEBYIUbNFEvR9vtW": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:53:21.870569+00:00",
+      "drive_id": "1xl2G4PrsFW8MMlomkEBYIUbNFEvR9vtW",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Telugu\\Visalaandhra\\Visalaandhra_2026-12-19.pdf",
+      "sha256": "f3dd268ac669c5dd824196e487e3d89b1ea88e756a0b964df724d317312e78ac",
+      "slug": "visalaandhra",
+      "source_url": "https://dailyepaper.in/visalaandhra-epaper-free-download-2026/"
+    },
+    "1xnpBnBdiFGNzwU5cKt7M2uoPqpmISUaW": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:45:31.848232+00:00",
+      "drive_id": "1xnpBnBdiFGNzwU5cKt7M2uoPqpmISUaW",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\English\\Business Standard\\Business Standard_2026-12-19.pdf",
+      "sha256": "0fbd6deba0e96c45f3e793d9cd054d7e33b9bde85af9715ec3810dadb17e2f5f",
+      "slug": "business-standard",
+      "source_url": "https://dailyepaper.in/business-standard-epaper-feb-2026/"
+    },
+    "1zz7h95Ouu8BJhy9kADgyc7d2tcPjFXp9": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:11:29.124761+00:00",
+      "drive_id": "1zz7h95Ouu8BJhy9kADgyc7d2tcPjFXp9",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Tamil\\Dina Thanthi\\Dina Thanthi_2026-12-21.pdf",
+      "sha256": "ed4397464d7c0f9292c0969e25e2da0166e79ab96b5d76955fdbbed707be63ba",
+      "slug": "dina-thanthi",
+      "source_url": "https://dailyepaper.in/daily-thanthi-epaper-pdf/"
+    }
+  },
+  "editions": {
+    "ajit:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:58:35.026132+00:00",
+      "drive_id": "181tSs09YCnkYzCmfhjxIUdKdjayM148r",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Punjabi\\Ajit\\Ajit_2026-12-19.pdf",
+      "sha256": "416bdb84e0d1c7a912e18ff6905bd6948d5d705c81ee6e3c1612cd3e8fce2dc4",
+      "slug": "ajit",
+      "source_url": "https://dailyepaper.in/ajit-punjabi-epaper-pdf-free-download-2026/"
+    },
+    "amar-ujala:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:49:33.879553+00:00",
+      "drive_id": "1AaT1x71XSzltAMSZisAJkR0gXxP0i66Z",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Hindi\\Amar Ujala\\Amar Ujala_2026-12-19.pdf",
+      "sha256": "f15a1b6c0cdceec07f7d3c30b1ed98ad2d3787923c9abe68ef32429d74061233",
+      "slug": "amar-ujala",
+      "source_url": "https://dailyepaper.in/amar-ujala-newspaper-free-download-2026/"
+    },
+    "amar-ujala:2026-12-21": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:10:28.121897+00:00",
+      "drive_id": "128yAYU4LHFUHSvHecjvH5O6FRMvJcYoV",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Hindi\\Amar Ujala\\Amar Ujala_2026-12-21.pdf",
+      "sha256": "a17c785bab6a239a7a79f4c3c35eae131046fff87dfa20a3ac9bd09036a6916f",
+      "slug": "amar-ujala",
+      "source_url": "https://dailyepaper.in/amar-ujala-newspaper-free-download-2026/"
+    },
+    "anandabazar-patrika:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:57:05.246979+00:00",
+      "drive_id": "1HwS1rRZBT_iZzC-XoWo0K7Fsu6kh91kl",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Bengali\\Anandabazar Patrika\\Anandabazar Patrika_2026-12-19.pdf",
+      "sha256": "195c1c19c7b3fc6159ed3bed2570fc15c36ebd7cb134b7b7ddbda5a54f2c90a8",
+      "slug": "anandabazar-patrika",
+      "source_url": "https://dailyepaper.in/anandabazar-patrika-epaper-free-download-2026/"
+    },
+    "andhra-jyothy:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:52:43.727465+00:00",
+      "drive_id": "17y0HVyOlkdzTk3z230l56PXQLE4BLrnW",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Telugu\\Andhra Jyothy\\Andhra Jyothy_2026-12-19.pdf",
+      "sha256": "cd6c9aea6c7d4890e8faf25ebab7989f378e531d0be2acf29c3a9482afda9837",
+      "slug": "andhra-jyothy",
+      "source_url": "https://dailyepaper.in/andhra-jyothi-epaper-free-download-2026/"
+    },
+    "andhra-jyothy:2026-12-21": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:12:10.159976+00:00",
+      "drive_id": "1mJEu85bRV2owZbR-l-7TXWlT7m7vA9w-",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Telugu\\Andhra Jyothy\\Andhra Jyothy_2026-12-21.pdf",
+      "sha256": "4e591fac8a8e090555aed0b9a33b386f57769791dbfc23eb8800e2714a6f32a5",
+      "slug": "andhra-jyothy",
+      "source_url": "https://dailyepaper.in/andhra-jyothi-epaper-free-download-2026/"
+    },
+    "asomiya-pratidin:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T14:00:04.593639+00:00",
+      "drive_id": "1XXZivgTKiu_1xm7Q0Z43lC5omsghgbAp",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Assamese\\Asomiya Pratidin\\Asomiya Pratidin_2026-12-19.pdf",
+      "sha256": "be00c863c739a3dc6bae2d00aa2036a98c5d1406793884752a3eec490a0ff2b1",
+      "slug": "asomiya-pratidin",
+      "source_url": "https://dailyepaper.in/asomiya-pratidin-epaper-free-download-2026/"
+    },
+    "business-standard:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:45:31.848232+00:00",
+      "drive_id": "1xnpBnBdiFGNzwU5cKt7M2uoPqpmISUaW",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\English\\Business Standard\\Business Standard_2026-12-19.pdf",
+      "sha256": "0fbd6deba0e96c45f3e793d9cd054d7e33b9bde85af9715ec3810dadb17e2f5f",
+      "slug": "business-standard",
+      "source_url": "https://dailyepaper.in/business-standard-epaper-feb-2026/"
+    },
+    "business-standard:2026-12-21": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:09:10.055056+00:00",
+      "drive_id": "1aRQ7maDjHIH1ou_mx331cvp1y1pOQfed",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\English\\Business Standard\\Business Standard_2026-12-21.pdf",
+      "sha256": "90999c54f89392ccf7fa2e2802072eff61fb4c70ac289e4af82ddc68e85cb6a5",
+      "slug": "business-standard",
+      "source_url": "https://dailyepaper.in/business-standard-epaper-feb-2026/"
+    },
+    "chandrika:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:53:32.912442+00:00",
+      "drive_id": "1hNNXYU1ViiRzxop8Q7Ltx0TYqV_LlOeB",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Malayalam\\Chandrika\\Chandrika_2026-12-19.pdf",
+      "sha256": "972f8a6ba02b616f3aa52d9094b6eb4c4350e6b88c5046787959f59517f6bfd3",
+      "slug": "chandrika",
+      "source_url": "https://dailyepaper.in/chandrika-epaper-free-download-2026/"
+    },
+    "dainik-bhaskar:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:49:55.993130+00:00",
+      "drive_id": "19egiTAAFui8FYvT-QRT_IJcBfC6fNWO-",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Hindi\\Dainik Bhaskar\\Dainik Bhaskar_2026-12-19.pdf",
+      "sha256": "6cdad4d07260e79b23933325bd8747014d04b3e160164b199a28fb726ac5c400",
+      "slug": "dainik-bhaskar",
+      "source_url": "https://dailyepaper.in/dainik-bhaskar-epaper-free-downlaod-2026/"
+    },
+    "dainik-bhaskar:2026-12-21": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:10:41.033043+00:00",
+      "drive_id": "1H8W3Wn9Nxw7BnWX2XWbehzQRk4ChRSV6",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Hindi\\Dainik Bhaskar\\Dainik Bhaskar_2026-12-21.pdf",
+      "sha256": "85e8f3ddb22dc13a251c65674abd0946f574a0fb6163d7bdf7bc1566d6ffe024",
+      "slug": "dainik-bhaskar",
+      "source_url": "https://dailyepaper.in/dainik-bhaskar-epaper-free-downlaod-2026/"
+    },
+    "dainik-jagran:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:50:03.788453+00:00",
+      "drive_id": "1lePe-kPV9OSbXbyruXLr9ACs5ImYOQsM",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Hindi\\Dainik Jagran\\Dainik Jagran_2026-12-19.pdf",
+      "sha256": "f3262a9d4ab057a0f323a007d41a37c8f572f9246288d58461a2fdf588ead2c4",
+      "slug": "dainik-jagran",
+      "source_url": "https://dailyepaper.in/dainik-jagran-newspaper-free-download-2026/"
+    },
+    "dainik-jagran:2026-12-21": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:10:50.899117+00:00",
+      "drive_id": "1dIRiS6ZvT95a0IA1cLn0199NAq6Mmk3J",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Hindi\\Dainik Jagran\\Dainik Jagran_2026-12-21.pdf",
+      "sha256": "3dfe5debdca597707fbe27ea706dc911828ffb438c58ffc645da75c16df654f4",
+      "slug": "dainik-jagran",
+      "source_url": "https://dailyepaper.in/dainik-jagran-newspaper-free-download-2026/"
+    },
+    "dainik-janambhumi:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T14:00:22.488822+00:00",
+      "drive_id": "1TkF96i3CQgfBUhBtvA0WHdGG6WgWWgD1",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Assamese\\Dainik Janambhumi\\Dainik Janambhumi_2026-12-19.pdf",
+      "sha256": "e907058577a1cfd7890e6804ea963f8f8e8948e3de8fb9987275acb2ce76b4e9",
+      "slug": "dainik-janambhumi",
+      "source_url": "https://dailyepaper.in/dainik-janambhumi-epaper-free-download-2026/"
+    },
+    "deccan-herald:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:45:58.498077+00:00",
+      "drive_id": "1_18eNtXnWaNNmaD7hRD2rOLylpv4cNuK",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\English\\Deccan Herald\\Deccan Herald_2026-12-19.pdf",
+      "sha256": "cf2f853bb4e609d39447caaf1955283bc883bfb24e53a7a2d1f9f36f62ab743f",
+      "slug": "deccan-herald",
+      "source_url": "https://dailyepaper.in/deccan-herald-epaper-feb-2026/"
+    },
+    "deccan-herald:2026-12-21": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:09:28.952388+00:00",
+      "drive_id": "1iP40mJP4tYreWZPe_S8wcgyitCBumIem",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\English\\Deccan Herald\\Deccan Herald_2026-12-21.pdf",
+      "sha256": "d261f27303ba99f0f78b3c1e8348fd4d0842224f9b82f8e301e924f916c890f9",
+      "slug": "deccan-herald",
+      "source_url": "https://dailyepaper.in/deccan-herald-epaper-feb-2026/"
+    },
+    "dina-thanthi:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:28:31.180662+00:00",
+      "drive_id": "1F4p3nNUt_8LlvkBZ4Zq-4dsQ-iGXEHvf",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Tamil\\Dina Thanthi\\Dina Thanthi_2026-12-19.pdf",
+      "sha256": "e82538fd02935902940dabbd544d7a17019f7d5a87071592b79dd2feede41077",
+      "slug": "dina-thanthi",
+      "source_url": "https://dailyepaper.in/daily-thanthi-epaper-pdf/"
+    },
+    "dina-thanthi:2026-12-21": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:11:29.124761+00:00",
+      "drive_id": "1zz7h95Ouu8BJhy9kADgyc7d2tcPjFXp9",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Tamil\\Dina Thanthi\\Dina Thanthi_2026-12-21.pdf",
+      "sha256": "ed4397464d7c0f9292c0969e25e2da0166e79ab96b5d76955fdbbed707be63ba",
+      "slug": "dina-thanthi",
+      "source_url": "https://dailyepaper.in/daily-thanthi-epaper-pdf/"
+    },
+    "dinakaran:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:52:19.999356+00:00",
+      "drive_id": "1NcFr6938aL4RRT9c-fwcap_A9JYgYswT",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Tamil\\Dinakaran\\Dinakaran_2026-12-19.pdf",
+      "sha256": "17926d96d3f02535454a76eeba6657b7be3bdea61d4c0c094ef32baefa168789",
+      "slug": "dinakaran",
+      "source_url": "https://dailyepaper.in/dinakaran-epaper-free-download-2026/"
+    },
+    "dinakaran:2026-12-21": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:11:39.140493+00:00",
+      "drive_id": "1B7Lo0A-JpQiRRBJuRyWwNzOqh7ujdiZg",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Tamil\\Dinakaran\\Dinakaran_2026-12-21.pdf",
+      "sha256": "b679f1e5ad255aa77f6b81a625451761d08bb8e00b835c2fa100fc079bfc4cd0",
+      "slug": "dinakaran",
+      "source_url": "https://dailyepaper.in/dinakaran-epaper-free-download-2026/"
+    },
+    "dinamani:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:52:25.553864+00:00",
+      "drive_id": "1Y08WTOU4PEX0ljcCVADXI_oRAgpxeGCN",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Tamil\\Dinamani\\Dinamani_2026-12-19.pdf",
+      "sha256": "ee13056fb99f69b4fa4bfceffc169451bd7571c09392f5a590392106b5c057c5",
+      "slug": "dinamani",
+      "source_url": "https://dailyepaper.in/dinamani-epaper-free-download-2026/"
+    },
+    "dinamani:2026-12-21": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:11:47.808408+00:00",
+      "drive_id": "1tPYx7b5u5afS6EJx4mnz9x5Dfmqw41Lh",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Tamil\\Dinamani\\Dinamani_2026-12-21.pdf",
+      "sha256": "3acac14de3fc0735c12a2f97460c9b74aed92335670dde47c6c8859896191a64",
+      "slug": "dinamani",
+      "source_url": "https://dailyepaper.in/dinamani-epaper-free-download-2026/"
+    },
+    "divya-marathi:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:55:48.755780+00:00",
+      "drive_id": "1MigN4MWvPOwNpZotX3dA3MdGLpvW6uoP",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Marathi\\Divya Marathi\\Divya Marathi_2026-12-19.pdf",
+      "sha256": "1ae6670e60667d4c90eafec2984d736788e967d3bf0f167f1ddd070fd9bfb4b4",
+      "slug": "divya-marathi",
+      "source_url": "https://dailyepaper.in/divya-marathi-epaper-free-download-2026/"
+    },
+    "economic-times:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:47:22.153433+00:00",
+      "drive_id": "1vh2qZlWz-x35SNN0nlWfhdM4rzaFAKml",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\English\\The Economic Times\\The Economic Times_2026-12-19.pdf",
+      "sha256": "2a166eb6cf937e887ad4131e7973ddb09259537a4d4493f40f24e7e2a0e2c616",
+      "slug": "economic-times",
+      "source_url": "https://dailyepaper.in/economic-times-newspaper-today-2026/"
+    },
+    "economic-times:2026-12-21": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:10:00.155142+00:00",
+      "drive_id": "1aGUjHiD0SWtNV7r0uuhYA5vgtsbuY3jI",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\English\\The Economic Times\\The Economic Times_2026-12-21.pdf",
+      "sha256": "ce0f84ad4c87c70f714db61dff13cbb9fa93cf935dce90794278e6ec97840116",
+      "slug": "economic-times",
+      "source_url": "https://dailyepaper.in/economic-times-newspaper-today-2026/"
+    },
+    "eenadu:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:28:44.591863+00:00",
+      "drive_id": "1rZ4g1o2h7MLRIlEl7e_mO_BXAbizAaSO",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Telugu\\Eenadu\\Eenadu_2026-12-19.pdf",
+      "sha256": "1bc0be3099530bd35e7718aa23e917af29d30cef69e9160421192093761137cc",
+      "slug": "eenadu",
+      "source_url": "https://dailyepaper.in/eenadu-epaper-free-download-2026/"
+    },
+    "ei-samay:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:57:16.417130+00:00",
+      "drive_id": "1v8TgGO9pob5tAn_fbj4t0A11t2L4CVrW",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Bengali\\Ei Samay\\Ei Samay_2026-12-19.pdf",
+      "sha256": "73e13c52ffe2f4869afcee0624d580e511fc20a4bbe4e3dfac1da1c5f46d10ba",
+      "slug": "ei-samay",
+      "source_url": "https://dailyepaper.in/ei-samay-epaper-free-download-2026/"
+    },
+    "gujarat-samachar:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:57:55.234353+00:00",
+      "drive_id": "14-u6sqcNQZrYaLRv_laDK6l5Zn5lHMWL",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Gujarati\\Gujarat Samachar\\Gujarat Samachar_2026-12-19.pdf",
+      "sha256": "1541d293fb59e1412d7c2923fc284c550982d4fa3d336516f9846ddb2ff4429a",
+      "slug": "gujarat-samachar",
+      "source_url": "https://dailyepaper.in/gujarat-samachar-epaper-free-download-2026/"
+    },
+    "hindustan-hindi:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:50:46.339800+00:00",
+      "drive_id": "1piR5vo6sEQVYhQKVRQtowQp4Ibklf_-j",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Hindi\\Hindustan Hindi\\Hindustan Hindi_2026-12-19.pdf",
+      "sha256": "b1a5cacea1e02a71cf20f050ce9f8daf87fa078ca951c61207e264bc7dd1e616",
+      "slug": "hindustan-hindi",
+      "source_url": "https://dailyepaper.in/hindustan-epaper-2025/"
+    },
+    "hindustan-hindi:2026-12-21": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:11:04.731420+00:00",
+      "drive_id": "1L2x83v13TDyaaDRjUo6Rysg211bfe0v7",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Hindi\\Hindustan Hindi\\Hindustan Hindi_2026-12-21.pdf",
+      "sha256": "d55a3203c0e841d703e3641b6693f1fc073858772e861e80335ac1adce39f350",
+      "slug": "hindustan-hindi",
+      "source_url": "https://dailyepaper.in/hindustan-epaper-2025/"
+    },
+    "hindustan-times:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:46:14.433843+00:00",
+      "drive_id": "14euMZoGdLtoHGSGHIPhrMUN6iIf3tO3r",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\English\\Hindustan Times\\Hindustan Times_2026-12-19.pdf",
+      "sha256": "9ed8e4b006c7145d4023dc809fc381d221db53a97d1a728b8cbc1acbeca37531",
+      "slug": "hindustan-times",
+      "source_url": "https://dailyepaper.in/hindustan-times-epaper-download-2026/"
+    },
+    "hindustan-times:2026-12-21": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:09:46.640684+00:00",
+      "drive_id": "1TNVufIuA2xcgeiJ13SaYIhR234MeheUd",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\English\\Hindustan Times\\Hindustan Times_2026-12-21.pdf",
+      "sha256": "19c4697c1cf0428436cddbc91e8f56fe11e115a039dbe64f249cd24b09d1b425",
+      "slug": "hindustan-times",
+      "source_url": "https://dailyepaper.in/hindustan-times-epaper-download-2026/"
+    },
+    "inquilab:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T14:00:35.733940+00:00",
+      "drive_id": "1wzKtl2No_i3NSe3XC9__ii_Mk_0RaJaS",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Urdu\\Inquilab\\Inquilab_2026-12-19.pdf",
+      "sha256": "4cbb44053ceb540312ed07ce5566a57952d61c88f6d32e5b8f765d77d44eb8af",
+      "slug": "inquilab",
+      "source_url": "https://dailyepaper.in/inquilab-epaper-free-download-2026/"
+    },
+    "jag-bani:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:58:46.075139+00:00",
+      "drive_id": "1wfRVZnlBcVPkaBv_CVLrGnOiwvgelFCc",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Punjabi\\Jag Bani\\Jag Bani_2026-12-19.pdf",
+      "sha256": "6a277b0608ed1a95b690fc388a0dd11aa60fd0e7b8915c50c95496c2e4c2e166",
+      "slug": "jag-bani",
+      "source_url": "https://dailyepaper.in/jagbani-epaper-free-download-2026/"
+    },
+    "janmabhumi:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:53:43.827840+00:00",
+      "drive_id": "1qHUm6W8ZcQ4qLMXnNTH-eh4XrZqenW5l",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Malayalam\\Janmabhumi\\Janmabhumi_2026-12-19.pdf",
+      "sha256": "8ac191c94d8654a2a3b98fef118f47599cd9a1e718e73589be2b410acc706e9d",
+      "slug": "janmabhumi",
+      "source_url": "https://dailyepaper.in/janmabhumi-epaper-free-download-2026/"
+    },
+    "kannada-prabha:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:54:48.713567+00:00",
+      "drive_id": "1VsgfTMMT8HZ6SjuUQ5v7f0j7w7ATrnIQ",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Kannada\\Kannada Prabha\\Kannada Prabha_2026-12-19.pdf",
+      "sha256": "5c964b3c81503f01e52eb4939b6f5b930157f9e125a2eaeffa6b3d3be521665d",
+      "slug": "kannada-prabha",
+      "source_url": "https://dailyepaper.in/kannada-prabha-epaper-free-download-2026/"
+    },
+    "lokmat:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:56:00.863375+00:00",
+      "drive_id": "1SK7DH_HKFYRQQD7zJ49mai_upQ7uvezQ",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Marathi\\Lokmat\\Lokmat_2026-12-19.pdf",
+      "sha256": "3c68a0eb551c5b175afe91631d940f8ee97eb613f8a594623a4d88e3872768bd",
+      "slug": "lokmat",
+      "source_url": "https://dailyepaper.in/lokmat-epaper-download-2026/"
+    },
+    "loksatta:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:56:13.546641+00:00",
+      "drive_id": "1fX5hvaHhgXo0WAMe74IsONv2g_K4Httc",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Marathi\\Loksatta\\Loksatta_2026-12-19.pdf",
+      "sha256": "ee536e8c5bc3093d9b8030589df81179c37f936aea89ac95f2e0553fec92b8f0",
+      "slug": "loksatta",
+      "source_url": "https://dailyepaper.in/loksatta-newspaper-free-download-2026/"
+    },
+    "madhyamam:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:54:04.737365+00:00",
+      "drive_id": "1uClaX6QagJY6q3rbJZLXDzEgtS4vsGCX",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Malayalam\\Madhyamam\\Madhyamam_2026-12-19.pdf",
+      "sha256": "8b7b1e560adb09007c82712a0777cbfb4d6ee4da2ba67c102d334a7769f0ec45",
+      "slug": "madhyamam",
+      "source_url": "https://dailyepaper.in/madhyamam-epaper-free-download-2026/"
+    },
+    "maharashtra-times:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:56:36.671211+00:00",
+      "drive_id": "1LCMy9I4JH0PMY35AgFMrPJQglixXO81j",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Marathi\\Maharashtra Times\\Maharashtra Times_2026-12-19.pdf",
+      "sha256": "1cefb378ebc150e386e7f2ac578efbb0b9b4fd49a35d7a36855be0b7c2294e00",
+      "slug": "maharashtra-times",
+      "source_url": "https://dailyepaper.in/maharashtra-times-epaper-free-download-2026/"
+    },
+    "malayala-manorama:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:54:16.222361+00:00",
+      "drive_id": "1Qf0uT_wh7GkwrW2qX7zoz1CXv1OclAet",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Malayalam\\Malayala Manorama\\Malayala Manorama_2026-12-19.pdf",
+      "sha256": "8096c1c25c0123192e68b1464016ea0375f074150fd390ab3bfcfbe85d2b103e",
+      "slug": "malayala-manorama",
+      "source_url": "https://dailyepaper.in/malayala-manorama-epaper-today-download-2026/"
+    },
+    "namasthe-telangana:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:52:58.460522+00:00",
+      "drive_id": "1rEHdbtSjIx9dC7N1MX4a5fBQcBPA175r",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Telugu\\Namasthe Telangana\\Namasthe Telangana_2026-12-19.pdf",
+      "sha256": "685d5859bc5724288cf3215f960e39f96520f1142f4cdc6741df8be988661848",
+      "slug": "namasthe-telangana",
+      "source_url": "https://dailyepaper.in/namasthe-telangana-epaper-free-download-2026/"
+    },
+    "navbharat-times:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:52:12.308390+00:00",
+      "drive_id": "1m5kAAnLE-t_-7yIescuoSEX5UVFkFSGe",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Hindi\\Navbharat Times\\Navbharat Times_2026-12-19.pdf",
+      "sha256": "5d9abd36d75799652e8d4d5b0cd754b96b16ca6fe297eb427c47fb0bfe0ebae6",
+      "slug": "navbharat-times",
+      "source_url": "https://dailyepaper.in/navbharat-times-epaper-free-download-2026/"
+    },
+    "navbharat-times:2026-12-21": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:11:16.107825+00:00",
+      "drive_id": "16YIuiZMbSTNFoFfA7tA6InovAvK8HmSr",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Hindi\\Navbharat Times\\Navbharat Times_2026-12-21.pdf",
+      "sha256": "72ec8fecb8d0dcad0aa5072f8c59a15b992aa125b5625cbd26f60d6f94410e34",
+      "slug": "navbharat-times",
+      "source_url": "https://dailyepaper.in/navbharat-times-epaper-free-download-2026/"
+    },
+    "navgujarat-samay:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:58:05.292130+00:00",
+      "drive_id": "1ACCTKfefK0eO2zvbbrvstBTRmXZeV5Gm",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Gujarati\\NavGujarat Samay\\NavGujarat Samay_2026-12-19.pdf",
+      "sha256": "eb4739e790560d942575b1255a12bfbca49a7e88ff0b80cb0d5290cfe5d7f2b2",
+      "slug": "navgujarat-samay",
+      "source_url": "https://dailyepaper.in/navgujarat-samay-epaper-free-download-2026/"
+    },
+    "pragativadi:2026-09-03": {
+      "date": "2026-09-03",
+      "downloaded_at": "2026-12-20T13:59:06.359736+00:00",
+      "drive_id": "1njMVSnqD41BEFXF9EWI5p906JqixXwWj",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Odia\\Pragativadi\\Pragativadi_2026-09-03.pdf",
+      "sha256": "33fc9dd8a4812f2449e89641ae8849dd34b77f52e501c82ca9cdeebc81ea9ae4",
+      "slug": "pragativadi",
+      "source_url": "https://dailyepaper.in/pragativadi-epaper-free-download-2026/"
+    },
+    "prajavani:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:54:59.049756+00:00",
+      "drive_id": "1tgtmQV8zfrMFA-LZOVwDuu0paqsy1JCZ",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Kannada\\Prajavani\\Prajavani_2026-12-19.pdf",
+      "sha256": "0a1c178e77264af723155797698fd5dccfa5ca1aa85708efc778d04dc1936fef",
+      "slug": "prajavani",
+      "source_url": "https://dailyepaper.in/prajavani-epaper-free-download-2026/"
+    },
+    "prameya:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:59:23.320820+00:00",
+      "drive_id": "1wgpXZz2IZiE74HFOLHMpWVBEcde9Ex7E",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Odia\\Prameya\\Prameya_2026-12-19.pdf",
+      "sha256": "ee0ac8a7b24f37bcc0866075e6cc282aa8850b8fe87e9fe4a460e3fd85dbaa6d",
+      "slug": "prameya",
+      "source_url": "https://dailyepaper.in/prameya-epaper-free-download-2026/"
+    },
+    "pudhari:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:56:51.757218+00:00",
+      "drive_id": "1YQD-tFSA1Ok-7Pp27NxZ1rrJnmB3uXCY",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Marathi\\Pudhari\\Pudhari_2026-12-19.pdf",
+      "sha256": "40529048480093b9f685d1893a336324cb4b0ad4e894bc8224774e7138e78b35",
+      "slug": "pudhari",
+      "source_url": "https://dailyepaper.in/pudhari-epaper-free-download-2026/"
+    },
+    "punjabi-jagran:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:58:57.371642+00:00",
+      "drive_id": "1dhq6OqJyJFubOmGd0qtDjrkyVZafJ_EW",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Punjabi\\Punjabi Jagran\\Punjabi Jagran_2026-12-19.pdf",
+      "sha256": "5a6bf2dee8c7b9da63182eb369e34578daa3784c68fd76ceb70d0e92322d19d4",
+      "slug": "punjabi-jagran",
+      "source_url": "https://dailyepaper.in/punjabi-jagran-epaper-free-download-2026/"
+    },
+    "sakshi:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:53:12.104325+00:00",
+      "drive_id": "136MBYH4_-9kB2ZB9_d1xOsezfSaHu-jc",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Telugu\\Sakshi\\Sakshi_2026-12-19.pdf",
+      "sha256": "2db81b2b29266f6e3338142a15307f3895ce321e79a03ead9c26b1ddbd665842",
+      "slug": "sakshi",
+      "source_url": "https://dailyepaper.in/sakshi-epaper-free-download-2026/"
+    },
+    "samaja:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:59:36.250781+00:00",
+      "drive_id": "1Y--QVa4jTrfkc5TUxL3s8M1a6aupoDve",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Odia\\Samaja\\Samaja_2026-12-19.pdf",
+      "sha256": "0c1e8d68d7b5631c74c25ca7d7abb7c9df21bdbf7e64a67f266482baf34a1ebc",
+      "slug": "samaja",
+      "source_url": "https://dailyepaper.in/the-samaja-epaper-free-download-2026/"
+    },
+    "sambad:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:59:52.216336+00:00",
+      "drive_id": "1-55nf1M19GQoH7xRz3v-U9TufvT7sFde",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Odia\\Sambad\\Sambad_2026-12-19.pdf",
+      "sha256": "9e7b84e83d5af192a2b0a4dbcb61a9ffae2e4b6f6d8d2426caa9d063f41d40e0",
+      "slug": "sambad",
+      "source_url": "https://dailyepaper.in/sambad-epaper-free-download-2026/"
+    },
+    "sandesh:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:58:18.808038+00:00",
+      "drive_id": "1rPd5_iNs_jX50XkT9w46mIOFK7Lkv9LE",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Gujarati\\Sandesh\\Sandesh_2026-12-19.pdf",
+      "sha256": "91feb86cfd50d042f798f6d70f100b1f7db67db7ca450828efeb3bb6743311b9",
+      "slug": "sandesh",
+      "source_url": "https://dailyepaper.in/sandesh-epaper-free-download-2026/"
+    },
+    "sangbad-pratidin:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:57:30.837434+00:00",
+      "drive_id": "1orfVAmrQzVXYN0Xp_sU0GFJW9FXzqy-8",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Bengali\\Sangbad Pratidin\\Sangbad Pratidin_2026-12-19.pdf",
+      "sha256": "6fb3ae966b2e60a1ad3480719c14538decc8371efeda10b257ac041d20c6aef7",
+      "slug": "sangbad-pratidin",
+      "source_url": "https://dailyepaper.in/sangbad-pratidin-epaper-free-download-2026/"
+    },
+    "siasat-daily:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T14:00:54.950838+00:00",
+      "drive_id": "1TgOEZW8iEsKHGDASrrqc9UpnRTkzlFG8",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Urdu\\Siasat Daily\\Siasat Daily_2026-12-19.pdf",
+      "sha256": "8ce1ce66bf10c8a15743b3e60da5d4175117b0866dbca7b3c3113e1f2d332e78",
+      "slug": "siasat-daily",
+      "source_url": "https://dailyepaper.in/siasat-daily-epaper-free-download-2026/"
+    },
+    "suprabhaatham:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:54:35.490132+00:00",
+      "drive_id": "1t-PyRhYydKSEIi2nHUdWoOrcXgrBhKSq",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Malayalam\\Suprabhaatham\\Suprabhaatham_2026-12-19.pdf",
+      "sha256": "472421840f795b5f2067236dc392a94cc30c70f3bf08d1a6ae688fa1858b64e7",
+      "slug": "suprabhaatham",
+      "source_url": "https://dailyepaper.in/suprabhaatham-epaper-free-download-2026/"
+    },
+    "the-hindu-tamil:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:52:34.018990+00:00",
+      "drive_id": "1qkthbNoCwnphubcBK5trRlycBEjENm3o",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Tamil\\Hindu Tamil Thisai\\Hindu Tamil Thisai_2026-12-19.pdf",
+      "sha256": "0d541b45c1ef6c5381c8b036d64a5dfcb42786baeb719e43fd90a79f40528626",
+      "slug": "the-hindu-tamil",
+      "source_url": "https://dailyepaper.in/the-hindu-tamil-epaper-free-download-2026/"
+    },
+    "the-hindu-tamil:2026-12-21": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:11:58.681455+00:00",
+      "drive_id": "1CXO5-8h26LqWQ1mrPyGpYdRZAL_QuZ0Q",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Tamil\\Hindu Tamil Thisai\\Hindu Tamil Thisai_2026-12-21.pdf",
+      "sha256": "f2ed1085d7ec115044458d5c1a920040dd2967133ba850f5066f1a03e6bb42ff",
+      "slug": "the-hindu-tamil",
+      "source_url": "https://dailyepaper.in/the-hindu-tamil-epaper-free-download-2026/"
+    },
+    "times-of-india:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:28:02.049700+00:00",
+      "drive_id": "1I0UTa2WTDs8xvdTFWI5nTVlaHKCmsFM1",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\English\\The Times of India\\The Times of India_2026-12-19.pdf",
+      "sha256": "8f7a88fef4048638c2f96f7f7a3a5a16a91916fd77bb750936c4174752de9dc4",
+      "slug": "times-of-india",
+      "source_url": "https://dailyepaper.in/times-of-india-epaper-pdf-free-download-2026/"
+    },
+    "times-of-india:2026-12-21": {
+      "date": "2026-12-21",
+      "downloaded_at": "2026-12-21T08:10:15.544979+00:00",
+      "drive_id": "1-UC8FXWhbT84ogiXymeDe-jVCEtZK51U",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\English\\The Times of India\\The Times of India_2026-12-21.pdf",
+      "sha256": "649c7f5adcb6985eeb84f03d08f875ae6f640233b3277387693386f53ecc67f0",
+      "slug": "times-of-india",
+      "source_url": "https://dailyepaper.in/times-of-india-epaper-pdf-free-download-2026/"
+    },
+    "udayavani:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:55:09.950215+00:00",
+      "drive_id": "1XRTjafEb5yWbOBIWQ8zikKKoZLlStPRR",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Kannada\\Udayavani\\Udayavani_2026-12-19.pdf",
+      "sha256": "68a341af68f841868c1144a380843e122ee03f214021d981d2cb532263ab5c6a",
+      "slug": "udayavani",
+      "source_url": "https://dailyepaper.in/udayavani-epaper-free-download-2026/"
+    },
+    "vartha-bharati:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:55:20.596008+00:00",
+      "drive_id": "1nQf5vX1GOPXGlmphTWvTbLJeoXibllrA",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Kannada\\Vartha Bharati\\Vartha Bharati_2026-12-19.pdf",
+      "sha256": "b2e692c495443fa152de9f4d4943c4f621f6e38913ac7b440183b2d28547a345",
+      "slug": "vartha-bharati",
+      "source_url": "https://dailyepaper.in/vartha-bharati-epaper-free-download-2026/"
+    },
+    "vijaya-karnataka:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:55:37.660746+00:00",
+      "drive_id": "1O12IcmY_RNY-jUjHRpmMdirch5ywd7fh",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Kannada\\Vijaya Karnataka\\Vijaya Karnataka_2026-12-19.pdf",
+      "sha256": "2ae1009667812b1cd1574166de21a5647fdc51c942e726ce413f99bf5bab832a",
+      "slug": "vijaya-karnataka",
+      "source_url": "https://dailyepaper.in/vijay-karnataka-epaper-free-download-2026/"
+    },
+    "visalaandhra:2026-12-19": {
+      "date": "2026-12-19",
+      "downloaded_at": "2026-12-20T13:53:21.870569+00:00",
+      "drive_id": "1xl2G4PrsFW8MMlomkEBYIUbNFEvR9vtW",
+      "file_path": "D:\\mini pro\\epaper_platform\\web\\public\\downloads\\Telugu\\Visalaandhra\\Visalaandhra_2026-12-19.pdf",
+      "sha256": "f3dd268ac669c5dd824196e487e3d89b1ea88e756a0b964df724d317312e78ac",
+      "slug": "visalaandhra",
+      "source_url": "https://dailyepaper.in/visalaandhra-epaper-free-download-2026/"
+    }
+  },
+  "version": 1
+}

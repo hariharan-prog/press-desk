@@ -1,0 +1,12 @@
+node_modules/
+.next/
+public/downloads/
+data/users.json
+data/smart-news-users.json
+data/.session_secret
+.env*.local
+../pipeline/
+../bot/
+../supabase/
+*.py
+requirements.txt

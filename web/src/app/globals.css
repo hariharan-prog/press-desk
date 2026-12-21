@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-serif: "Merriweather", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --font-merriweather: "Merriweather", Georgia, "Times New Roman", serif;
+  --font-inter: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --paper-bg: #f6f3ed;
+  --paper-surface: #ffffff;
+  --paper-subtle: #eeeae1;
+  --ink-primary: #141b24;
+  --ink-secondary: #4e5662;
+  --ink-border: #dcd5c8;
+  --accent-press: #1e3a5f;
+  --accent-vermilion: #b9382c;
+}
+
+.dark {
+  --paper-bg: #0f141b;
+  --paper-surface: #161d27;
+  --paper-subtle: #1e2734;
+  --ink-primary: #f1eee7;
+  --ink-secondary: #9aa5b4;
+  --ink-border: #2a3444;
+  --accent-press: #5b93d6;
+  --accent-vermilion: #e06155;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper-bg);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Hide scrollbars cleanly for horizontal chip bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

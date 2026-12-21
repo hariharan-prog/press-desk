@@ -1,0 +1,543 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  BookOpen,
+  CheckCircle2,
+  FileText,
+  Loader2,
+  Mail,
+  Moon,
+  Newspaper,
+  Search,
+  Settings2,
+  Sparkles,
+  Sun,
+  X,
+} from "lucide-react";
+import type { SmartNewsArticle } from "@/lib/smartNewsFeed";
+import {
+  SMART_NEWS_CATEGORIES,
+  formatDeliveryTime,
+  type SmartNewsPreferences,
+} from "@/types/smartNews";
+
+const THEME_STORAGE_KEY = "pressdesk_theme";
+
+interface FeedPayload {
+  source: "supabase" | "ocr" | "preview";
+  generatedAt: string;
+  pipeline: {
+    mode: string;
+    targetDpi: number;
+    maxPageWidthPx: number;
+    tileGrid: string;
+    tileOverlapRatio: number;
+    dedupThreshold: number;
+    engine: string;
+  } | null;
+  totalPapers: number;
+  totalAvailableArticles: number;
+  totalMatchedArticles: number;
+  articles: SmartNewsArticle[];
+}
+
+const CATEGORY_STYLES: Record<string, string> = {
+  Politics: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-900",
+  Business: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-900",
+  Sports: "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-900",
+  Cinema: "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-900",
+  Technology: "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-900",
+  Editorial: "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-900",
+  National: "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
+  World: "bg-cyan-50 text-cyan-800 border-cyan-200 dark:bg-cyan-950/50 dark:text-cyan-300 dark:border-cyan-900",
+  Education: "bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-900",
+  Health: "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-900",
+  "Local News": "bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-900",
+};
+
+export default function SmartNewsHomePage() {
+  const [preferences, setPreferences] = useState<SmartNewsPreferences | null>(null);
+  const [feed, setFeed] = useState<FeedPayload | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isDark, setIsDark] = useState(false);
+
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeArticle, setActiveArticle] = useState<SmartNewsArticle | null>(null);
+
+  const [sendingEmail, setSendingEmail] = useState(false);
+  const [emailStatus, setEmailStatus] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
+
+  const loadData = useCallback(async () => {
+    setIsLoading(true);
+    try {
+      const [prefRes, feedRes] = await Promise.all([
+        fetch("/api/smart-news", { cache: "no-store" }),
+        fetch("/api/smart-news/feed", { cache: "no-store" }),
+      ]);
+      const prefJson = prefRes.ok
+        ? ((await prefRes.json()) as { preferences?: SmartNewsPreferences | null })
+        : { preferences: null };
+      const feedJson = feedRes.ok
+        ? ((await feedRes.json()) as FeedPayload)
+        : null;
+      setPreferences(prefJson.preferences ?? null);
+      setFeed(feedJson);
+    } catch {
+      setPreferences(null);
+      setFeed(null);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    setIsDark(document.documentElement.classList.contains("dark"));
+    void loadData();
+  }, [loadData]);
+
+  const toggleTheme = () => {
+    setIsDark((prev) => {
+      const next = !prev;
+      document.documentElement.classList.toggle("dark", next);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, next ? "dark" : "light");
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  const handleSendEmailDigest = async (mode: "digest" | "separate" | "both") => {
+    if (!preferences) return;
+    setEmailStatus(null);
+    setSendingEmail(true);
+    try {
+      const res = await fetch("/api/smart-news/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId: preferences.userId, mode }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        sentTo?: string;
+        emailsSent?: number;
+        sentCategories?: string[];
+        sentCount?: number;
+        error?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setEmailStatus({
+          type: "error",
+          text: data.error ?? "Could not send email digest.",
+        });
+        return;
+      }
+      const modeLabel =
+        mode === "digest"
+          ? "entire digest"
+          : mode === "separate"
+          ? `separate emails (${data.sentCategories?.join(", ") || "categories"})`
+          : "entire digest + separate category emails";
+      setEmailStatus({
+        type: "success",
+        text: `Sent ${data.emailsSent ?? 1} email(s) [${modeLabel}] covering ${data.sentCount ?? 0} stories to ${data.sentTo ?? preferences.email}.`,
+      });
+    } catch {
+      setEmailStatus({
+        type: "error",
+        text: "Network error while sending email digest.",
+      });
+    } finally {
+      setSendingEmail(false);
+    }
+  };
+
+  const visibleArticles = useMemo(() => {
+    const base = feed?.articles ?? [];
+    const q = searchQuery.trim().toLowerCase();
+    return base.filter((article) => {
+      if (selectedCategory !== "All" && article.category !== selectedCategory) {
+        return false;
+      }
+      if (q) {
+        const hay = `${article.headlineEn} ${article.summaryEn} ${article.originalHeadline} ${article.paperName} ${article.language} ${article.category}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [feed, selectedCategory, searchQuery]);
+
+  const emailEnabled = Boolean(preferences?.deliveryChannels.includes("email"));
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[var(--paper-bg)]">
+      <header className="sticky top-0 z-30 border-b border-[var(--ink-border)] bg-[var(--paper-surface)]/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-3 lg:px-6">
+          <div className="flex items-center gap-3 min-w-0">
+            <Link
+              href="/"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--ink-border)] px-3 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)] shrink-0"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Newsstand</span>
+            </Link>
+            <div className="flex items-center gap-2 min-w-0">
+              <Sparkles className="h-4 w-4 shrink-0 text-[var(--accent-vermilion)]" />
+              <span className="truncate font-editorial text-base font-bold text-[var(--ink-primary)]">
+                Smart News Home
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <Link
+              href="/smart-news"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--ink-border)] bg-[var(--paper-surface)] px-3 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)]"
+            >
+              <Settings2 className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Preferences</span>
+            </Link>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--ink-border)] bg-[var(--paper-surface)] text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)]"
+            >
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 lg:px-6 space-y-6">
+        {isLoading ? (
+          <div className="flex items-center justify-center gap-2.5 rounded-2xl border border-[var(--ink-border)] bg-[var(--paper-surface)] py-20 text-sm text-[var(--ink-secondary)]">
+            <Loader2 className="h-5 w-5 animate-spin text-[var(--accent-press)]" />
+            Loading your personalized Smart News feed…
+          </div>
+        ) : !preferences ? (
+          <section className="mx-auto flex max-w-lg flex-col items-center rounded-2xl border border-[var(--ink-border)] bg-[var(--paper-surface)] px-6 py-12 text-center shadow-sm">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#14202e]/8 text-[#14202e] dark:bg-[#5b93d6]/15 dark:text-[#5b93d6]">
+              <Sparkles className="h-6 w-6" />
+            </div>
+            <h1 className="mt-4 font-editorial text-2xl font-bold text-[var(--ink-primary)]">
+              Set up Smart News first
+            </h1>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Pick your favorite categories, languages, and email preferences once to
+              unlock your personalized Smart News feed.
+            </p>
+            <Link
+              href="/smart-news"
+              className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#14202e] px-6 text-sm font-semibold text-[#f6f3ed] hover:bg-[#1e3a5f] dark:bg-[#5b93d6] dark:text-[#0f141b]"
+            >
+              Personalize Smart News
+            </Link>
+          </section>
+        ) : (
+          <>
+            {/* Masthead Summary & Email Digest Action */}
+            <section className="rounded-2xl border border-[var(--ink-border)] bg-[var(--paper-surface)] p-5 shadow-xs space-y-4">
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                        feed?.source === "supabase" || feed?.source === "ocr"
+                          ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300"
+                          : "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900 dark:bg-amber-950/50 dark:text-amber-200"
+                      }`}
+                    >
+                      <FileText className="h-3 w-3" />
+                      {(feed?.source === "supabase" || feed?.source === "ocr") && feed.pipeline
+                        ? `Live OCR: ${feed.totalPapers} papers · ${feed.totalAvailableArticles} stories (${feed.pipeline.targetDpi} DPI)`
+                        : "Sample Preview Feed — Run bot/ocr_translator.py with GEMINI_API_KEY to load all 51 papers"}
+                    </span>
+                    <span className="text-[11px] text-[var(--ink-secondary)]">
+                      {visibleArticles.length} stories matched
+                    </span>
+                  </div>
+                  <h1 className="font-editorial text-2xl font-bold text-[var(--ink-primary)] sm:text-3xl">
+                    Your Daily Smart News Brief
+                  </h1>
+                  <p className="text-xs text-[var(--ink-secondary)]">
+                    Scheduled daily at{" "}
+                    <strong>{formatDeliveryTime(preferences.deliveryTime)}</strong> · Email:{" "}
+                    <strong>{preferences.email}</strong>
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  {emailEnabled && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => void handleSendEmailDigest("digest")}
+                        disabled={sendingEmail}
+                        className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-[var(--ink-border)] bg-[var(--paper-bg)] px-3.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)] disabled:opacity-60"
+                      >
+                        <Mail className="h-3.5 w-3.5" />
+                        Entire Digest
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void handleSendEmailDigest("separate")}
+                        disabled={sendingEmail}
+                        className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-[var(--ink-border)] bg-[var(--paper-bg)] px-3.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)] disabled:opacity-60"
+                      >
+                        <Mail className="h-3.5 w-3.5" />
+                        Separate Emails
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void handleSendEmailDigest("both")}
+                        disabled={sendingEmail}
+                        className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-[#14202e] px-4 text-xs font-semibold text-[#f6f3ed] hover:bg-[#1e3a5f] disabled:opacity-60 dark:bg-[#5b93d6] dark:text-[#0f141b]"
+                      >
+                        {sendingEmail ? (
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        ) : (
+                          <Mail className="h-3.5 w-3.5" />
+                        )}
+                        {sendingEmail ? "Sending…" : "Send Both"}
+                      </button>
+                    </>
+                  )}
+
+                  <Link
+                    href="/smart-news"
+                    className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[var(--ink-border)] bg-[var(--paper-bg)] px-4 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)]"
+                  >
+                    <Settings2 className="h-3.5 w-3.5" />
+                    Edit Preferences
+                  </Link>
+                </div>
+              </div>
+
+              {emailStatus && (
+                <div
+                  role="status"
+                  className={`flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-xs font-medium ${
+                    emailStatus.type === "success"
+                      ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300"
+                      : "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-300"
+                  }`}
+                >
+                  {emailStatus.type === "success" && (
+                    <CheckCircle2 className="h-4 w-4 shrink-0" />
+                  )}
+                  <span className="flex-1">{emailStatus.text}</span>
+                  <button
+                    type="button"
+                    onClick={() => setEmailStatus(null)}
+                    aria-label="Dismiss status"
+                    className="rounded p-0.5 hover:bg-black/10"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              )}
+
+              {/* Search & Category Filter Row */}
+              <div className="flex flex-col gap-3 border-t border-[var(--ink-border)] pt-4 md:flex-row md:items-center md:justify-between">
+                <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCategory("All")}
+                    className={`shrink-0 rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
+                      selectedCategory === "All"
+                        ? "border-[#14202e] bg-[#14202e] text-[#f6f3ed] dark:border-[#5b93d6] dark:bg-[#5b93d6] dark:text-[#0f141b]"
+                        : "border-[var(--ink-border)] bg-[var(--paper-bg)] text-[var(--ink-secondary)]"
+                    }`}
+                  >
+                    All ({feed?.articles.length ?? 0})
+                  </button>
+                  {SMART_NEWS_CATEGORIES.filter((c) =>
+                    preferences.categories.includes(c.value)
+                  ).map((cat) => (
+                    <button
+                      key={cat.value}
+                      type="button"
+                      onClick={() => setSelectedCategory(cat.value)}
+                      className={`shrink-0 rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
+                        selectedCategory === cat.value
+                          ? "border-[#14202e] bg-[#14202e] text-[#f6f3ed] dark:border-[#5b93d6] dark:bg-[#5b93d6] dark:text-[#0f141b]"
+                          : "border-[var(--ink-border)] bg-[var(--paper-bg)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                      }`}
+                    >
+                      {cat.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="relative w-full md:w-72 shrink-0">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-secondary)]" />
+                  <input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Filter translated headlines…"
+                    className="h-9 w-full rounded-lg border border-[var(--ink-border)] bg-[var(--paper-bg)] pl-8 pr-3 text-xs text-[var(--ink-primary)] focus:border-[var(--accent-press)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-press)]/20"
+                  />
+                </div>
+              </div>
+            </section>
+
+            {/* Articles Grid */}
+            {visibleArticles.length > 0 ? (
+              <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                {visibleArticles.map((article) => {
+                  const pill =
+                    CATEGORY_STYLES[article.category] ?? CATEGORY_STYLES.National;
+                  return (
+                    <article
+                      key={article.id}
+                      className="flex flex-col justify-between rounded-xl border border-[var(--ink-border)] bg-[var(--paper-surface)] p-4 transition-all hover:border-[var(--accent-press)]/50 hover:shadow-md"
+                    >
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span
+                            className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${pill}`}
+                          >
+                            {article.category}
+                          </span>
+                          <span className="text-[11px] font-medium text-[var(--ink-secondary)]">
+                            {article.language} · p.{article.pageNumber}
+                          </span>
+                        </div>
+
+                        <h2 className="mt-3 font-editorial text-base font-bold leading-snug text-[var(--ink-primary)]">
+                          {article.headlineEn}
+                        </h2>
+
+                        {article.originalHeadline &&
+                          article.originalHeadline !== article.headlineEn && (
+                            <p className="mt-1 line-clamp-1 text-xs italic text-[var(--ink-secondary)]">
+                              {article.originalHeadline}
+                            </p>
+                          )}
+
+                        <p className="mt-2.5 line-clamp-4 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                          {article.summaryEn}
+                        </p>
+                      </div>
+
+                      <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--ink-border)] pt-3 text-xs">
+                        <Link
+                          href={`/paper/${article.paperSlug}?tab=epaper`}
+                          className="truncate font-semibold text-[var(--accent-press)] hover:underline"
+                        >
+                          {article.paperName}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setActiveArticle(article)}
+                          className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--ink-border)] bg-[var(--paper-bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)]"
+                        >
+                          <BookOpen className="h-3 w-3" />
+                          Read full
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </section>
+            ) : (
+              <div className="flex flex-col items-center rounded-2xl border border-dashed border-[var(--ink-border)] bg-[var(--paper-surface)] py-14 text-center px-4">
+                <Newspaper className="h-9 w-9 text-[var(--ink-secondary)]/60" />
+                <h2 className="mt-3 font-editorial text-lg font-bold text-[var(--ink-primary)]">
+                  No stories match this filter
+                </h2>
+                <p className="mt-1 text-sm text-[var(--ink-secondary)]">
+                  Try clearing your search or selecting another category.
+                </p>
+              </div>
+            )}
+          </>
+        )}
+      </main>
+
+      {/* Full Translation Reader Modal */}
+      {activeArticle && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+          onClick={() => setActiveArticle(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="sn-reader-title"
+        >
+          <div
+            className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[var(--ink-border)] bg-[var(--paper-surface)] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3 border-b border-[var(--ink-border)] p-5">
+              <div className="space-y-1">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-vermilion)]">
+                  {activeArticle.category} · {activeArticle.paperName} (
+                  {activeArticle.language}, Page {activeArticle.pageNumber})
+                </div>
+                <h2
+                  id="sn-reader-title"
+                  className="font-editorial text-xl font-bold leading-snug text-[var(--ink-primary)]"
+                >
+                  {activeArticle.headlineEn}
+                </h2>
+                {activeArticle.originalHeadline &&
+                  activeArticle.originalHeadline !== activeArticle.headlineEn && (
+                    <p className="text-xs italic text-[var(--ink-secondary)]">
+                      {activeArticle.originalHeadline}
+                    </p>
+                  )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveArticle(null)}
+                aria-label="Close article"
+                className="rounded-lg border border-[var(--ink-border)] p-1.5 text-[var(--ink-secondary)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink-primary)]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="overflow-y-auto p-5 space-y-4">
+              <div className="rounded-lg border border-[var(--ink-border)] bg-[var(--paper-bg)] p-3.5 text-sm leading-relaxed text-[var(--ink-primary)]">
+                <strong className="block text-[11px] uppercase tracking-wider text-[var(--ink-secondary)] mb-1">
+                  Summary
+                </strong>
+                {activeArticle.summaryEn}
+              </div>
+
+              <div className="space-y-2 text-sm leading-relaxed text-[var(--ink-primary)] whitespace-pre-line">
+                <strong className="block text-[11px] uppercase tracking-wider text-[var(--ink-secondary)]">
+                  Full English Translation
+                </strong>
+                {activeArticle.fullTextEn}
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 border-t border-[var(--ink-border)] bg-[var(--paper-subtle)] px-5 py-3">
+              <span className="text-[11px] text-[var(--ink-secondary)]">
+                {activeArticle.editionDate}
+                {activeArticle.effectiveDpi ? ` · ${activeArticle.effectiveDpi} DPI OCR` : ""}
+              </span>
+              <Link
+                href={`/paper/${activeArticle.paperSlug}?tab=epaper`}
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#14202e] px-3 text-xs font-semibold text-[#f6f3ed] hover:bg-[#1e3a5f] dark:bg-[#5b93d6] dark:text-[#0f141b]"
+              >
+                Open Original ePaper
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

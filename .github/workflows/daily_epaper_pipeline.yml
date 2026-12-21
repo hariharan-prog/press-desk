@@ -1,0 +1,106 @@
+name: Daily ePaper OCR & Translation Pipeline
+
+on:
+  workflow_run:
+    workflows: ["Daily ePaper Harvester"]
+    types:
+      - completed
+  schedule:
+    # 10:30 AM IST (05:00 UTC) fallback in case harvester ran externally (Vercel / Supabase)
+    - cron: "0 5 * * *"
+    # 02:30 PM IST (09:00 UTC) afternoon catch-up for late regional uploads
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+    inputs:
+      language:
+        description: "Optional language filter (e.g. Tamil, Hindi, English)"
+        required: false
+        type: string
+      max_papers:
+        description: "Optional cap on number of papers (0 = all)"
+        required: false
+        default: "0"
+        type: string
+      max_pages:
+        description: "Optional cap on pages per PDF (0 = all)"
+        required: false
+        default: "0"
+        type: string
+      dispatch_emails:
+        description: "Trigger subscriber email digests after Supabase sync"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: epaper-ocr-pipeline
+  cancel-in-progress: false
+
+jobs:
+  process_epapers:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Tesseract OCR and Indic language packs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            tesseract-ocr \
+            tesseract-ocr-eng \
+            tesseract-ocr-hin \
+            tesseract-ocr-tam \
+            tesseract-ocr-tel \
+            tesseract-ocr-mal \
+            tesseract-ocr-kan \
+            tesseract-ocr-mar \
+            tesseract-ocr-ben \
+            tesseract-ocr-guj \
+            tesseract-ocr-pan \
+            tesseract-ocr-ori \
+            tesseract-ocr-asm \
+            tesseract-ocr-urd
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install pipeline Python dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Run standalone ePaper processor (OCR, Translation, Categorization, Supabase Sync)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          HARVEST_SYNC_TOKEN: ${{ secrets.HARVEST_SYNC_TOKEN }}
+          PRESSDESK_SITE_URL: ${{ secrets.PRESSDESK_SITE_URL }}
+          PIPELINE_DPI: "250"
+          PIPELINE_MAX_WORKERS: "2"
+          PIPELINE_KEEP_DAYS: "2"
+          AUTO_DISPATCH_EMAILS: "true"
+        run: |
+          ARGS=""
+          if [ -n "${{ github.event.inputs.language }}" ]; then
+            ARGS="$ARGS --language ${{ github.event.inputs.language }}"
+          fi
+          if [ -n "${{ github.event.inputs.max_papers }}" ] && [ "${{ github.event.inputs.max_papers }}" != "0" ]; then
+            ARGS="$ARGS --max-papers ${{ github.event.inputs.max_papers }}"
+          fi
+          if [ -n "${{ github.event.inputs.max_pages }}" ] && [ "${{ github.event.inputs.max_pages }}" != "0" ]; then
+            ARGS="$ARGS --max-pages ${{ github.event.inputs.max_pages }}"
+          fi
+          if [ "${{ github.event_name }}" = "workflow_run" ] || [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.dispatch_emails }}" = "true" ]; then
+            ARGS="$ARGS --dispatch-emails"
+          fi
+          python pipeline/processor.py $ARGS

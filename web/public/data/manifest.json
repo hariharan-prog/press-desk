@@ -1,0 +1,1464 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-21T08:12:10.302674+00:00",
+  "totalEditions": 66,
+  "totalPapers": 51,
+  "availableDates": [
+    "2026-12-21",
+    "2026-12-19",
+    "2026-09-03"
+  ],
+  "languages": [
+    "Assamese",
+    "Bengali",
+    "English",
+    "Gujarati",
+    "Hindi",
+    "Kannada",
+    "Malayalam",
+    "Marathi",
+    "Odia",
+    "Punjabi",
+    "Tamil",
+    "Telugu",
+    "Urdu"
+  ],
+  "papers": [
+    {
+      "slug": "asomiya-pratidin",
+      "name": "Asomiya Pratidin",
+      "language": "Assamese",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Assamese/Asomiya Pratidin/Asomiya Pratidin_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "dainik-janambhumi",
+      "name": "Dainik Janambhumi",
+      "language": "Assamese",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Assamese/Dainik Janambhumi/Dainik Janambhumi_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "anandabazar-patrika",
+      "name": "Anandabazar Patrika",
+      "language": "Bengali",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Bengali/Anandabazar Patrika/Anandabazar Patrika_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "ei-samay",
+      "name": "Ei Samay",
+      "language": "Bengali",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Bengali/Ei Samay/Ei Samay_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "sangbad-pratidin",
+      "name": "Sangbad Pratidin",
+      "language": "Bengali",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Bengali/Sangbad Pratidin/Sangbad Pratidin_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "business-standard",
+      "name": "Business Standard",
+      "language": "English",
+      "latestDate": "2026-12-21",
+      "latestPdfUrl": "/downloads/English/Business Standard/Business Standard_2026-12-21.pdf",
+      "editionCount": 2,
+      "dates": [
+        "2026-12-21",
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "deccan-herald",
+      "name": "Deccan Herald",
+      "language": "English",
+      "latestDate": "2026-12-21",
+      "latestPdfUrl": "/downloads/English/Deccan Herald/Deccan Herald_2026-12-21.pdf",
+      "editionCount": 2,
+      "dates": [
+        "2026-12-21",
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "hindustan-times",
+      "name": "Hindustan Times",
+      "language": "English",
+      "latestDate": "2026-12-21",
+      "latestPdfUrl": "/downloads/English/Hindustan Times/Hindustan Times_2026-12-21.pdf",
+      "editionCount": 2,
+      "dates": [
+        "2026-12-21",
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "economic-times",
+      "name": "The Economic Times",
+      "language": "English",
+      "latestDate": "2026-12-21",
+      "latestPdfUrl": "/downloads/English/The Economic Times/The Economic Times_2026-12-21.pdf",
+      "editionCount": 2,
+      "dates": [
+        "2026-12-21",
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "times-of-india",
+      "name": "The Times of India",
+      "language": "English",
+      "latestDate": "2026-12-21",
+      "latestPdfUrl": "/downloads/English/The Times of India/The Times of India_2026-12-21.pdf",
+      "editionCount": 2,
+      "dates": [
+        "2026-12-21",
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "gujarat-samachar",
+      "name": "Gujarat Samachar",
+      "language": "Gujarati",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Gujarati/Gujarat Samachar/Gujarat Samachar_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "navgujarat-samay",
+      "name": "NavGujarat Samay",
+      "language": "Gujarati",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Gujarati/NavGujarat Samay/NavGujarat Samay_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "sandesh",
+      "name": "Sandesh",
+      "language": "Gujarati",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Gujarati/Sandesh/Sandesh_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "amar-ujala",
+      "name": "Amar Ujala",
+      "language": "Hindi",
+      "latestDate": "2026-12-21",
+      "latestPdfUrl": "/downloads/Hindi/Amar Ujala/Amar Ujala_2026-12-21.pdf",
+      "editionCount": 2,
+      "dates": [
+        "2026-12-21",
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "dainik-bhaskar",
+      "name": "Dainik Bhaskar",
+      "language": "Hindi",
+      "latestDate": "2026-12-21",
+      "latestPdfUrl": "/downloads/Hindi/Dainik Bhaskar/Dainik Bhaskar_2026-12-21.pdf",
+      "editionCount": 2,
+      "dates": [
+        "2026-12-21",
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "dainik-jagran",
+      "name": "Dainik Jagran",
+      "language": "Hindi",
+      "latestDate": "2026-12-21",
+      "latestPdfUrl": "/downloads/Hindi/Dainik Jagran/Dainik Jagran_2026-12-21.pdf",
+      "editionCount": 2,
+      "dates": [
+        "2026-12-21",
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "hindustan-hindi",
+      "name": "Hindustan Hindi",
+      "language": "Hindi",
+      "latestDate": "2026-12-21",
+      "latestPdfUrl": "/downloads/Hindi/Hindustan Hindi/Hindustan Hindi_2026-12-21.pdf",
+      "editionCount": 2,
+      "dates": [
+        "2026-12-21",
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "navbharat-times",
+      "name": "Navbharat Times",
+      "language": "Hindi",
+      "latestDate": "2026-12-21",
+      "latestPdfUrl": "/downloads/Hindi/Navbharat Times/Navbharat Times_2026-12-21.pdf",
+      "editionCount": 2,
+      "dates": [
+        "2026-12-21",
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "kannada-prabha",
+      "name": "Kannada Prabha",
+      "language": "Kannada",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Kannada/Kannada Prabha/Kannada Prabha_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "prajavani",
+      "name": "Prajavani",
+      "language": "Kannada",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Kannada/Prajavani/Prajavani_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "udayavani",
+      "name": "Udayavani",
+      "language": "Kannada",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Kannada/Udayavani/Udayavani_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "vartha-bharati",
+      "name": "Vartha Bharati",
+      "language": "Kannada",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Kannada/Vartha Bharati/Vartha Bharati_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "vijaya-karnataka",
+      "name": "Vijaya Karnataka",
+      "language": "Kannada",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Kannada/Vijaya Karnataka/Vijaya Karnataka_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "chandrika",
+      "name": "Chandrika",
+      "language": "Malayalam",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Malayalam/Chandrika/Chandrika_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "janmabhumi",
+      "name": "Janmabhumi",
+      "language": "Malayalam",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Malayalam/Janmabhumi/Janmabhumi_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "madhyamam",
+      "name": "Madhyamam",
+      "language": "Malayalam",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Malayalam/Madhyamam/Madhyamam_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "malayala-manorama",
+      "name": "Malayala Manorama",
+      "language": "Malayalam",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Malayalam/Malayala Manorama/Malayala Manorama_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "suprabhaatham",
+      "name": "Suprabhaatham",
+      "language": "Malayalam",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Malayalam/Suprabhaatham/Suprabhaatham_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "divya-marathi",
+      "name": "Divya Marathi",
+      "language": "Marathi",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Marathi/Divya Marathi/Divya Marathi_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "lokmat",
+      "name": "Lokmat",
+      "language": "Marathi",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Marathi/Lokmat/Lokmat_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "loksatta",
+      "name": "Loksatta",
+      "language": "Marathi",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Marathi/Loksatta/Loksatta_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "maharashtra-times",
+      "name": "Maharashtra Times",
+      "language": "Marathi",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Marathi/Maharashtra Times/Maharashtra Times_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "pudhari",
+      "name": "Pudhari",
+      "language": "Marathi",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Marathi/Pudhari/Pudhari_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "pragativadi",
+      "name": "Pragativadi",
+      "language": "Odia",
+      "latestDate": "2026-09-03",
+      "latestPdfUrl": "/downloads/Odia/Pragativadi/Pragativadi_2026-09-03.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-09-03"
+      ]
+    },
+    {
+      "slug": "prameya",
+      "name": "Prameya",
+      "language": "Odia",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Odia/Prameya/Prameya_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "samaja",
+      "name": "Samaja",
+      "language": "Odia",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Odia/Samaja/Samaja_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "sambad",
+      "name": "Sambad",
+      "language": "Odia",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Odia/Sambad/Sambad_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "ajit",
+      "name": "Ajit",
+      "language": "Punjabi",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Punjabi/Ajit/Ajit_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "jag-bani",
+      "name": "Jag Bani",
+      "language": "Punjabi",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Punjabi/Jag Bani/Jag Bani_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "punjabi-jagran",
+      "name": "Punjabi Jagran",
+      "language": "Punjabi",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Punjabi/Punjabi Jagran/Punjabi Jagran_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "dina-thanthi",
+      "name": "Dina Thanthi",
+      "language": "Tamil",
+      "latestDate": "2026-12-21",
+      "latestPdfUrl": "/downloads/Tamil/Dina Thanthi/Dina Thanthi_2026-12-21.pdf",
+      "editionCount": 2,
+      "dates": [
+        "2026-12-21",
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "dinakaran",
+      "name": "Dinakaran",
+      "language": "Tamil",
+      "latestDate": "2026-12-21",
+      "latestPdfUrl": "/downloads/Tamil/Dinakaran/Dinakaran_2026-12-21.pdf",
+      "editionCount": 2,
+      "dates": [
+        "2026-12-21",
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "dinamani",
+      "name": "Dinamani",
+      "language": "Tamil",
+      "latestDate": "2026-12-21",
+      "latestPdfUrl": "/downloads/Tamil/Dinamani/Dinamani_2026-12-21.pdf",
+      "editionCount": 2,
+      "dates": [
+        "2026-12-21",
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "the-hindu-tamil",
+      "name": "Hindu Tamil Thisai",
+      "language": "Tamil",
+      "latestDate": "2026-12-21",
+      "latestPdfUrl": "/downloads/Tamil/Hindu Tamil Thisai/Hindu Tamil Thisai_2026-12-21.pdf",
+      "editionCount": 2,
+      "dates": [
+        "2026-12-21",
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "andhra-jyothy",
+      "name": "Andhra Jyothy",
+      "language": "Telugu",
+      "latestDate": "2026-12-21",
+      "latestPdfUrl": "/downloads/Telugu/Andhra Jyothy/Andhra Jyothy_2026-12-21.pdf",
+      "editionCount": 2,
+      "dates": [
+        "2026-12-21",
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "eenadu",
+      "name": "Eenadu",
+      "language": "Telugu",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Telugu/Eenadu/Eenadu_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "namasthe-telangana",
+      "name": "Namasthe Telangana",
+      "language": "Telugu",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Telugu/Namasthe Telangana/Namasthe Telangana_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "sakshi",
+      "name": "Sakshi",
+      "language": "Telugu",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Telugu/Sakshi/Sakshi_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "visalaandhra",
+      "name": "Visalaandhra",
+      "language": "Telugu",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Telugu/Visalaandhra/Visalaandhra_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "inquilab",
+      "name": "Inquilab",
+      "language": "Urdu",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Urdu/Inquilab/Inquilab_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "slug": "siasat-daily",
+      "name": "Siasat Daily",
+      "language": "Urdu",
+      "latestDate": "2026-12-19",
+      "latestPdfUrl": "/downloads/Urdu/Siasat Daily/Siasat Daily_2026-12-19.pdf",
+      "editionCount": 1,
+      "dates": [
+        "2026-12-19"
+      ]
+    }
+  ],
+  "editions": [
+    {
+      "id": "times-of-india-2026-12-21",
+      "paperSlug": "times-of-india",
+      "paperName": "The Times of India",
+      "language": "English",
+      "date": "2026-12-21",
+      "pdfUrl": "/downloads/English/The Times of India/The Times of India_2026-12-21.pdf",
+      "fileName": "The Times of India_2026-12-21.pdf",
+      "fileSizeBytes": 50105415,
+      "pageCount": 31,
+      "updatedAt": "2026-12-21T02:54:26+00:00",
+      "source": "live"
+    },
+    {
+      "id": "economic-times-2026-12-21",
+      "paperSlug": "economic-times",
+      "paperName": "The Economic Times",
+      "language": "English",
+      "date": "2026-12-21",
+      "pdfUrl": "/downloads/English/The Economic Times/The Economic Times_2026-12-21.pdf",
+      "fileName": "The Economic Times_2026-12-21.pdf",
+      "fileSizeBytes": 43202113,
+      "pageCount": 23,
+      "updatedAt": "2026-12-21T02:52:45+00:00",
+      "source": "live"
+    },
+    {
+      "id": "navbharat-times-2026-12-21",
+      "paperSlug": "navbharat-times",
+      "paperName": "Navbharat Times",
+      "language": "Hindi",
+      "date": "2026-12-21",
+      "pdfUrl": "/downloads/Hindi/Navbharat Times/Navbharat Times_2026-12-21.pdf",
+      "fileName": "Navbharat Times_2026-12-21.pdf",
+      "fileSizeBytes": 24874607,
+      "pageCount": 15,
+      "updatedAt": "2026-12-21T02:53:16+00:00",
+      "source": "live"
+    },
+    {
+      "id": "hindustan-times-2026-12-21",
+      "paperSlug": "hindustan-times",
+      "paperName": "Hindustan Times",
+      "language": "English",
+      "date": "2026-12-21",
+      "pdfUrl": "/downloads/English/Hindustan Times/Hindustan Times_2026-12-21.pdf",
+      "fileName": "Hindustan Times_2026-12-21.pdf",
+      "fileSizeBytes": 41446718,
+      "pageCount": 25,
+      "updatedAt": "2026-12-21T02:56:36+00:00",
+      "source": "live"
+    },
+    {
+      "id": "hindustan-hindi-2026-12-21",
+      "paperSlug": "hindustan-hindi",
+      "paperName": "Hindustan Hindi",
+      "language": "Hindi",
+      "date": "2026-12-21",
+      "pdfUrl": "/downloads/Hindi/Hindustan Hindi/Hindustan Hindi_2026-12-21.pdf",
+      "fileName": "Hindustan Hindi_2026-12-21.pdf",
+      "fileSizeBytes": 44569698,
+      "pageCount": 17,
+      "updatedAt": "2026-12-21T02:56:26+00:00",
+      "source": "live"
+    },
+    {
+      "id": "the-hindu-tamil-2026-12-21",
+      "paperSlug": "the-hindu-tamil",
+      "paperName": "Hindu Tamil Thisai",
+      "language": "Tamil",
+      "date": "2026-12-21",
+      "pdfUrl": "/downloads/Tamil/Hindu Tamil Thisai/Hindu Tamil Thisai_2026-12-21.pdf",
+      "fileName": "Hindu Tamil Thisai_2026-12-21.pdf",
+      "fileSizeBytes": 16787032,
+      "pageCount": 14,
+      "updatedAt": "2026-12-21T05:38:09+00:00",
+      "source": "live"
+    },
+    {
+      "id": "dinamani-2026-12-21",
+      "paperSlug": "dinamani",
+      "paperName": "Dinamani",
+      "language": "Tamil",
+      "date": "2026-12-21",
+      "pdfUrl": "/downloads/Tamil/Dinamani/Dinamani_2026-12-21.pdf",
+      "fileName": "Dinamani_2026-12-21.pdf",
+      "fileSizeBytes": 4051005,
+      "pageCount": 12,
+      "updatedAt": "2026-12-21T04:55:58+00:00",
+      "source": "live"
+    },
+    {
+      "id": "dinakaran-2026-12-21",
+      "paperSlug": "dinakaran",
+      "paperName": "Dinakaran",
+      "language": "Tamil",
+      "date": "2026-12-21",
+      "pdfUrl": "/downloads/Tamil/Dinakaran/Dinakaran_2026-12-21.pdf",
+      "fileName": "Dinakaran_2026-12-21.pdf",
+      "fileSizeBytes": 8465236,
+      "pageCount": 22,
+      "updatedAt": "2026-12-21T04:56:21+00:00",
+      "source": "live"
+    },
+    {
+      "id": "dina-thanthi-2026-12-21",
+      "paperSlug": "dina-thanthi",
+      "paperName": "Dina Thanthi",
+      "language": "Tamil",
+      "date": "2026-12-21",
+      "pdfUrl": "/downloads/Tamil/Dina Thanthi/Dina Thanthi_2026-12-21.pdf",
+      "fileName": "Dina Thanthi_2026-12-21.pdf",
+      "fileSizeBytes": 54012467,
+      "pageCount": 40,
+      "updatedAt": "2026-12-21T04:56:17+00:00",
+      "source": "live"
+    },
+    {
+      "id": "deccan-herald-2026-12-21",
+      "paperSlug": "deccan-herald",
+      "paperName": "Deccan Herald",
+      "language": "English",
+      "date": "2026-12-21",
+      "pdfUrl": "/downloads/English/Deccan Herald/Deccan Herald_2026-12-21.pdf",
+      "fileName": "Deccan Herald_2026-12-21.pdf",
+      "fileSizeBytes": 9698410,
+      "pageCount": 15,
+      "updatedAt": "2026-12-21T02:56:20+00:00",
+      "source": "live"
+    },
+    {
+      "id": "dainik-jagran-2026-12-21",
+      "paperSlug": "dainik-jagran",
+      "paperName": "Dainik Jagran",
+      "language": "Hindi",
+      "date": "2026-12-21",
+      "pdfUrl": "/downloads/Hindi/Dainik Jagran/Dainik Jagran_2026-12-21.pdf",
+      "fileName": "Dainik Jagran_2026-12-21.pdf",
+      "fileSizeBytes": 9836725,
+      "pageCount": 15,
+      "updatedAt": "2026-12-21T02:55:48+00:00",
+      "source": "live"
+    },
+    {
+      "id": "dainik-bhaskar-2026-12-21",
+      "paperSlug": "dainik-bhaskar",
+      "paperName": "Dainik Bhaskar",
+      "language": "Hindi",
+      "date": "2026-12-21",
+      "pdfUrl": "/downloads/Hindi/Dainik Bhaskar/Dainik Bhaskar_2026-12-21.pdf",
+      "fileName": "Dainik Bhaskar_2026-12-21.pdf",
+      "fileSizeBytes": 35276517,
+      "pageCount": 17,
+      "updatedAt": "2026-12-21T02:55:27+00:00",
+      "source": "live"
+    },
+    {
+      "id": "business-standard-2026-12-21",
+      "paperSlug": "business-standard",
+      "paperName": "Business Standard",
+      "language": "English",
+      "date": "2026-12-21",
+      "pdfUrl": "/downloads/English/Business Standard/Business Standard_2026-12-21.pdf",
+      "fileName": "Business Standard_2026-12-21.pdf",
+      "fileSizeBytes": 71000116,
+      "pageCount": 29,
+      "updatedAt": "2026-12-21T02:55:07+00:00",
+      "source": "live"
+    },
+    {
+      "id": "andhra-jyothy-2026-12-21",
+      "paperSlug": "andhra-jyothy",
+      "paperName": "Andhra Jyothy",
+      "language": "Telugu",
+      "date": "2026-12-21",
+      "pdfUrl": "/downloads/Telugu/Andhra Jyothy/Andhra Jyothy_2026-12-21.pdf",
+      "fileName": "Andhra Jyothy_2026-12-21.pdf",
+      "fileSizeBytes": 20672257,
+      "pageCount": 14,
+      "updatedAt": "2026-12-21T04:58:31+00:00",
+      "source": "live"
+    },
+    {
+      "id": "amar-ujala-2026-12-21",
+      "paperSlug": "amar-ujala",
+      "paperName": "Amar Ujala",
+      "language": "Hindi",
+      "date": "2026-12-21",
+      "pdfUrl": "/downloads/Hindi/Amar Ujala/Amar Ujala_2026-12-21.pdf",
+      "fileName": "Amar Ujala_2026-12-21.pdf",
+      "fileSizeBytes": 54526986,
+      "pageCount": 27,
+      "updatedAt": "2026-12-21T02:54:24+00:00",
+      "source": "live"
+    },
+    {
+      "id": "visalaandhra-2026-12-19",
+      "paperSlug": "visalaandhra",
+      "paperName": "Visalaandhra",
+      "language": "Telugu",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Telugu/Visalaandhra/Visalaandhra_2026-12-19.pdf",
+      "fileName": "Visalaandhra_2026-12-19.pdf",
+      "fileSizeBytes": 22658209,
+      "pageCount": 11,
+      "updatedAt": "2026-12-19T05:57:33+00:00",
+      "source": "live"
+    },
+    {
+      "id": "vijaya-karnataka-2026-12-19",
+      "paperSlug": "vijaya-karnataka",
+      "paperName": "Vijaya Karnataka",
+      "language": "Kannada",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Kannada/Vijaya Karnataka/Vijaya Karnataka_2026-12-19.pdf",
+      "fileName": "Vijaya Karnataka_2026-12-19.pdf",
+      "fileSizeBytes": 62247068,
+      "pageCount": 19,
+      "updatedAt": "2026-12-19T04:51:29+00:00",
+      "source": "live"
+    },
+    {
+      "id": "vartha-bharati-2026-12-19",
+      "paperSlug": "vartha-bharati",
+      "paperName": "Vartha Bharati",
+      "language": "Kannada",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Kannada/Vartha Bharati/Vartha Bharati_2026-12-19.pdf",
+      "fileName": "Vartha Bharati_2026-12-19.pdf",
+      "fileSizeBytes": 20010051,
+      "pageCount": 12,
+      "updatedAt": "2026-12-19T04:50:59+00:00",
+      "source": "live"
+    },
+    {
+      "id": "udayavani-2026-12-19",
+      "paperSlug": "udayavani",
+      "paperName": "Udayavani",
+      "language": "Kannada",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Kannada/Udayavani/Udayavani_2026-12-19.pdf",
+      "fileName": "Udayavani_2026-12-19.pdf",
+      "fileSizeBytes": 15734508,
+      "pageCount": 12,
+      "updatedAt": "2026-12-19T04:51:13+00:00",
+      "source": "live"
+    },
+    {
+      "id": "times-of-india-2026-12-19",
+      "paperSlug": "times-of-india",
+      "paperName": "The Times of India",
+      "language": "English",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/English/The Times of India/The Times of India_2026-12-19.pdf",
+      "fileName": "The Times of India_2026-12-19.pdf",
+      "fileSizeBytes": 91195958,
+      "pageCount": 51,
+      "updatedAt": "2026-12-19T02:03:12+00:00",
+      "source": "live"
+    },
+    {
+      "id": "economic-times-2026-12-19",
+      "paperSlug": "economic-times",
+      "paperName": "The Economic Times",
+      "language": "English",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/English/The Economic Times/The Economic Times_2026-12-19.pdf",
+      "fileName": "The Economic Times_2026-12-19.pdf",
+      "fileSizeBytes": 17825127,
+      "pageCount": 13,
+      "updatedAt": "2026-12-19T02:01:56+00:00",
+      "source": "live"
+    },
+    {
+      "id": "suprabhaatham-2026-12-19",
+      "paperSlug": "suprabhaatham",
+      "paperName": "Suprabhaatham",
+      "language": "Malayalam",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Malayalam/Suprabhaatham/Suprabhaatham_2026-12-19.pdf",
+      "fileName": "Suprabhaatham_2026-12-19.pdf",
+      "fileSizeBytes": 68815203,
+      "pageCount": 16,
+      "updatedAt": "2026-12-19T04:51:54+00:00",
+      "source": "live"
+    },
+    {
+      "id": "siasat-daily-2026-12-19",
+      "paperSlug": "siasat-daily",
+      "paperName": "Siasat Daily",
+      "language": "Urdu",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Urdu/Siasat Daily/Siasat Daily_2026-12-19.pdf",
+      "fileName": "Siasat Daily_2026-12-19.pdf",
+      "fileSizeBytes": 57653908,
+      "pageCount": 26,
+      "updatedAt": "2026-12-19T05:26:47+00:00",
+      "source": "live"
+    },
+    {
+      "id": "sangbad-pratidin-2026-12-19",
+      "paperSlug": "sangbad-pratidin",
+      "paperName": "Sangbad Pratidin",
+      "language": "Bengali",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Bengali/Sangbad Pratidin/Sangbad Pratidin_2026-12-19.pdf",
+      "fileName": "Sangbad Pratidin_2026-12-19.pdf",
+      "fileSizeBytes": 42741380,
+      "pageCount": 24,
+      "updatedAt": "2026-12-19T04:50:19+00:00",
+      "source": "live"
+    },
+    {
+      "id": "sandesh-2026-12-19",
+      "paperSlug": "sandesh",
+      "paperName": "Sandesh",
+      "language": "Gujarati",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Gujarati/Sandesh/Sandesh_2026-12-19.pdf",
+      "fileName": "Sandesh_2026-12-19.pdf",
+      "fileSizeBytes": 40996112,
+      "pageCount": 22,
+      "updatedAt": "2026-12-19T04:50:10+00:00",
+      "source": "live"
+    },
+    {
+      "id": "sambad-2026-12-19",
+      "paperSlug": "sambad",
+      "paperName": "Sambad",
+      "language": "Odia",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Odia/Sambad/Sambad_2026-12-19.pdf",
+      "fileName": "Sambad_2026-12-19.pdf",
+      "fileSizeBytes": 47466876,
+      "pageCount": 17,
+      "updatedAt": "2026-12-19T04:53:06+00:00",
+      "source": "live"
+    },
+    {
+      "id": "samaja-2026-12-19",
+      "paperSlug": "samaja",
+      "paperName": "Samaja",
+      "language": "Odia",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Odia/Samaja/Samaja_2026-12-19.pdf",
+      "fileName": "Samaja_2026-12-19.pdf",
+      "fileSizeBytes": 25696711,
+      "pageCount": 16,
+      "updatedAt": "2026-12-19T04:52:59+00:00",
+      "source": "live"
+    },
+    {
+      "id": "sakshi-2026-12-19",
+      "paperSlug": "sakshi",
+      "paperName": "Sakshi",
+      "language": "Telugu",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Telugu/Sakshi/Sakshi_2026-12-19.pdf",
+      "fileName": "Sakshi_2026-12-19.pdf",
+      "fileSizeBytes": 47737630,
+      "pageCount": 23,
+      "updatedAt": "2026-12-19T05:57:40+00:00",
+      "source": "live"
+    },
+    {
+      "id": "punjabi-jagran-2026-12-19",
+      "paperSlug": "punjabi-jagran",
+      "paperName": "Punjabi Jagran",
+      "language": "Punjabi",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Punjabi/Punjabi Jagran/Punjabi Jagran_2026-12-19.pdf",
+      "fileName": "Punjabi Jagran_2026-12-19.pdf",
+      "fileSizeBytes": 12681340,
+      "pageCount": 16,
+      "updatedAt": "2026-12-19T05:23:31+00:00",
+      "source": "live"
+    },
+    {
+      "id": "pudhari-2026-12-19",
+      "paperSlug": "pudhari",
+      "paperName": "Pudhari",
+      "language": "Marathi",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Marathi/Pudhari/Pudhari_2026-12-19.pdf",
+      "fileName": "Pudhari_2026-12-19.pdf",
+      "fileSizeBytes": 20219967,
+      "pageCount": 13,
+      "updatedAt": "2026-12-19T04:52:34+00:00",
+      "source": "live"
+    },
+    {
+      "id": "prameya-2026-12-19",
+      "paperSlug": "prameya",
+      "paperName": "Prameya",
+      "language": "Odia",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Odia/Prameya/Prameya_2026-12-19.pdf",
+      "fileName": "Prameya_2026-12-19.pdf",
+      "fileSizeBytes": 63282655,
+      "pageCount": 26,
+      "updatedAt": "2026-12-19T04:52:54+00:00",
+      "source": "live"
+    },
+    {
+      "id": "prajavani-2026-12-19",
+      "paperSlug": "prajavani",
+      "paperName": "Prajavani",
+      "language": "Kannada",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Kannada/Prajavani/Prajavani_2026-12-19.pdf",
+      "fileName": "Prajavani_2026-12-19.pdf",
+      "fileSizeBytes": 12911882,
+      "pageCount": 14,
+      "updatedAt": "2026-12-19T04:51:02+00:00",
+      "source": "live"
+    },
+    {
+      "id": "navbharat-times-2026-12-19",
+      "paperSlug": "navbharat-times",
+      "paperName": "Navbharat Times",
+      "language": "Hindi",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Hindi/Navbharat Times/Navbharat Times_2026-12-19.pdf",
+      "fileName": "Navbharat Times_2026-12-19.pdf",
+      "fileSizeBytes": 28981304,
+      "pageCount": 17,
+      "updatedAt": "2026-12-19T02:24:06+00:00",
+      "source": "live"
+    },
+    {
+      "id": "navgujarat-samay-2026-12-19",
+      "paperSlug": "navgujarat-samay",
+      "paperName": "NavGujarat Samay",
+      "language": "Gujarati",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Gujarati/NavGujarat Samay/NavGujarat Samay_2026-12-19.pdf",
+      "fileName": "NavGujarat Samay_2026-12-19.pdf",
+      "fileSizeBytes": 6729777,
+      "pageCount": 17,
+      "updatedAt": "2026-12-19T04:50:23+00:00",
+      "source": "live"
+    },
+    {
+      "id": "namasthe-telangana-2026-12-19",
+      "paperSlug": "namasthe-telangana",
+      "paperName": "Namasthe Telangana",
+      "language": "Telugu",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Telugu/Namasthe Telangana/Namasthe Telangana_2026-12-19.pdf",
+      "fileName": "Namasthe Telangana_2026-12-19.pdf",
+      "fileSizeBytes": 18675897,
+      "pageCount": 9,
+      "updatedAt": "2026-12-19T05:57:26+00:00",
+      "source": "live"
+    },
+    {
+      "id": "malayala-manorama-2026-12-19",
+      "paperSlug": "malayala-manorama",
+      "paperName": "Malayala Manorama",
+      "language": "Malayalam",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Malayalam/Malayala Manorama/Malayala Manorama_2026-12-19.pdf",
+      "fileName": "Malayala Manorama_2026-12-19.pdf",
+      "fileSizeBytes": 21289805,
+      "pageCount": 17,
+      "updatedAt": "2026-12-19T04:51:59+00:00",
+      "source": "live"
+    },
+    {
+      "id": "maharashtra-times-2026-12-19",
+      "paperSlug": "maharashtra-times",
+      "paperName": "Maharashtra Times",
+      "language": "Marathi",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Marathi/Maharashtra Times/Maharashtra Times_2026-12-19.pdf",
+      "fileName": "Maharashtra Times_2026-12-19.pdf",
+      "fileSizeBytes": 79078229,
+      "pageCount": 48,
+      "updatedAt": "2026-12-19T04:52:24+00:00",
+      "source": "live"
+    },
+    {
+      "id": "madhyamam-2026-12-19",
+      "paperSlug": "madhyamam",
+      "paperName": "Madhyamam",
+      "language": "Malayalam",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Malayalam/Madhyamam/Madhyamam_2026-12-19.pdf",
+      "fileName": "Madhyamam_2026-12-19.pdf",
+      "fileSizeBytes": 47951277,
+      "pageCount": 14,
+      "updatedAt": "2026-12-19T04:52:12+00:00",
+      "source": "live"
+    },
+    {
+      "id": "loksatta-2026-12-19",
+      "paperSlug": "loksatta",
+      "paperName": "Loksatta",
+      "language": "Marathi",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Marathi/Loksatta/Loksatta_2026-12-19.pdf",
+      "fileName": "Loksatta_2026-12-19.pdf",
+      "fileSizeBytes": 11859299,
+      "pageCount": 32,
+      "updatedAt": "2026-12-19T03:01:13+00:00",
+      "source": "live"
+    },
+    {
+      "id": "lokmat-2026-12-19",
+      "paperSlug": "lokmat",
+      "paperName": "Lokmat",
+      "language": "Marathi",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Marathi/Lokmat/Lokmat_2026-12-19.pdf",
+      "fileName": "Lokmat_2026-12-19.pdf",
+      "fileSizeBytes": 22103138,
+      "pageCount": 14,
+      "updatedAt": "2026-12-19T02:25:22+00:00",
+      "source": "live"
+    },
+    {
+      "id": "kannada-prabha-2026-12-19",
+      "paperSlug": "kannada-prabha",
+      "paperName": "Kannada Prabha",
+      "language": "Kannada",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Kannada/Kannada Prabha/Kannada Prabha_2026-12-19.pdf",
+      "fileName": "Kannada Prabha_2026-12-19.pdf",
+      "fileSizeBytes": 29531948,
+      "pageCount": 18,
+      "updatedAt": "2026-12-19T04:50:49+00:00",
+      "source": "live"
+    },
+    {
+      "id": "janmabhumi-2026-12-19",
+      "paperSlug": "janmabhumi",
+      "paperName": "Janmabhumi",
+      "language": "Malayalam",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Malayalam/Janmabhumi/Janmabhumi_2026-12-19.pdf",
+      "fileName": "Janmabhumi_2026-12-19.pdf",
+      "fileSizeBytes": 16632261,
+      "pageCount": 13,
+      "updatedAt": "2026-12-19T04:52:04+00:00",
+      "source": "live"
+    },
+    {
+      "id": "jag-bani-2026-12-19",
+      "paperSlug": "jag-bani",
+      "paperName": "Jag Bani",
+      "language": "Punjabi",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Punjabi/Jag Bani/Jag Bani_2026-12-19.pdf",
+      "fileName": "Jag Bani_2026-12-19.pdf",
+      "fileSizeBytes": 19490909,
+      "pageCount": 4,
+      "updatedAt": "2026-12-19T05:23:38+00:00",
+      "source": "live"
+    },
+    {
+      "id": "inquilab-2026-12-19",
+      "paperSlug": "inquilab",
+      "paperName": "Inquilab",
+      "language": "Urdu",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Urdu/Inquilab/Inquilab_2026-12-19.pdf",
+      "fileName": "Inquilab_2026-12-19.pdf",
+      "fileSizeBytes": 19878373,
+      "pageCount": 14,
+      "updatedAt": "2026-12-19T05:26:34+00:00",
+      "source": "live"
+    },
+    {
+      "id": "hindustan-times-2026-12-19",
+      "paperSlug": "hindustan-times",
+      "paperName": "Hindustan Times",
+      "language": "English",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/English/Hindustan Times/Hindustan Times_2026-12-19.pdf",
+      "fileName": "Hindustan Times_2026-12-19.pdf",
+      "fileSizeBytes": 53181875,
+      "pageCount": 30,
+      "updatedAt": "2026-12-19T02:03:36+00:00",
+      "source": "live"
+    },
+    {
+      "id": "hindustan-hindi-2026-12-19",
+      "paperSlug": "hindustan-hindi",
+      "paperName": "Hindustan Hindi",
+      "language": "Hindi",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Hindi/Hindustan Hindi/Hindustan Hindi_2026-12-19.pdf",
+      "fileName": "Hindustan Hindi_2026-12-19.pdf",
+      "fileSizeBytes": 52022263,
+      "pageCount": 21,
+      "updatedAt": "2026-12-19T02:23:37+00:00",
+      "source": "live"
+    },
+    {
+      "id": "the-hindu-tamil-2026-12-19",
+      "paperSlug": "the-hindu-tamil",
+      "paperName": "Hindu Tamil Thisai",
+      "language": "Tamil",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Tamil/Hindu Tamil Thisai/Hindu Tamil Thisai_2026-12-19.pdf",
+      "fileName": "Hindu Tamil Thisai_2026-12-19.pdf",
+      "fileSizeBytes": 23476733,
+      "pageCount": 14,
+      "updatedAt": "2026-12-19T03:21:24+00:00",
+      "source": "live"
+    },
+    {
+      "id": "gujarat-samachar-2026-12-19",
+      "paperSlug": "gujarat-samachar",
+      "paperName": "Gujarat Samachar",
+      "language": "Gujarati",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Gujarati/Gujarat Samachar/Gujarat Samachar_2026-12-19.pdf",
+      "fileName": "Gujarat Samachar_2026-12-19.pdf",
+      "fileSizeBytes": 134614321,
+      "pageCount": 16,
+      "updatedAt": "2026-12-19T04:50:43+00:00",
+      "source": "live"
+    },
+    {
+      "id": "ei-samay-2026-12-19",
+      "paperSlug": "ei-samay",
+      "paperName": "Ei Samay",
+      "language": "Bengali",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Bengali/Ei Samay/Ei Samay_2026-12-19.pdf",
+      "fileName": "Ei Samay_2026-12-19.pdf",
+      "fileSizeBytes": 16780137,
+      "pageCount": 10,
+      "updatedAt": "2026-12-19T04:50:01+00:00",
+      "source": "live"
+    },
+    {
+      "id": "eenadu-2026-12-19",
+      "paperSlug": "eenadu",
+      "paperName": "Eenadu",
+      "language": "Telugu",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Telugu/Eenadu/Eenadu_2026-12-19.pdf",
+      "fileName": "Eenadu_2026-12-19.pdf",
+      "fileSizeBytes": 43622567,
+      "pageCount": 28,
+      "updatedAt": "2026-12-19T05:57:53+00:00",
+      "source": "live"
+    },
+    {
+      "id": "divya-marathi-2026-12-19",
+      "paperSlug": "divya-marathi",
+      "paperName": "Divya Marathi",
+      "language": "Marathi",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Marathi/Divya Marathi/Divya Marathi_2026-12-19.pdf",
+      "fileName": "Divya Marathi_2026-12-19.pdf",
+      "fileSizeBytes": 25984427,
+      "pageCount": 16,
+      "updatedAt": "2026-12-19T04:52:29+00:00",
+      "source": "live"
+    },
+    {
+      "id": "dinamani-2026-12-19",
+      "paperSlug": "dinamani",
+      "paperName": "Dinamani",
+      "language": "Tamil",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Tamil/Dinamani/Dinamani_2026-12-19.pdf",
+      "fileName": "Dinamani_2026-12-19.pdf",
+      "fileSizeBytes": 7149957,
+      "pageCount": 16,
+      "updatedAt": "2026-12-19T03:21:17+00:00",
+      "source": "live"
+    },
+    {
+      "id": "dinakaran-2026-12-19",
+      "paperSlug": "dinakaran",
+      "paperName": "Dinakaran",
+      "language": "Tamil",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Tamil/Dinakaran/Dinakaran_2026-12-19.pdf",
+      "fileName": "Dinakaran_2026-12-19.pdf",
+      "fileSizeBytes": 10786287,
+      "pageCount": 26,
+      "updatedAt": "2026-12-19T03:21:12+00:00",
+      "source": "live"
+    },
+    {
+      "id": "dina-thanthi-2026-12-19",
+      "paperSlug": "dina-thanthi",
+      "paperName": "Dina Thanthi",
+      "language": "Tamil",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Tamil/Dina Thanthi/Dina Thanthi_2026-12-19.pdf",
+      "fileName": "Dina Thanthi_2026-12-19.pdf",
+      "fileSizeBytes": 44599887,
+      "pageCount": 30,
+      "updatedAt": "2026-12-19T05:26:28+00:00",
+      "source": "live"
+    },
+    {
+      "id": "deccan-herald-2026-12-19",
+      "paperSlug": "deccan-herald",
+      "paperName": "Deccan Herald",
+      "language": "English",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/English/Deccan Herald/Deccan Herald_2026-12-19.pdf",
+      "fileName": "Deccan Herald_2026-12-19.pdf",
+      "fileSizeBytes": 29509488,
+      "pageCount": 29,
+      "updatedAt": "2026-12-19T02:04:33+00:00",
+      "source": "live"
+    },
+    {
+      "id": "dainik-janambhumi-2026-12-19",
+      "paperSlug": "dainik-janambhumi",
+      "paperName": "Dainik Janambhumi",
+      "language": "Assamese",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Assamese/Dainik Janambhumi/Dainik Janambhumi_2026-12-19.pdf",
+      "fileName": "Dainik Janambhumi_2026-12-19.pdf",
+      "fileSizeBytes": 44074766,
+      "pageCount": 14,
+      "updatedAt": "2026-12-19T04:49:50+00:00",
+      "source": "live"
+    },
+    {
+      "id": "dainik-jagran-2026-12-19",
+      "paperSlug": "dainik-jagran",
+      "paperName": "Dainik Jagran",
+      "language": "Hindi",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Hindi/Dainik Jagran/Dainik Jagran_2026-12-19.pdf",
+      "fileName": "Dainik Jagran_2026-12-19.pdf",
+      "fileSizeBytes": 9327791,
+      "pageCount": 15,
+      "updatedAt": "2026-12-19T02:27:00+00:00",
+      "source": "live"
+    },
+    {
+      "id": "dainik-bhaskar-2026-12-19",
+      "paperSlug": "dainik-bhaskar",
+      "paperName": "Dainik Bhaskar",
+      "language": "Hindi",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Hindi/Dainik Bhaskar/Dainik Bhaskar_2026-12-19.pdf",
+      "fileName": "Dainik Bhaskar_2026-12-19.pdf",
+      "fileSizeBytes": 38117312,
+      "pageCount": 19,
+      "updatedAt": "2026-12-19T02:26:42+00:00",
+      "source": "live"
+    },
+    {
+      "id": "chandrika-2026-12-19",
+      "paperSlug": "chandrika",
+      "paperName": "Chandrika",
+      "language": "Malayalam",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Malayalam/Chandrika/Chandrika_2026-12-19.pdf",
+      "fileName": "Chandrika_2026-12-19.pdf",
+      "fileSizeBytes": 26870455,
+      "pageCount": 17,
+      "updatedAt": "2026-12-19T04:51:41+00:00",
+      "source": "live"
+    },
+    {
+      "id": "business-standard-2026-12-19",
+      "paperSlug": "business-standard",
+      "paperName": "Business Standard",
+      "language": "English",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/English/Business Standard/Business Standard_2026-12-19.pdf",
+      "fileName": "Business Standard_2026-12-19.pdf",
+      "fileSizeBytes": 30989796,
+      "pageCount": 21,
+      "updatedAt": "2026-12-19T02:04:00+00:00",
+      "source": "live"
+    },
+    {
+      "id": "asomiya-pratidin-2026-12-19",
+      "paperSlug": "asomiya-pratidin",
+      "paperName": "Asomiya Pratidin",
+      "language": "Assamese",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Assamese/Asomiya Pratidin/Asomiya Pratidin_2026-12-19.pdf",
+      "fileName": "Asomiya Pratidin_2026-12-19.pdf",
+      "fileSizeBytes": 19178664,
+      "pageCount": 16,
+      "updatedAt": "2026-12-19T04:49:37+00:00",
+      "source": "live"
+    },
+    {
+      "id": "andhra-jyothy-2026-12-19",
+      "paperSlug": "andhra-jyothy",
+      "paperName": "Andhra Jyothy",
+      "language": "Telugu",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Telugu/Andhra Jyothy/Andhra Jyothy_2026-12-19.pdf",
+      "fileName": "Andhra Jyothy_2026-12-19.pdf",
+      "fileSizeBytes": 23202142,
+      "pageCount": 16,
+      "updatedAt": "2026-12-19T05:57:45+00:00",
+      "source": "live"
+    },
+    {
+      "id": "anandabazar-patrika-2026-12-19",
+      "paperSlug": "anandabazar-patrika",
+      "paperName": "Anandabazar Patrika",
+      "language": "Bengali",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Bengali/Anandabazar Patrika/Anandabazar Patrika_2026-12-19.pdf",
+      "fileName": "Anandabazar Patrika_2026-12-19.pdf",
+      "fileSizeBytes": 22562934,
+      "pageCount": 20,
+      "updatedAt": "2026-12-19T03:20:54+00:00",
+      "source": "live"
+    },
+    {
+      "id": "amar-ujala-2026-12-19",
+      "paperSlug": "amar-ujala",
+      "paperName": "Amar Ujala",
+      "language": "Hindi",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Hindi/Amar Ujala/Amar Ujala_2026-12-19.pdf",
+      "fileName": "Amar Ujala_2026-12-19.pdf",
+      "fileSizeBytes": 64969714,
+      "pageCount": 33,
+      "updatedAt": "2026-12-19T02:26:09+00:00",
+      "source": "live"
+    },
+    {
+      "id": "ajit-2026-12-19",
+      "paperSlug": "ajit",
+      "paperName": "Ajit",
+      "language": "Punjabi",
+      "date": "2026-12-19",
+      "pdfUrl": "/downloads/Punjabi/Ajit/Ajit_2026-12-19.pdf",
+      "fileName": "Ajit_2026-12-19.pdf",
+      "fileSizeBytes": 38309611,
+      "pageCount": 14,
+      "updatedAt": "2026-12-19T05:23:48+00:00",
+      "source": "live"
+    },
+    {
+      "id": "pragativadi-2026-09-03",
+      "paperSlug": "pragativadi",
+      "paperName": "Pragativadi",
+      "language": "Odia",
+      "date": "2026-09-03",
+      "pdfUrl": "/downloads/Odia/Pragativadi/Pragativadi_2026-09-03.pdf",
+      "fileName": "Pragativadi_2026-09-03.pdf",
+      "fileSizeBytes": 12161345,
+      "pageCount": 16,
+      "updatedAt": "2026-09-03T02:40:24+00:00",
+      "source": "live"
+    }
+  ]
+}

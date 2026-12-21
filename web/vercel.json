@@ -1,0 +1,53 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/harvest.ts": {
+      "experimentalTriggers": [
+        { "type": "schedule/v1beta" }
+      ],
+      "maxDuration": 60
+    }
+  },
+  "schedules": {
+    "daily-harvest-0730": {
+      "schedule": "30 7 * * *",
+      "timezone": "Asia/Kolkata",
+      "function": "api/harvest"
+    },
+    "daily-harvest-0815": {
+      "schedule": "15 8 * * *",
+      "timezone": "Asia/Kolkata",
+      "function": "api/harvest"
+    },
+    "daily-harvest-0900": {
+      "schedule": "0 9 * * *",
+      "timezone": "Asia/Kolkata",
+      "function": "api/harvest"
+    },
+    "daily-harvest-1030": {
+      "schedule": "30 10 * * *",
+      "timezone": "Asia/Kolkata",
+      "function": "api/harvest"
+    },
+    "daily-harvest-1130": {
+      "schedule": "30 11 * * *",
+      "timezone": "Asia/Kolkata",
+      "function": "api/harvest"
+    },
+    "daily-harvest-1230": {
+      "schedule": "30 12 * * *",
+      "timezone": "Asia/Kolkata",
+      "function": "api/harvest"
+    },
+    "daily-harvest-1330": {
+      "schedule": "30 13 * * *",
+      "timezone": "Asia/Kolkata",
+      "function": "api/harvest"
+    },
+    "daily-harvest-1400": {
+      "schedule": "0 14 * * *",
+      "timezone": "Asia/Kolkata",
+      "function": "api/harvest"
+    }
+  }
+}

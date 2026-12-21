@@ -1,0 +1,11 @@
+# Standalone Free-Tier ePaper Processing Pipeline Dependencies
+# NEVER installed on Vercel — runs solely in GitHub Actions or local worker.
+PyMuPDF>=1.24.0
+pytesseract>=0.3.13
+Pillow>=10.4.0
+opencv-python-headless>=4.10.0
+deep-translator>=1.11.4
+requests>=2.32.3
+beautifulsoup4>=4.12.3
+gdown>=5.2.0
+python-dotenv>=1.0.1

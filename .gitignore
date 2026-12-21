@@ -1,0 +1,24 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+pipeline/.env
+bot/.env
+
+# Heavy artifacts & state (stored in Supabase, never in Git)
+pipeline/downloads/
+pipeline/ocr_state.json
+pipeline/*.log
+bot/harvest.log
+bot/ocr_state.json
+web/public/downloads/
+web/data/users.json
+web/data/smart-news-users.json
+web/data/.session_secret
+
+# Build & runtime caches
+__pycache__/
+*.py[cod]
+node_modules/
+.next/
+*.tsbuildinfo
