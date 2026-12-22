@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PressDesk">
+  <rect width="512" height="512" rx="112" fill="#14202e"/>
+  <rect x="108" y="116" width="296" height="280" rx="28" fill="#f6f3ed"/>
+  <rect x="148" y="158" width="128" height="32" rx="8" fill="#b84a39"/>
+  <rect x="148" y="214" width="216" height="20" rx="6" fill="#14202e"/>
+  <rect x="148" y="254" width="184" height="16" rx="6" fill="#475569"/>
+  <rect x="148" y="288" width="216" height="16" rx="6" fill="#64748b"/>
+  <rect x="148" y="322" width="148" height="16" rx="6" fill="#64748b"/>
+  <circle cx="344" cy="174" r="18" fill="#14202e"/>
+</svg>

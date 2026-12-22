@@ -60,7 +60,7 @@ VALID_CATEGORIES = (
 )
 
 VISION_PROMPT = """You are reading page {page_number} of an Indian daily newspaper ({paper_name}, language: {language}).
-Extract EVERY clearly legible news article visible on this page, ignoring classifieds, tiny ads, masthead watermarks, and weather/TV listing tables.
+Extract EVERY clearly legible news article visible on this page, ignoring classifieds, tiny ads, masthead watermarks, weather/TV listing tables, tenders, legal notices, obituaries, and IPO/investor prospectus advertisements (e.g., ASBA, Basis for Offer Price, Indicative Timetable for the Offer, Listing of Equity Shares on BSE/NSE, Additional Information for Investors).
 
 For each article:
 - Translate from {language} into clear, accurate English news prose.
@@ -189,6 +189,22 @@ def _stable_id(epaper_id: str, pub_date: str, page_number: int, headline: str) -
     return f"vis-{h}"
 
 
+_JUNK_AD_REGEX = re.compile(
+    r"\b("
+    r"asba:\s*a\s+simple|"
+    r"basis\s+for\s+offer\s+price|"
+    r"indicative\s+timetable\s+for\s+the\s+offer|"
+    r"listing\s+of\s+equity\s+shares\s+on\s+bse|"
+    r"additional\s+information\s+for\s+investors|"
+    r"red\s+herring\s+prospectus|"
+    r"notice\s+inviting\s+tender|"
+    r"corrigendum\s+to\s+(?:the\s+)?(?:drhp|rhp|tender)|"
+    r"public\s+notice\s+under\s+section"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
 def _normalize_article(raw: dict[str, Any], paper: dict[str, Any], target_date: str, default_page: int) -> dict[str, Any] | None:
     en_head = str(raw.get("english_headline") or "").strip()
     en_body = str(raw.get("english_content") or "").strip()
@@ -196,6 +212,8 @@ def _normalize_article(raw: dict[str, Any], paper: dict[str, Any], target_date: 
     orig_head = str(raw.get("original_headline") or en_head).strip()
 
     if len(en_head) < 12 or (len(en_body) < 30 and len(en_sum) < 30):
+        return None
+    if _JUNK_AD_REGEX.search(en_head) or _JUNK_AD_REGEX.search(en_sum[:200]):
         return None
     if not en_body:
         en_body = en_sum
