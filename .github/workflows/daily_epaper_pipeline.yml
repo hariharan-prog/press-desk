@@ -55,7 +55,7 @@ jobs:
           PRESSDESK_SITE_URL: ${{ secrets.PRESSDESK_SITE_URL }}
           AUTO_DISPATCH_EMAILS: "true"
         run: |
-          ARGS="--keep-days 2"
+          ARGS="--keep-days 1"
           if [ "${{ github.event_name }}" = "workflow_run" ] || [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.dispatch_emails }}" = "true" ]; then
             ARGS="$ARGS --dispatch-emails"
           fi

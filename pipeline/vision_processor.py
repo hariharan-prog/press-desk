@@ -318,7 +318,7 @@ def main() -> int:
     parser.add_argument("--max-pages", type=int, default=3, help="Main news pages per PDF (default: 3)")
     parser.add_argument("--dpi", type=int, default=160, help="Render DPI for Gemini Vision JPEG (default: 160)")
     parser.add_argument("--workers", type=int, default=2)
-    parser.add_argument("--keep-days", type=int, default=2)
+    parser.add_argument("--keep-days", type=int, default=1)
     parser.add_argument("--local-dir", type=Path)
     parser.add_argument("--dispatch-emails", action="store_true")
     args = parser.parse_args()

@@ -83,7 +83,7 @@ jobs:
         run: |
           MAX_PAGES="${{ github.event.inputs.max_pages }}"
           MAX_PAGES="${MAX_PAGES:-5}"
-          ARGS="--language ${{ matrix.language }} --max-pages $MAX_PAGES --dpi 160 --workers 1 --keep-days 2"
+          ARGS="--language ${{ matrix.language }} --max-pages $MAX_PAGES --dpi 160 --workers 1 --keep-days 1"
           if [ -n "${{ github.event.inputs.max_papers }}" ] && [ "${{ github.event.inputs.max_papers }}" != "0" ]; then
             ARGS="$ARGS --max-papers ${{ github.event.inputs.max_papers }}"
           fi

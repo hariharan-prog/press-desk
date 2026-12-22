@@ -262,7 +262,7 @@ def main() -> int:
         help="Target published_date YYYY-MM-DD (default: today IST)",
     )
     parser.add_argument("--workers", type=int, default=4, help="Concurrent RSS fetch workers")
-    parser.add_argument("--keep-days", type=int, default=2, help="Keep last N days in public.articles")
+    parser.add_argument("--keep-days", type=int, default=1, help="Keep last N days in public.articles")
     parser.add_argument("--dry-run", action="store_true", help="Fetch & log stats without syncing to Supabase")
     parser.add_argument("--dispatch-emails", action="store_true", help="Trigger email digest dispatch after sync")
     args = parser.parse_args()
