@@ -29,5 +29,12 @@ export async function POST() {
     path: "/",
     maxAge: 0,
   });
+  // Clear legacy shared Smart News cookie so next user starts completely isolated
+  response.cookies.set("smart_news_uid", "", {
+    httpOnly: true,
+    sameSite: "lax",
+    path: "/",
+    maxAge: 0,
+  });
   return response;
 }

@@ -63,23 +63,28 @@ export function Navbar({
       .then((res) => (res.ok ? res.json() : { user: null }))
       .then((data: { user?: { name?: string; email?: string } | null }) => {
         if (!active) return;
+        const signedIn = Boolean(data.user?.email);
         setUserName(data.user?.name ?? null);
         setUserEmail(data.user?.email ?? null);
+        if (!signedIn) {
+          setHasSmartNewsPrefs(false);
+          return;
+        }
+        fetch("/api/smart-news", { cache: "no-store" })
+          .then((res) => (res.ok ? res.json() : { preferences: null }))
+          .then((sn: { preferences?: unknown | null }) => {
+            if (!active) return;
+            setHasSmartNewsPrefs(Boolean(sn.preferences));
+          })
+          .catch(() => {
+            if (!active) return;
+            setHasSmartNewsPrefs(false);
+          });
       })
       .catch(() => {
         if (!active) return;
         setUserName(null);
         setUserEmail(null);
-      });
-
-    fetch("/api/smart-news", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : { preferences: null }))
-      .then((data: { preferences?: unknown | null }) => {
-        if (!active) return;
-        setHasSmartNewsPrefs(Boolean(data.preferences));
-      })
-      .catch(() => {
-        if (!active) return;
         setHasSmartNewsPrefs(false);
       });
 

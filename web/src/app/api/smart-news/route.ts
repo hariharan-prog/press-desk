@@ -1,11 +1,9 @@
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import { getAuthenticatedUser } from "@/lib/auth";
 import {
   SMART_NEWS_COOKIE_NAME,
-  generateSmartNewsUserId,
-  getSmartNewsCookieOptions,
-  getSmartNewsPreferences,
-  saveSmartNewsPreferences,
+  getPreferencesByUserId,
+  savePreferencesForUser,
   updateSmartNewsPreferences,
 } from "@/lib/smartNewsStore";
 import { validateSmartNewsInput } from "@/lib/smartNewsValidation";
@@ -14,40 +12,54 @@ import type { SmartNewsInput } from "@/types/smartNews";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-function sanitizeUserId(value: string | null | undefined): string {
-  const trimmed = (value ?? "").trim();
-  if (!trimmed) return "";
-  // Restrict to safe identifier chars
-  return /^[a-zA-Z0-9_-]{6,80}$/.test(trimmed) ? trimmed : "";
+const NO_STORE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+};
+
+function clearLegacyCookie(response: NextResponse): NextResponse {
+  response.cookies.set(SMART_NEWS_COOKIE_NAME, "", {
+    httpOnly: true,
+    sameSite: "lax",
+    path: "/",
+    maxAge: 0,
+  });
+  return response;
 }
 
-export async function GET(request: Request) {
+export async function GET() {
   try {
-    const { searchParams } = new URL(request.url);
-    const queryUserId = sanitizeUserId(searchParams.get("userId"));
-    const cookieStore = await cookies();
-    const cookieUserId = sanitizeUserId(cookieStore.get(SMART_NEWS_COOKIE_NAME)?.value);
-
-    const userId = queryUserId || cookieUserId;
-    if (!userId) {
-      return NextResponse.json({ userId: null, preferences: null }, { status: 200 });
+    const user = await getAuthenticatedUser();
+    if (!user) {
+      return NextResponse.json(
+        { error: "Please sign in to access Smart News.", userId: null, preferences: null },
+        { status: 401, headers: NO_STORE_HEADERS }
+      );
     }
 
-    const preferences = await getSmartNewsPreferences(userId);
-    return NextResponse.json(
-      { userId, preferences },
-      { status: 200, headers: { "Cache-Control": "no-store" } }
+    const preferences = await getPreferencesByUserId(user.id);
+    const response = NextResponse.json(
+      { userId: user.id, userEmail: user.email, preferences },
+      { status: 200, headers: NO_STORE_HEADERS }
     );
+    return clearLegacyCookie(response);
   } catch {
     return NextResponse.json(
       { error: "Unable to load Smart News preferences." },
-      { status: 500 }
+      { status: 500, headers: NO_STORE_HEADERS }
     );
   }
 }
 
 export async function POST(request: Request) {
   try {
+    const user = await getAuthenticatedUser();
+    if (!user) {
+      return NextResponse.json(
+        { error: "Please sign in to save Smart News preferences." },
+        { status: 401, headers: NO_STORE_HEADERS }
+      );
+    }
+
     const body = (await request.json()) as Partial<SmartNewsInput>;
     const validation = validateSmartNewsInput(body);
 
@@ -57,41 +69,36 @@ export async function POST(request: Request) {
           error: "Please fix the highlighted fields before saving.",
           fieldErrors: validation.errors,
         },
-        { status: 400 }
+        { status: 400, headers: NO_STORE_HEADERS }
       );
     }
 
-    const cookieStore = await cookies();
-    const cookieUserId = sanitizeUserId(cookieStore.get(SMART_NEWS_COOKIE_NAME)?.value);
-    const bodyUserId = sanitizeUserId(body.userId);
-    const userId = cookieUserId || bodyUserId || generateSmartNewsUserId();
-
-    const existing = await getSmartNewsPreferences(userId);
-    const saved = await saveSmartNewsPreferences({
-      userId,
-      ...validation.normalized,
-    });
+    const existing = await getPreferencesByUserId(user.id);
+    const saved = await savePreferencesForUser(user.id, validation.normalized);
 
     const response = NextResponse.json(
       { userId: saved.userId, preferences: saved },
-      { status: existing ? 200 : 201 }
+      { status: existing ? 200 : 201, headers: NO_STORE_HEADERS }
     );
-    response.cookies.set(
-      SMART_NEWS_COOKIE_NAME,
-      saved.userId,
-      getSmartNewsCookieOptions()
-    );
-    return response;
+    return clearLegacyCookie(response);
   } catch {
     return NextResponse.json(
       { error: "Could not save Smart News preferences. Please try again." },
-      { status: 500 }
+      { status: 500, headers: NO_STORE_HEADERS }
     );
   }
 }
 
 export async function PUT(request: Request) {
   try {
+    const user = await getAuthenticatedUser();
+    if (!user) {
+      return NextResponse.json(
+        { error: "Please sign in to update Smart News preferences." },
+        { status: 401, headers: NO_STORE_HEADERS }
+      );
+    }
+
     const body = (await request.json()) as Partial<SmartNewsInput>;
     const validation = validateSmartNewsInput(body);
 
@@ -101,44 +108,27 @@ export async function PUT(request: Request) {
           error: "Please fix the highlighted fields before saving changes.",
           fieldErrors: validation.errors,
         },
-        { status: 400 }
+        { status: 400, headers: NO_STORE_HEADERS }
       );
     }
 
-    const cookieStore = await cookies();
-    const cookieUserId = sanitizeUserId(cookieStore.get(SMART_NEWS_COOKIE_NAME)?.value);
-    const bodyUserId = sanitizeUserId(body.userId);
-    const userId = cookieUserId || bodyUserId;
-
-    if (!userId) {
-      return NextResponse.json(
-        { error: "No saved Smart News profile found. Please save preferences first." },
-        { status: 400 }
-      );
-    }
-
-    const updated = await updateSmartNewsPreferences(userId, validation.normalized);
+    const updated = await updateSmartNewsPreferences(user.id, validation.normalized);
     if (!updated) {
       return NextResponse.json(
-        { error: "Smart News profile not found for this user." },
-        { status: 404 }
+        { error: "Smart News profile not found for this account." },
+        { status: 404, headers: NO_STORE_HEADERS }
       );
     }
 
     const response = NextResponse.json(
       { userId: updated.userId, preferences: updated },
-      { status: 200 }
+      { status: 200, headers: NO_STORE_HEADERS }
     );
-    response.cookies.set(
-      SMART_NEWS_COOKIE_NAME,
-      updated.userId,
-      getSmartNewsCookieOptions()
-    );
-    return response;
+    return clearLegacyCookie(response);
   } catch {
     return NextResponse.json(
       { error: "Could not update Smart News preferences. Please try again." },
-      { status: 500 }
+      { status: 500, headers: NO_STORE_HEADERS }
     );
   }
 }

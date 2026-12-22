@@ -1,11 +1,8 @@
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import { getAuthenticatedUser } from "@/lib/auth";
 import { sendSingleArticleEmail, sendSmartNewsEmails } from "@/lib/emailDigest";
 import { filterSmartNewsArticles, loadSmartNewsFeed } from "@/lib/smartNewsFeed";
-import {
-  SMART_NEWS_COOKIE_NAME,
-  getSmartNewsPreferences,
-} from "@/lib/smartNewsStore";
+import { getPreferencesByUserId } from "@/lib/smartNewsStore";
 import type { EmailDeliveryMode } from "@/types/smartNews";
 
 export const runtime = "nodejs";
@@ -16,27 +13,23 @@ const VALID_MODES = new Set<string>(["digest", "separate", "both"]);
 
 export async function POST(request: Request) {
   try {
-    const body = (await request.json().catch(() => ({}))) as {
-      userId?: string;
-      mode?: string;
-      articleId?: string;
-    };
-    const cookieStore = await cookies();
-    const cookieUid = cookieStore.get(SMART_NEWS_COOKIE_NAME)?.value?.trim() ?? "";
-    const bodyUid = typeof body.userId === "string" ? body.userId.trim() : "";
-    const userId = cookieUid || bodyUid;
-
-    if (!userId) {
+    const user = await getAuthenticatedUser();
+    if (!user) {
       return NextResponse.json(
-        { error: "Save your Smart News preferences before sending an email digest." },
-        { status: 400 }
+        { error: "Please sign in to send Smart News emails." },
+        { status: 401 }
       );
     }
 
-    const preferences = await getSmartNewsPreferences(userId);
+    const body = (await request.json().catch(() => ({}))) as {
+      mode?: string;
+      articleId?: string;
+    };
+
+    const preferences = await getPreferencesByUserId(user.id);
     if (!preferences) {
       return NextResponse.json(
-        { error: "Smart News preferences not found for this user." },
+        { error: "Save your Smart News preferences before sending an email digest." },
         { status: 404 }
       );
     }

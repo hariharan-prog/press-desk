@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   BookOpen,
@@ -59,6 +60,7 @@ const CATEGORY_STYLES: Record<string, string> = {
 };
 
 export default function SmartNewsHomePage() {
+  const router = useRouter();
   const [preferences, setPreferences] = useState<SmartNewsPreferences | null>(null);
   const [feed, setFeed] = useState<FeedPayload | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -83,6 +85,10 @@ export default function SmartNewsHomePage() {
         fetch("/api/smart-news", { cache: "no-store" }),
         fetch("/api/smart-news/feed", { cache: "no-store" }),
       ]);
+      if (prefRes.status === 401 || feedRes.status === 401) {
+        router.replace("/login?next=/smart-news/home");
+        return;
+      }
       const prefJson = prefRes.ok
         ? ((await prefRes.json()) as { preferences?: SmartNewsPreferences | null })
         : { preferences: null };
@@ -97,7 +103,7 @@ export default function SmartNewsHomePage() {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     setIsDark(document.documentElement.classList.contains("dark"));

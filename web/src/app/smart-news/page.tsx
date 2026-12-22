@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -22,6 +23,7 @@ interface ToastMessage {
 }
 
 export default function SmartNewsPage() {
+  const router = useRouter();
   const [preferences, setPreferences] = useState<SmartNewsPreferences | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -35,13 +37,17 @@ export default function SmartNewsPage() {
     let active = true;
     fetch("/api/smart-news", { cache: "no-store" })
       .then(async (res) => {
+        if (res.status === 401) {
+          router.replace("/login?next=/smart-news");
+          return null;
+        }
         if (!res.ok) throw new Error("Failed to load preferences");
         return (await res.json()) as {
           preferences: SmartNewsPreferences | null;
         };
       })
       .then((data) => {
-        if (!active) return;
+        if (!active || !data) return;
         setPreferences(data.preferences ?? null);
         setLoadError(null);
       })
@@ -56,7 +62,7 @@ export default function SmartNewsPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     if (!toast) return;

@@ -136,22 +136,33 @@ export function getSmartNewsCookieOptions() {
   };
 }
 
-export async function getSmartNewsPreferences(
+export async function getPreferencesByUserId(
   userId: string
 ): Promise<SmartNewsPreferences | null> {
-  if (!userId) return null;
+  if (!userId || !userId.trim()) return null;
+  const cleanId = userId.trim();
   if (getSupabaseRpcConfig()) {
     return callSupabaseRpc<SmartNewsPreferences | null>("get_smart_news_pref", {
-      p_user_id: userId,
+      p_user_id: cleanId,
     });
   }
   const db = readDb();
-  return db[userId] ?? null;
+  return Object.prototype.hasOwnProperty.call(db, cleanId)
+    ? db[cleanId] ?? null
+    : null;
 }
 
-export async function saveSmartNewsPreferences(
-  record: Omit<SmartNewsPreferences, "createdAt" | "updatedAt">
+export const getSmartNewsPreferences = getPreferencesByUserId;
+
+export async function savePreferencesForUser(
+  userId: string,
+  prefs: Omit<SmartNewsPreferences, "userId" | "createdAt" | "updatedAt">
 ): Promise<SmartNewsPreferences> {
+  const cleanId = userId.trim();
+  if (!cleanId) {
+    throw new Error("Authenticated userId is required.");
+  }
+  const record = { userId: cleanId, ...prefs };
   if (getSupabaseRpcConfig()) {
     const saved = await callSupabaseRpc<SmartNewsPreferences>("upsert_smart_news_pref", {
       p_record: record,
@@ -160,18 +171,28 @@ export async function saveSmartNewsPreferences(
     return saved;
   }
   const db = readDb();
-  const existing = db[record.userId];
+  const existing = Object.prototype.hasOwnProperty.call(db, cleanId)
+    ? db[cleanId]
+    : undefined;
   const now = new Date().toISOString();
 
   const saved: SmartNewsPreferences = {
     ...record,
+    userId: cleanId,
     createdAt: existing?.createdAt ?? now,
     updatedAt: now,
   };
 
-  db[record.userId] = saved;
+  db[cleanId] = saved;
   writeDb(db);
   return saved;
+}
+
+export async function saveSmartNewsPreferences(
+  record: Omit<SmartNewsPreferences, "createdAt" | "updatedAt">
+): Promise<SmartNewsPreferences> {
+  const { userId, ...rest } = record;
+  return savePreferencesForUser(userId, rest);
 }
 
 export async function updateSmartNewsPreferences(
