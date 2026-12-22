@@ -2,16 +2,16 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { FileCheck2, Lock, LogIn, Newspaper, Rss, Sparkles, UserPlus } from "lucide-react";
+import { FileCheck2, Lock, LogIn, Newspaper, Search, Sparkles, UserPlus } from "lucide-react";
 import { CategoryBar } from "@/components/CategoryBar";
+import { FlashNewsHub } from "@/components/FlashNewsHub";
 import {
   LanguageSidebar,
   type LanguageFilter,
 } from "@/components/LanguageSidebar";
 import { Navbar } from "@/components/Navbar";
-import { NewsArticleCard } from "@/components/NewsArticleCard";
 import { NewspaperCard } from "@/components/NewspaperCard";
-import { ALL_LANGUAGES, MOCK_ARTICLES, MOCK_NEWSPAPERS } from "@/data/mockNews";
+import { ALL_LANGUAGES, MOCK_NEWSPAPERS } from "@/data/mockNews";
 import {
   EMPTY_MANIFEST,
   fetchManifest,
@@ -33,7 +33,15 @@ export default function NewsstandDashboardPage() {
   const [languageFilter, setLanguageFilter] = useState<LanguageFilter>("All");
   const [category, setCategory] = useState<NewsCategory>("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
   const [selectedDate, setSelectedDate] = useState("all");
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setDebouncedQuery(searchQuery);
+    }, 200);
+    return () => window.clearTimeout(timer);
+  }, [searchQuery]);
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
@@ -126,7 +134,7 @@ export default function NewsstandDashboardPage() {
     [papers]
   );
 
-  const query = searchQuery.trim().toLowerCase();
+  const query = debouncedQuery.trim().toLowerCase();
 
   const filteredPapers = useMemo(() => {
     return papers.filter((paper) => {
@@ -151,41 +159,20 @@ export default function NewsstandDashboardPage() {
         return false;
       }
       if (query) {
-        const hay = `${paper.name} ${paper.language} ${paper.cityFocus} ${paper.tagline}`.toLowerCase();
+        const hay = `${paper.name} ${paper.slug} ${paper.shortCode} ${paper.language} ${paper.cityFocus} ${paper.tagline} ${paper.categories.join(" ")}`.toLowerCase();
         if (!hay.includes(query)) return false;
       }
       return true;
     });
   }, [papers, languageFilter, category, selectedDate, query, favorites]);
 
-  const filteredArticles = useMemo(() => {
-    return MOCK_ARTICLES.filter((article) => {
-      if (languageFilter === "Favorites" && !favorites.includes(article.paperSlug)) {
-        return false;
-      }
-      if (
-        languageFilter !== "All" &&
-        languageFilter !== "Favorites" &&
-        article.language !== languageFilter
-      ) {
-        return false;
-      }
-      if (category !== "All" && article.category !== category) {
-        return false;
-      }
-      if (selectedDate !== "all" && article.editionDate !== selectedDate) {
-        return false;
-      }
-      if (query) {
-        const hay = `${article.title} ${article.summary} ${article.paperName} ${article.language} ${article.category} ${article.tags.join(" ")}`.toLowerCase();
-        if (!hay.includes(query)) return false;
-      }
-      return true;
-    });
-  }, [languageFilter, category, selectedDate, query, favorites]);
-
-  const leadArticles = filteredArticles.filter((a) => a.isLead);
-  const regularArticles = filteredArticles.filter((a) => !a.isLead);
+  const resetAllFilters = useCallback(() => {
+    setLanguageFilter("All");
+    setCategory("All");
+    setSearchQuery("");
+    setDebouncedQuery("");
+    setSelectedDate("all");
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--paper-bg)]">
@@ -246,11 +233,17 @@ export default function NewsstandDashboardPage() {
                   </h1>
                   <p className="mt-1 max-w-2xl text-sm text-[var(--ink-secondary)]">
                     {mode === "epaper"
-                      ? `Explore ${filteredPapers.length} print editions across ${ALL_LANGUAGES.length} languages. Open any card to read the complete PDF inside the app or switch to categorized articles.`
-                      : `Showing ${filteredArticles.length} curated stories${
-                          category !== "All" ? ` in ${category}` : ""
-                        } across India’s leading regional newsrooms.`}
+                      ? `Explore ${filteredPapers.length} print editions across ${ALL_LANGUAGES.length} languages. Open any card to read the complete PDF inside the app or switch to live Flash News.`
+                      : `Real-time Flash News hub across India’s leading regional newsrooms with automatic 60-second updates${
+                          category !== "All" ? ` · filtered to ${category}` : ""
+                        }.`}
                   </p>
+                  {mode === "epaper" && query && (
+                    <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-press)]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-press)]">
+                      <Search className="h-3 w-3" />
+                      {filteredPapers.length} result{filteredPapers.length === 1 ? "" : "s"} for &ldquo;{debouncedQuery.trim()}&rdquo;
+                    </div>
+                  )}
                 </div>
 
                 {/* Live Manifest Stats */}
@@ -328,15 +321,10 @@ export default function NewsstandDashboardPage() {
                   </p>
                   <button
                     type="button"
-                    onClick={() => {
-                      setLanguageFilter("All");
-                      setCategory("All");
-                      setSearchQuery("");
-                      setSelectedDate("all");
-                    }}
+                    onClick={resetAllFilters}
                     className="mt-4 rounded-lg bg-[#14202e] px-4 py-2 text-xs font-semibold text-[#f6f3ed] hover:bg-[#1e3a5f] dark:bg-[#5b93d6] dark:text-[#0f141b]"
                   >
-                    Reset all filters
+                    Reset Search &amp; Filters
                   </button>
                 </div>
               )
@@ -369,49 +357,15 @@ export default function NewsstandDashboardPage() {
                   </Link>
                 </div>
               </section>
-            ) : filteredArticles.length > 0 ? (
-              <div className="space-y-6">
-                {leadArticles.length > 0 && (
-                  <section aria-label="Lead stories" className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                    {leadArticles.map((article) => (
-                      <NewsArticleCard key={article.id} article={article} />
-                    ))}
-                  </section>
-                )}
-
-                {regularArticles.length > 0 && (
-                  <section
-                    aria-label="Categorized news feed"
-                    className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
-                  >
-                    {regularArticles.map((article) => (
-                      <NewsArticleCard key={article.id} article={article} compact />
-                    ))}
-                  </section>
-                )}
-              </div>
             ) : (
-              <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--ink-border)] bg-[var(--paper-surface)] py-16 text-center px-4">
-                <Rss className="h-10 w-10 text-[var(--ink-secondary)]/60" />
-                <h2 className="mt-3 font-editorial text-lg font-bold text-[var(--ink-primary)]">
-                  No stories match this filter
-                </h2>
-                <p className="mt-1 text-sm text-[var(--ink-secondary)]">
-                  Select another category or language to browse curated articles.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLanguageFilter("All");
-                    setCategory("All");
-                    setSearchQuery("");
-                    setSelectedDate("all");
-                  }}
-                  className="mt-4 rounded-lg bg-[#14202e] px-4 py-2 text-xs font-semibold text-[#f6f3ed] hover:bg-[#1e3a5f] dark:bg-[#5b93d6] dark:text-[#0f141b]"
-                >
-                  Show all stories
-                </button>
-              </div>
+              <FlashNewsHub
+                languageFilter={languageFilter}
+                category={category}
+                selectedDate={selectedDate}
+                debouncedQuery={debouncedQuery}
+                favorites={favorites}
+                onResetFilters={resetAllFilters}
+              />
             )}
           </div>
         </main>
