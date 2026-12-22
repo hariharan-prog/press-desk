@@ -35,9 +35,9 @@ on:
         default: true
         type: boolean
       dispatch_emails:
-        description: "Trigger subscriber email digests after all languages finish"
+        description: "Trigger subscriber email digests after all languages finish (manual only)"
         required: false
-        default: true
+        default: false
         type: boolean
 
 permissions:
@@ -111,7 +111,9 @@ jobs:
 
   notify_subscribers:
     needs: vision_by_language
-    if: ${{ always() && (github.event_name == 'workflow_run' || github.event_name == 'schedule' || github.event.inputs.dispatch_emails == 'true') }}
+    # Send automatic digest ONCE per day only (08:00 AM IST primary update),
+    # never on catch-up crons or workflow_run retries. Manual runs opt in explicitly.
+    if: ${{ always() && ((github.event_name == 'schedule' && github.event.schedule == '30 2 * * *') || (github.event_name == 'workflow_dispatch' && github.event.inputs.dispatch_emails == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

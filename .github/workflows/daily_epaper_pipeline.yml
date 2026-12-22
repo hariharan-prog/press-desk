@@ -15,9 +15,9 @@ on:
   workflow_dispatch:
     inputs:
       dispatch_emails:
-        description: "Trigger subscriber email digests after Supabase sync"
+        description: "Trigger subscriber email digests after Supabase sync (manual only)"
         required: false
-        default: true
+        default: false
         type: boolean
 
 permissions:
@@ -53,10 +53,10 @@ jobs:
           HARVEST_SYNC_TOKEN: ${{ secrets.HARVEST_SYNC_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PRESSDESK_SITE_URL: ${{ secrets.PRESSDESK_SITE_URL }}
-          AUTO_DISPATCH_EMAILS: "true"
+          AUTO_DISPATCH_EMAILS: "false"
         run: |
           ARGS="--keep-days 1"
-          if [ "${{ github.event_name }}" = "workflow_run" ] || [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.dispatch_emails }}" = "true" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.dispatch_emails }}" = "true" ]; then
             ARGS="$ARGS --dispatch-emails"
           fi
           python pipeline/rss_fetcher.py $ARGS
