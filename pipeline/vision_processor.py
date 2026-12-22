@@ -309,6 +309,47 @@ def process_paper_vision(
         return deduped
 
 
+def get_already_synced_paper_ids(target_date: str) -> set[str]:
+    """Return epaper_ids that already have at least one article stored for target_date."""
+    sb_url = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
+    key = (
+        os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+        or os.getenv("SUPABASE_PUBLISHABLE_KEY", "").strip()
+    )
+    if not sb_url or not key:
+        return set()
+    synced: set[str] = set()
+    page_size = 1000
+    offset = 0
+    try:
+        while True:
+            resp = requests.get(
+                f"{sb_url}/rest/v1/articles",
+                params={
+                    "select": "epaper_id",
+                    "published_date": f"eq.{target_date}",
+                    "order": "epaper_id.asc",
+                    "limit": str(page_size),
+                    "offset": str(offset),
+                },
+                headers={"apikey": key, "Authorization": f"Bearer {key}"},
+                timeout=20,
+            )
+            if not resp.ok:
+                break
+            rows = resp.json() or []
+            for r in rows:
+                if r.get("epaper_id"):
+                    synced.add(str(r["epaper_id"]))
+            if len(rows) < page_size:
+                break
+            offset += page_size
+        return synced
+    except Exception as exc:  # noqa: BLE001
+        LOG.warning("Could not query already-synced paper IDs: %s", exc)
+        return synced
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Gemini Vision Parallel ePaper Processor")
     parser.add_argument("--date", default=datetime.now(IST).strftime("%Y-%m-%d"))
@@ -319,6 +360,7 @@ def main() -> int:
     parser.add_argument("--dpi", type=int, default=160, help="Render DPI for Gemini Vision JPEG (default: 160)")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--keep-days", type=int, default=1)
+    parser.add_argument("--only-missing", action="store_true", help="Skip papers already synced for --date (fast dynamic catch-up)")
     parser.add_argument("--local-dir", type=Path)
     parser.add_argument("--dispatch-emails", action="store_true")
     args = parser.parse_args()
@@ -326,6 +368,20 @@ def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
 
     papers = processor.load_active_epapers(language_filter=args.language, paper_filter=args.paper)
+    if args.only_missing and papers:
+        synced_ids = get_already_synced_paper_ids(args.date)
+        before = len(papers)
+        papers = [p for p in papers if p["id"] not in synced_ids]
+        LOG.info(
+            "Dynamic catch-up (%s): %d/%d paper(s) already synced, %d missing.",
+            args.language or "ALL",
+            before - len(papers),
+            before,
+            len(papers),
+        )
+        if not papers:
+            LOG.info("All active ePapers for %s are already synced — nothing to do!", args.language or "ALL")
+            return 0
     if args.max_papers > 0:
         papers = papers[: args.max_papers]
     if not papers:

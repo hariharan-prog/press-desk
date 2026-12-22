@@ -6,10 +6,17 @@ on:
     types:
       - completed
   schedule:
-    # 08:00 AM IST (02:30 UTC) morning print editions
+    # 08:00 AM IST (02:30 UTC) full morning print editions
     - cron: "30 2 * * *"
-    # 01:00 PM IST (07:30 UTC) catch-up for late regional uploads
-    - cron: "30 7 * * *"
+    # Dynamic catch-ups (skip already-synced papers, fetch only late uploads):
+    # 11:00 AM IST (05:30 UTC)
+    - cron: "30 5 * * *"
+    # 01:30 PM IST (08:00 UTC)
+    - cron: "0 8 * * *"
+    # 04:00 PM IST (10:30 UTC)
+    - cron: "30 10 * * *"
+    # 06:00 PM IST (12:30 UTC)
+    - cron: "30 12 * * *"
   workflow_dispatch:
     inputs:
       max_pages:
@@ -22,6 +29,11 @@ on:
         required: false
         default: "0"
         type: string
+      only_missing:
+        description: "Only process papers not yet synced for today (fast catch-up)"
+        required: false
+        default: true
+        type: boolean
       dispatch_emails:
         description: "Trigger subscriber email digests after all languages finish"
         required: false
@@ -86,6 +98,14 @@ jobs:
           ARGS="--language ${{ matrix.language }} --max-pages $MAX_PAGES --dpi 160 --workers 1 --keep-days 1"
           if [ -n "${{ github.event.inputs.max_papers }}" ] && [ "${{ github.event.inputs.max_papers }}" != "0" ]; then
             ARGS="$ARGS --max-papers ${{ github.event.inputs.max_papers }}"
+          fi
+          # Dynamic catch-up: skip already-synced papers on catch-up crons and when requested
+          if [ "${{ github.event.schedule }}" = "30 5 * * *" ] || \
+             [ "${{ github.event.schedule }}" = "0 8 * * *" ] || \
+             [ "${{ github.event.schedule }}" = "30 10 * * *" ] || \
+             [ "${{ github.event.schedule }}" = "30 12 * * *" ] || \
+             [ "${{ github.event.inputs.only_missing }}" = "true" ]; then
+            ARGS="$ARGS --only-missing"
           fi
           python pipeline/vision_processor.py $ARGS
 
