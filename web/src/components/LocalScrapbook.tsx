@@ -121,39 +121,76 @@ export function LocalScrapbook({
   };
 
   const exportPrintablePdf = () => {
-    const win = window.open("", "_blank", "noopener,noreferrer");
-    if (!win) {
-      window.print();
-      return;
-    }
     const itemsHtml = visibleCuttings
       .map(
         (c) => `
-        <article style="margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #d4d4d8;page-break-inside:avoid;">
-          <div style="font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">
+        <article class="cutting">
+          <div class="eyebrow">
             ${escapeHtml(c.tag)} · ${escapeHtml(c.category)} · ${escapeHtml(c.sourceName)} (${escapeHtml(c.language)}, p.${c.pageNumber}) · ${escapeHtml(c.date)}
           </div>
-          <h2 style="font-size:18px;margin:0 0 8px;color:#0f172a;">${escapeHtml(c.headline)}</h2>
-          <p style="font-size:13px;line-height:1.55;margin:0 0 8px;color:#334155;">${escapeHtml(c.summary)}</p>
+          <h2>${escapeHtml(c.headline)}</h2>
+          <p>${escapeHtml(c.summary)}</p>
           ${
             c.personalNote.trim()
-              ? `<div style="background:#f8fafc;border-left:3px solid #1e3a5f;padding:8px 12px;font-size:12px;color:#1e293b;"><strong>Personal Note:</strong> ${escapeHtml(c.personalNote)}</div>`
+              ? `<div class="note"><strong>Personal Note:</strong> ${escapeHtml(c.personalNote)}</div>`
               : ""
           }
         </article>`
       )
       .join("\n");
 
-    win.document.write(`<!DOCTYPE html>
+    const html = `<!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8" />
-  <title>PressDesk Scrapbook</title>
+  <title>PressDesk Scrapbook - ${escapeHtml(new Date().toISOString().slice(0, 10))}</title>
   <style>
-    body { font-family: Georgia, serif; max-width: 780px; margin: 28px auto; padding: 0 20px; color: #0f172a; }
-    h1 { font-size: 24px; margin: 0 0 6px; }
-    .meta { font-family: sans-serif; font-size: 12px; color: #64748b; margin-bottom: 24px; }
-    @media print { body { margin: 0; padding: 12px; } }
+    @page { margin: 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 0;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    h1 { font-size: 24px; margin: 0 0 6px; color: #0f172a; }
+    .meta {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #14202e;
+    }
+    .cutting {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #cbd5e1;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .eyebrow {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 5px;
+    }
+    h2 { font-size: 17px; line-height: 1.35; margin: 0 0 8px; color: #0f172a; }
+    p { font-size: 13px; line-height: 1.55; margin: 0 0 8px; color: #334155; }
+    .note {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f8fafc;
+      border-left: 3px solid #14202e;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #1e293b;
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
@@ -161,11 +198,44 @@ export function LocalScrapbook({
   <div class="meta">Exported ${escapeHtml(new Date().toLocaleString())} · ${visibleCuttings.length} cutting(s)</div>
   ${itemsHtml}
 </body>
-</html>`);
-    win.document.close();
-    win.focus();
-    win.setTimeout(() => {
-      win.print();
+</html>`;
+
+    // Hidden same-origin iframe avoids popup blockers and noopener returning null
+    const existingFrame = document.getElementById("pressdesk-scrapbook-print-frame");
+    if (existingFrame) existingFrame.remove();
+
+    const iframe = document.createElement("iframe");
+    iframe.id = "pressdesk-scrapbook-print-frame";
+    iframe.setAttribute("aria-hidden", "true");
+    iframe.style.position = "fixed";
+    iframe.style.right = "0";
+    iframe.style.bottom = "0";
+    iframe.style.width = "0";
+    iframe.style.height = "0";
+    iframe.style.border = "0";
+    document.body.appendChild(iframe);
+
+    const frameDoc = iframe.contentDocument ?? iframe.contentWindow?.document;
+    const frameWin = iframe.contentWindow;
+    if (!frameDoc || !frameWin) {
+      iframe.remove();
+      window.print();
+      return;
+    }
+
+    frameDoc.open();
+    frameDoc.write(html);
+    frameDoc.close();
+
+    window.setTimeout(() => {
+      try {
+        frameWin.focus();
+        frameWin.print();
+      } finally {
+        window.setTimeout(() => {
+          iframe.remove();
+        }, 1000);
+      }
     }, 250);
   };
 
