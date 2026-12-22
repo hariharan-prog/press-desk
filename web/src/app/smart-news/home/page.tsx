@@ -8,16 +8,26 @@ import {
   BookOpen,
   CheckCircle2,
   FileText,
+  Keyboard,
   Loader2,
   Mail,
   Moon,
   Newspaper,
+  Scissors,
   Search,
   Settings2,
   Sparkles,
+  Star,
   Sun,
   X,
 } from "lucide-react";
+import { KeywordWatchlist } from "@/components/KeywordWatchlist";
+import { LocalScrapbook } from "@/components/LocalScrapbook";
+import { ReadingStreakBar } from "@/components/ReadingStreakBar";
+import { useKeywordWatchlist } from "@/hooks/useKeywordWatchlist";
+import { useLocalScrapbook } from "@/hooks/useLocalScrapbook";
+import { useNewsShortcuts } from "@/hooks/useNewsShortcuts";
+import { useReadingStreak } from "@/hooks/useReadingStreak";
 import type { SmartNewsArticle } from "@/lib/smartNewsFeed";
 import {
   SMART_NEWS_CATEGORIES,
@@ -69,6 +79,16 @@ export default function SmartNewsHomePage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeArticle, setActiveArticle] = useState<SmartNewsArticle | null>(null);
+  const [watchlistOnly, setWatchlistOnly] = useState(false);
+  const [scrapbookOpen, setScrapbookOpen] = useState(false);
+  const [watchlistOpen, setWatchlistOpen] = useState(false);
+  const [shortcutsHelpOpen, setShortcutsHelpOpen] = useState(false);
+  const [focusedIndex, setFocusedIndex] = useState<number>(-1);
+
+  const userScopeId = preferences?.userId ?? null;
+  const readingStreak = useReadingStreak(userScopeId);
+  const scrapbook = useLocalScrapbook(userScopeId);
+  const watchlist = useKeywordWatchlist(userScopeId);
 
   const [sendingEmail, setSendingEmail] = useState(false);
   const [sendingArticleId, setSendingArticleId] = useState<string | null>(null);
@@ -206,15 +226,90 @@ export default function SmartNewsHomePage() {
       if (selectedCategory !== "All" && article.category !== selectedCategory) {
         return false;
       }
+      if (watchlistOnly && !watchlist.findMatch(article)) {
+        return false;
+      }
       if (q) {
         const hay = `${article.headlineEn} ${article.summaryEn} ${article.originalHeadline} ${article.paperName} ${article.language} ${article.category}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [feed, selectedCategory, searchQuery]);
+  }, [feed, selectedCategory, searchQuery, watchlistOnly, watchlist]);
 
   const emailEnabled = Boolean(preferences?.deliveryChannels.includes("email"));
+
+  const handleOpenArticle = useCallback(
+    (article: SmartNewsArticle, index?: number) => {
+      setActiveArticle(article);
+      if (typeof index === "number") {
+        setFocusedIndex(index);
+      }
+      readingStreak.recordStoryRead(article.id);
+    },
+    [readingStreak]
+  );
+
+  const handleClipArticle = useCallback(
+    (article: SmartNewsArticle) => {
+      const added = scrapbook.toggleCutting({
+        id: article.id,
+        headline: article.headlineEn,
+        summary: article.summaryEn,
+        sourceName: article.paperName,
+        language: article.language,
+        category: article.category,
+        pageNumber: article.pageNumber,
+        date: article.editionDate,
+        pdfUrl: `/paper/${article.paperSlug}?tab=epaper`,
+      });
+      setEmailStatus({
+        type: "success",
+        text: added
+          ? `Clipped "${article.headlineEn.slice(0, 48)}${article.headlineEn.length > 48 ? "…" : ""}" to My Scrapbook (local only).`
+          : "Removed story from My Scrapbook.",
+      });
+    },
+    [scrapbook]
+  );
+
+  useEffect(() => {
+    if (focusedIndex < 0 || typeof document === "undefined") return;
+    const el = document.querySelector(`[data-sn-card-idx="${focusedIndex}"]`);
+    if (el instanceof HTMLElement) {
+      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }, [focusedIndex]);
+
+  useNewsShortcuts({
+    enabled: Boolean(preferences && !isLoading),
+    itemCount: visibleArticles.length,
+    focusedIndex,
+    onFocusIndexChange: setFocusedIndex,
+    onClipFocused: () => {
+      const target = visibleArticles[focusedIndex];
+      if (target) handleClipArticle(target);
+    },
+    onEmailFocused: () => {
+      const target = visibleArticles[focusedIndex];
+      if (target && emailEnabled) void handleSendSingleArticle(target);
+    },
+    onWhatsAppFocused: () => {
+      const target = visibleArticles[focusedIndex];
+      if (!target) return;
+      const shareText = encodeURIComponent(
+        `${target.headlineEn}\n${target.summaryEn}\n— ${target.paperName}`
+      );
+      window.open(`https://wa.me/?text=${shareText}`, "_blank", "noopener,noreferrer");
+    },
+    onEscape: () => {
+      setActiveArticle(null);
+      setScrapbookOpen(false);
+      setWatchlistOpen(false);
+      setShortcutsHelpOpen(false);
+    },
+    onToggleHelp: () => setShortcutsHelpOpen((v) => !v),
+  });
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--paper-bg)]">
@@ -237,6 +332,41 @@ export default function SmartNewsHomePage() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            {preferences && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setWatchlistOpen(true)}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--ink-border)] bg-[var(--paper-surface)] px-2.5 sm:px-3 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)]"
+                >
+                  <Star className="h-3.5 w-3.5 text-amber-500" />
+                  <span className="hidden md:inline">My Watchlist</span>
+                  <span className="rounded-full bg-amber-100 px-1.5 py-0.2 text-[10px] font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-200">
+                    {watchlist.keywords.length}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setScrapbookOpen(true)}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--ink-border)] bg-[var(--paper-surface)] px-2.5 sm:px-3 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)]"
+                >
+                  <Scissors className="h-3.5 w-3.5 text-[var(--accent-vermilion)]" />
+                  <span className="hidden md:inline">Scrapbook</span>
+                  <span className="rounded-full bg-[var(--paper-subtle)] px-1.5 py-0.2 text-[10px] font-bold text-[var(--ink-primary)]">
+                    {scrapbook.cuttings.length}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShortcutsHelpOpen(true)}
+                  title="Keyboard shortcuts (?)"
+                  aria-label="Keyboard shortcuts"
+                  className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--ink-border)] bg-[var(--paper-surface)] text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)]"
+                >
+                  <Keyboard className="h-4 w-4" />
+                </button>
+              </>
+            )}
             <Link
               href="/smart-news"
               className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--ink-border)] bg-[var(--paper-surface)] px-3 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)]"
@@ -283,6 +413,15 @@ export default function SmartNewsHomePage() {
           </section>
         ) : (
           <>
+            {/* Reading Streak & Daily Habit Bar */}
+            <ReadingStreakBar
+              streak={readingStreak.streak}
+              readCountToday={readingStreak.readCountToday}
+              goalMet={readingStreak.goalMet}
+              progressPct={readingStreak.progressPct}
+              hydrated={readingStreak.hydrated}
+            />
+
             {/* Masthead Summary & Email Digest Action */}
             <section className="rounded-2xl border border-[var(--ink-border)] bg-[var(--paper-surface)] p-5 shadow-xs space-y-4">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -379,6 +518,18 @@ export default function SmartNewsHomePage() {
                   >
                     All ({feed?.articles.length ?? 0})
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setWatchlistOnly((v) => !v)}
+                    className={`shrink-0 inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
+                      watchlistOnly
+                        ? "border-amber-500 bg-amber-500 text-white"
+                        : "border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200"
+                    }`}
+                  >
+                    <Star className="h-3 w-3" />
+                    Watchlist Matches Only
+                  </button>
                   {SMART_NEWS_CATEGORIES.filter((c) =>
                     preferences.categories.includes(c.value)
                   ).map((cat) => (
@@ -413,21 +564,37 @@ export default function SmartNewsHomePage() {
             {/* Articles Grid */}
             {visibleArticles.length > 0 ? (
               <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {visibleArticles.map((article) => {
+                {visibleArticles.map((article, idx) => {
                   const pill =
                     CATEGORY_STYLES[article.category] ?? CATEGORY_STYLES.National;
+                  const watchlistMatch = watchlist.findMatch(article);
+                  const clipped = scrapbook.isClipped(article.id);
+                  const isFocused = focusedIndex === idx;
                   return (
                     <article
                       key={article.id}
-                      className="flex flex-col justify-between rounded-xl border border-[var(--ink-border)] bg-[var(--paper-surface)] p-4 transition-all hover:border-[var(--accent-press)]/50 hover:shadow-md"
+                      data-sn-card-idx={idx}
+                      className={`flex flex-col justify-between rounded-xl border bg-[var(--paper-surface)] p-4 transition-all hover:border-[var(--accent-press)]/50 hover:shadow-md ${
+                        isFocused
+                          ? "border-[var(--accent-press)] ring-2 ring-[var(--accent-press)]/25"
+                          : "border-[var(--ink-border)]"
+                      }`}
                     >
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span
-                            className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${pill}`}
-                          >
-                            {article.category}
-                          </span>
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span
+                              className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${pill}`}
+                            >
+                              {article.category}
+                            </span>
+                            {watchlistMatch && (
+                              <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200">
+                                <Star className="h-2.5 w-2.5 fill-current" />
+                                Watchlist: {watchlistMatch}
+                              </span>
+                            )}
+                          </div>
                           <span className="text-[11px] font-medium text-[var(--ink-secondary)]">
                             {article.language} · p.{article.pageNumber}
                           </span>
@@ -457,6 +624,19 @@ export default function SmartNewsHomePage() {
                           {article.paperName}
                         </Link>
                         <div className="flex shrink-0 items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => handleClipArticle(article)}
+                            aria-label={clipped ? "Remove from scrapbook" : "Clip to scrapbook"}
+                            className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-semibold transition-colors ${
+                              clipped
+                                ? "border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-200"
+                                : "border-[var(--ink-border)] bg-[var(--paper-bg)] text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)]"
+                            }`}
+                          >
+                            <Scissors className="h-3 w-3" />
+                            {clipped ? "Clipped" : "Clip"}
+                          </button>
                           {emailEnabled && (
                             <button
                               type="button"
@@ -485,7 +665,7 @@ export default function SmartNewsHomePage() {
                           )}
                           <button
                             type="button"
-                            onClick={() => setActiveArticle(article)}
+                            onClick={() => handleOpenArticle(article, idx)}
                             className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--ink-border)] bg-[var(--paper-bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)]"
                           >
                             <BookOpen className="h-3 w-3" />
@@ -576,6 +756,14 @@ export default function SmartNewsHomePage() {
                 {activeArticle.effectiveDpi ? ` · ${activeArticle.effectiveDpi} DPI OCR` : ""}
               </span>
               <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleClipArticle(activeArticle)}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--ink-border)] bg-[var(--paper-surface)] px-3 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--paper-bg)]"
+                >
+                  <Scissors className="h-3 w-3 text-[var(--accent-vermilion)]" />
+                  {scrapbook.isClipped(activeArticle.id) ? "Clipped" : "Clip"}
+                </button>
                 {emailEnabled && (
                   <button
                     type="button"
@@ -604,6 +792,75 @@ export default function SmartNewsHomePage() {
                   Open Original ePaper
                 </Link>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Local Scrapbook Drawer (100% browser-only) */}
+      <LocalScrapbook
+        open={scrapbookOpen}
+        onClose={() => setScrapbookOpen(false)}
+        cuttings={scrapbook.cuttings}
+        onUpdate={scrapbook.updateCutting}
+        onRemove={scrapbook.removeCutting}
+      />
+
+      {/* Keyword Watchlist Modal */}
+      <KeywordWatchlist
+        open={watchlistOpen}
+        onClose={() => setWatchlistOpen(false)}
+        keywords={watchlist.keywords}
+        onSave={watchlist.saveKeywords}
+      />
+
+      {/* Keyboard Shortcuts Cheat-Sheet Modal */}
+      {shortcutsHelpOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Keyboard Shortcuts"
+          onClick={() => setShortcutsHelpOpen(false)}
+        >
+          <div
+            className="w-full max-w-sm rounded-2xl border border-[var(--ink-border)] bg-[var(--paper-surface)] p-5 shadow-2xl space-y-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Keyboard className="h-4 w-4 text-[var(--accent-press)]" />
+                <h2 className="font-editorial text-base font-bold text-[var(--ink-primary)]">
+                  Keyboard Shortcuts
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShortcutsHelpOpen(false)}
+                aria-label="Close shortcuts help"
+                className="rounded-lg border border-[var(--ink-border)] p-1 text-[var(--ink-secondary)] hover:bg-[var(--paper-subtle)]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="space-y-2 text-xs">
+              {[
+                { key: "J / K", desc: "Next / previous story card" },
+                { key: "S", desc: "Clip focused story to Scrapbook" },
+                { key: "E", desc: "Send focused story via Email" },
+                { key: "W", desc: "Share focused story via WhatsApp" },
+                { key: "Esc", desc: "Close open drawer or modal" },
+                { key: "?", desc: "Toggle this shortcuts guide" },
+              ].map((item) => (
+                <div
+                  key={item.key}
+                  className="flex items-center justify-between rounded-lg border border-[var(--ink-border)] bg-[var(--paper-bg)] px-3 py-2"
+                >
+                  <span className="text-[var(--ink-secondary)]">{item.desc}</span>
+                  <kbd className="rounded border border-[var(--ink-border)] bg-[var(--paper-surface)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--ink-primary)]">
+                    {item.key}
+                  </kbd>
+                </div>
+              ))}
             </div>
           </div>
         </div>
