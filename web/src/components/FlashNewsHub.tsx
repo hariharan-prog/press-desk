@@ -1,18 +1,24 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import {
   AlertTriangle,
+  Bookmark,
   BookOpen,
+  Check,
   Clock,
+  Copy,
+  ExternalLink,
+  Layers,
   Loader2,
-  Newspaper,
   Pause,
   Play,
   Radio,
   RefreshCw,
   Search,
+  Sparkles,
+  Volume2,
+  VolumeX,
   X,
 } from "lucide-react";
 import type { LiveOnlineNewsItem } from "@/app/api/online-news/live/route";
@@ -21,10 +27,12 @@ import { formatRelativeTime } from "@/lib/data";
 import type { NewsCategory } from "@/types/epaper";
 
 interface LiveFeedPayload {
-  source: "supabase" | "fallback";
+  source: "live-rss";
+  cached?: boolean;
   fetchedAt: string;
   latestDate: string | null;
   total: number;
+  sourcesCount?: number;
   breakingHeadlines: Array<{
     id: string;
     headline: string;
@@ -44,6 +52,7 @@ interface FlashNewsHubProps {
 }
 
 const POLL_INTERVAL_MS = 60_000;
+const BOOKMARKS_KEY = "pressdesk_flash_bookmarks";
 
 const CATEGORY_STYLES: Record<string, string> = {
   Politics: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-900",
@@ -72,7 +81,44 @@ export function FlashNewsHub({
   const [refreshing, setRefreshing] = useState(false);
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [breakingOnly, setBreakingOnly] = useState(false);
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [bookmarks, setBookmarks] = useState<string[]>([]);
   const [activeArticle, setActiveArticle] = useState<LiveOnlineNewsItem | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(BOOKMARKS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as unknown;
+        if (Array.isArray(parsed)) {
+          setBookmarks(parsed.filter((v): v is string => typeof v === "string"));
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  const stopSpeech = useCallback(() => {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    setIsSpeaking(false);
+  }, []);
+
+  const toggleBookmark = useCallback((id: string) => {
+    setBookmarks((prev) => {
+      const next = prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id];
+      try {
+        localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  }, []);
 
   const fetchLive = useCallback(async (isManual = false) => {
     if (isManual) setRefreshing(true);
@@ -102,13 +148,45 @@ export function FlashNewsHub({
   }, [autoRefresh, fetchLive]);
 
   useEffect(() => {
-    if (!activeArticle) return;
+    if (!activeArticle) {
+      stopSpeech();
+      return;
+    }
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setActiveArticle(null);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeArticle]);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [activeArticle, stopSpeech]);
+
+  const handleCopySummary = async (article: LiveOnlineNewsItem) => {
+    const text = `${article.headline}\n\n${article.summary}\n— ${article.sourceName}${article.sourceUrl ? `\n${article.sourceUrl}` : ""}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(article.id);
+      window.setTimeout(() => setCopiedId((prev) => (prev === article.id ? null : prev)), 2000);
+    } catch {
+      // Ignore clipboard errors
+    }
+  };
+
+  const handleToggleSpeech = (article: LiveOnlineNewsItem) => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (isSpeaking) {
+      stopSpeech();
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(`${article.headline}. ${article.summary}`);
+    utterance.lang = "en-IN";
+    utterance.rate = 1.0;
+    utterance.onend = () => setIsSpeaking(false);
+    utterance.onerror = () => setIsSpeaking(false);
+    setIsSpeaking(true);
+    window.speechSynthesis.speak(utterance);
+  };
 
   const filteredArticles = useMemo(() => {
     const items = payload?.articles ?? [];
@@ -116,8 +194,13 @@ export function FlashNewsHub({
     const normCat = category === "Tech" ? "Technology" : category;
 
     return items.filter((article) => {
-      if (languageFilter === "Favorites" && !favorites.includes(article.sourceSlug)) {
+      if (savedOnly && !bookmarks.includes(article.id)) {
         return false;
+      }
+      if (languageFilter === "Favorites" && favorites.length > 0) {
+        const lowerFavs = favorites.map((f) => f.replace(/-/g, " ").toLowerCase());
+        const srcLower = article.sourceName.toLowerCase();
+        if (!lowerFavs.some((f) => srcLower.includes(f))) return false;
       }
       if (
         languageFilter !== "All" &&
@@ -136,12 +219,17 @@ export function FlashNewsHub({
         return false;
       }
       if (normQuery) {
-        const hay = `${article.headline} ${article.summary} ${article.fullText} ${article.originalHeadline} ${article.sourceName} ${article.language} ${article.category}`.toLowerCase();
+        const hay = `${article.headline} ${article.summary} ${article.fullText} ${article.sourceName} ${article.coveredBy.join(" ")} ${article.language} ${article.category}`.toLowerCase();
         if (!hay.includes(normQuery)) return false;
       }
       return true;
     });
-  }, [payload, languageFilter, category, selectedDate, debouncedQuery, favorites, breakingOnly]);
+  }, [payload, languageFilter, category, selectedDate, debouncedQuery, favorites, breakingOnly, savedOnly, bookmarks]);
+
+  const topBrief = useMemo(
+    () => (payload?.articles ?? []).slice(0, 5),
+    [payload]
+  );
 
   const breakingCount = useMemo(
     () => (payload?.articles ?? []).filter((a) => a.isBreaking).length,
@@ -157,7 +245,7 @@ export function FlashNewsHub({
     return (
       <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[var(--ink-border)] bg-[var(--paper-surface)] py-20 text-sm text-[var(--ink-secondary)]">
         <Loader2 className="h-6 w-6 animate-spin text-[var(--accent-press)]" />
-        <span>Loading live Flash News feed…</span>
+        <span>Fetching live online news streams…</span>
       </div>
     );
   }
@@ -170,10 +258,10 @@ export function FlashNewsHub({
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-600 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
               <Radio className="h-3 w-3 animate-pulse" />
-              Flash News Live
+              Live Online News
             </span>
             <span className="text-xs text-[var(--ink-secondary)]">
-              {payload?.source === "supabase" ? "Live Supabase Feed" : "Preview Feed"}
+              {payload?.sourcesCount ? `${payload.sourcesCount} active sources` : "Direct RSS streams"}
               {payload?.fetchedAt ? ` · Updated ${formatRelativeTime(payload.fetchedAt)}` : ""}
             </span>
             {debouncedQuery.trim() && (
@@ -196,6 +284,19 @@ export function FlashNewsHub({
             >
               <AlertTriangle className="h-3.5 w-3.5" />
               Breaking ({breakingCount})
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setSavedOnly((v) => !v)}
+              className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
+                savedOnly
+                  ? "border-[var(--accent-press)] bg-[var(--accent-press)] text-white"
+                  : "border-[var(--ink-border)] bg-[var(--paper-bg)] text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)]"
+              }`}
+            >
+              <Bookmark className="h-3.5 w-3.5" />
+              Saved ({bookmarks.length})
             </button>
 
             <button
@@ -252,6 +353,42 @@ export function FlashNewsHub({
         )}
       </section>
 
+      {/* 60-Second Top Brief Strip */}
+      {topBrief.length > 0 && !debouncedQuery.trim() && !savedOnly && (
+        <section
+          aria-label="60-Second Top Brief"
+          className="rounded-2xl border border-[var(--ink-border)] bg-[var(--paper-surface)] p-4 shadow-xs"
+        >
+          <div className="mb-3 flex items-center gap-2">
+            <Sparkles className="h-4 w-4 text-[var(--accent-vermilion)]" />
+            <h2 className="font-editorial text-sm font-bold text-[var(--ink-primary)]">
+              60-Second Top Brief
+            </h2>
+            <span className="text-[11px] text-[var(--ink-secondary)]">
+              Top clustered stories right now
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+            {topBrief.map((story, idx) => (
+              <button
+                key={story.id}
+                type="button"
+                onClick={() => setActiveArticle(story)}
+                className="flex flex-col items-start rounded-xl border border-[var(--ink-border)] bg-[var(--paper-bg)] p-3 text-left transition-colors hover:border-[var(--accent-press)]/60 hover:bg-[var(--paper-subtle)]"
+              >
+                <div className="flex w-full items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-[var(--ink-secondary)]">
+                  <span>0{idx + 1} · {story.category}</span>
+                  {story.isBreaking && <span className="text-rose-600">LIVE</span>}
+                </div>
+                <span className="mt-1.5 line-clamp-2 text-xs font-semibold leading-snug text-[var(--ink-primary)]">
+                  {story.headline}
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Articles Grid */}
       {filteredArticles.length > 0 ? (
         <section
@@ -261,6 +398,8 @@ export function FlashNewsHub({
           {filteredArticles.map((article) => {
             const pillStyle =
               CATEGORY_STYLES[article.category] ?? CATEGORY_STYLES.National;
+            const isSaved = bookmarks.includes(article.id);
+            const clusterCount = article.coveredBy?.length ?? 1;
             return (
               <article
                 key={article.id}
@@ -280,14 +419,34 @@ export function FlashNewsHub({
                       >
                         {article.category}
                       </span>
-                      <span className="text-[11px] font-medium text-[var(--ink-secondary)]">
-                        {article.language}
-                      </span>
+                      {clusterCount > 1 && (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700 dark:border-indigo-900 dark:bg-indigo-950/50 dark:text-indigo-300">
+                          <Layers className="h-2.5 w-2.5" />
+                          {clusterCount} sources
+                        </span>
+                      )}
                     </div>
-                    <span className="inline-flex items-center gap-1 text-[11px] text-[var(--ink-secondary)]">
-                      <Clock className="h-3 w-3" />
-                      {article.readTimeMinutes}m
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1 text-[11px] text-[var(--ink-secondary)]">
+                        <Clock className="h-3 w-3" />
+                        {article.readTimeMinutes}m
+                      </span>
+                      <button
+                        type="button"
+                        aria-label={isSaved ? "Remove bookmark" : "Save story"}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleBookmark(article.id);
+                        }}
+                        className={`rounded p-1 transition-colors hover:bg-[var(--paper-subtle)] ${
+                          isSaved
+                            ? "text-[var(--accent-press)]"
+                            : "text-[var(--ink-secondary)]/70"
+                        }`}
+                      >
+                        <Bookmark className={`h-3.5 w-3.5 ${isSaved ? "fill-current" : ""}`} />
+                      </button>
+                    </div>
                   </div>
 
                   <h3 className="mt-3 font-editorial text-base font-bold leading-snug text-[var(--ink-primary)] group-hover:text-[var(--accent-press)]">
@@ -300,12 +459,15 @@ export function FlashNewsHub({
                 </div>
 
                 <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--ink-border)] pt-3 text-xs">
-                  <span className="truncate font-medium text-[var(--ink-primary)]">
-                    {article.sourceName}
+                  <span className="truncate text-[var(--ink-secondary)]">
+                    <span className="font-medium text-[var(--ink-primary)]">
+                      {article.sourceName}
+                    </span>{" "}
+                    · {formatRelativeTime(article.publishedAt)}
                   </span>
                   <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[var(--accent-press)]">
                     <BookOpen className="h-3.5 w-3.5" />
-                    Read full
+                    Read
                   </span>
                 </div>
               </article>
@@ -316,10 +478,12 @@ export function FlashNewsHub({
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--ink-border)] bg-[var(--paper-surface)] py-16 text-center px-4">
           <Radio className="h-10 w-10 text-[var(--ink-secondary)]/60" />
           <h2 className="mt-3 font-editorial text-lg font-bold text-[var(--ink-primary)]">
-            No live stories match this search
+            No live stories match this filter
           </h2>
           <p className="mt-1 text-sm text-[var(--ink-secondary)]">
-            {debouncedQuery.trim()
+            {savedOnly && bookmarks.length === 0
+              ? "Click the bookmark icon on any story card to save it here."
+              : debouncedQuery.trim()
               ? `No stories found for "${debouncedQuery.trim()}" with the current filters.`
               : "Try turning off Breaking Only or switching categories/languages."}
           </p>
@@ -327,6 +491,7 @@ export function FlashNewsHub({
             type="button"
             onClick={() => {
               setBreakingOnly(false);
+              setSavedOnly(false);
               onResetFilters();
             }}
             className="mt-4 rounded-lg bg-[#14202e] px-4 py-2 text-xs font-semibold text-[#f6f3ed] hover:bg-[#1e3a5f] dark:bg-[#5b93d6] dark:text-[#0f141b]"
@@ -364,7 +529,7 @@ export function FlashNewsHub({
                   {activeArticle.category}
                 </span>
                 <span className="text-xs text-[var(--ink-secondary)]">
-                  {activeArticle.language} · {activeArticle.editionDate}
+                  {activeArticle.language} · {formatRelativeTime(activeArticle.publishedAt)}
                 </span>
               </div>
               <button
@@ -381,12 +546,21 @@ export function FlashNewsHub({
               {activeArticle.headline}
             </h2>
 
-            {activeArticle.originalHeadline &&
-              activeArticle.originalHeadline !== activeArticle.headline && (
-                <p className="mt-2 text-xs italic text-[var(--ink-secondary)]">
-                  Original headline: {activeArticle.originalHeadline}
-                </p>
-              )}
+            {activeArticle.coveredBy.length > 1 && (
+              <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-semibold text-[var(--ink-secondary)]">
+                  Covered by:
+                </span>
+                {activeArticle.coveredBy.map((src) => (
+                  <span
+                    key={src}
+                    className="rounded-full border border-[var(--ink-border)] bg-[var(--paper-bg)] px-2 py-0.5 text-[10px] font-medium text-[var(--ink-primary)]"
+                  >
+                    {src}
+                  </span>
+                ))}
+              </div>
+            )}
 
             <div className="mt-4 rounded-xl border border-[var(--ink-border)] bg-[var(--paper-bg)] p-4 text-sm leading-relaxed text-[var(--ink-primary)]">
               <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-[var(--ink-secondary)]">
@@ -395,18 +569,75 @@ export function FlashNewsHub({
               {activeArticle.summary}
             </div>
 
-            <div className="mt-4 whitespace-pre-line text-sm leading-7 text-[var(--ink-primary)]/90">
-              {activeArticle.fullText}
+            {activeArticle.fullText && activeArticle.fullText !== activeArticle.summary && (
+              <div className="mt-4 whitespace-pre-line text-sm leading-7 text-[var(--ink-primary)]/90">
+                {activeArticle.fullText}
+              </div>
+            )}
+
+            {/* Reader Utilities: Listen, Copy, Bookmark, Original Link */}
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => handleToggleSpeech(activeArticle)}
+                className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors ${
+                  isSpeaking
+                    ? "border-[var(--accent-press)] bg-[var(--accent-press)] text-white"
+                    : "border-[var(--ink-border)] bg-[var(--paper-bg)] text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)]"
+                }`}
+              >
+                {isSpeaking ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+                {isSpeaking ? "Stop" : "Listen"}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => void handleCopySummary(activeArticle)}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--ink-border)] bg-[var(--paper-bg)] px-3 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)]"
+              >
+                {copiedId === activeArticle.id ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-emerald-600" />
+                    Copied!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" />
+                    Copy summary
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => toggleBookmark(activeArticle.id)}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--ink-border)] bg-[var(--paper-bg)] px-3 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--paper-subtle)]"
+              >
+                <Bookmark
+                  className={`h-3.5 w-3.5 ${
+                    bookmarks.includes(activeArticle.id) ? "fill-current text-[var(--accent-press)]" : ""
+                  }`}
+                />
+                {bookmarks.includes(activeArticle.id) ? "Saved" : "Save"}
+              </button>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--ink-border)] pt-4">
-              <Link
-                href={`/paper/${activeArticle.sourceSlug}?tab=online`}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-press)] hover:underline"
-              >
-                <Newspaper className="h-3.5 w-3.5" />
-                Open {activeArticle.sourceName}
-              </Link>
+              {activeArticle.sourceUrl ? (
+                <a
+                  href={activeArticle.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-press)] hover:underline"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  Read full on {activeArticle.sourceName}
+                </a>
+              ) : (
+                <span className="text-xs text-[var(--ink-secondary)]">
+                  Source: {activeArticle.sourceName}
+                </span>
+              )}
               <button
                 type="button"
                 onClick={() => setActiveArticle(null)}
