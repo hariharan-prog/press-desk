@@ -171,6 +171,33 @@ function buildPreviewFeed(): SmartNewsFeedResponse {
   };
 }
 
+function interleaveByPaper(articles: SmartNewsArticle[]): SmartNewsArticle[] {
+  const buckets = new Map<string, SmartNewsArticle[]>();
+  for (const article of articles) {
+    const existing = buckets.get(article.paperSlug);
+    if (existing) {
+      existing.push(article);
+    } else {
+      buckets.set(article.paperSlug, [article]);
+    }
+  }
+  const lists = Array.from(buckets.values());
+  const mixed: SmartNewsArticle[] = [];
+  let round = 0;
+  let added = true;
+  while (added) {
+    added = false;
+    for (const list of lists) {
+      if (round < list.length) {
+        mixed.push(list[round]);
+        added = true;
+      }
+    }
+    round++;
+  }
+  return mixed;
+}
+
 /**
  * Primary production query: reads pre-processed, pre-translated, pre-categorized
  * articles from Supabase public.articles (joined with public.epapers) using the
@@ -184,19 +211,18 @@ async function loadFromArticlesTable(
   if (!supabaseUrl || !supabaseKey) return null;
 
   try {
-    const params = new URLSearchParams();
+    const baseParams = new URLSearchParams();
     const joinSelect = filters?.state || filters?.userPreferences?.preferred_states?.length
       ? "epapers!inner(id,name,language,region_state)"
       : "epapers(id,name,language,region_state)";
-    params.set(
+    baseParams.set(
       "select",
       `id,epaper_id,published_date,original_language,original_headline,original_content,english_headline,english_summary,english_content,category,page_number,created_at,${joinSelect}`
     );
-    params.set("order", "published_date.desc,created_at.desc");
-    params.set("limit", String(Math.min(500, Math.max(1, filters?.limit ?? 300))));
+    baseParams.set("order", "published_date.desc,created_at.desc");
 
     if (filters?.date && /^\d{4}-\d{2}-\d{2}$/.test(filters.date)) {
-      params.set("published_date", `eq.${filters.date}`);
+      baseParams.set("published_date", `eq.${filters.date}`);
     }
 
     const categories =
@@ -208,7 +234,7 @@ async function loadFromArticlesTable(
         ? filters.preferences.categories
         : [];
     if (categories.length > 0) {
-      params.set("category", `in.${encodeInList(categories)}`);
+      baseParams.set("category", `in.${encodeInList(categories)}`);
     }
 
     const languages =
@@ -220,7 +246,7 @@ async function loadFromArticlesTable(
         ? filters.preferences.preferredLanguages
         : [];
     if (languages.length > 0) {
-      params.set("original_language", `in.${encodeInList(languages)}`);
+      baseParams.set("original_language", `in.${encodeInList(languages)}`);
     }
 
     const states =
@@ -230,21 +256,36 @@ async function loadFromArticlesTable(
         ? filters.userPreferences.preferred_states
         : [];
     if (states.length > 0) {
-      params.set("epapers.region_state", `in.${encodeInList(states)}`);
+      baseParams.set("epapers.region_state", `in.${encodeInList(states)}`);
     }
 
-    const endpoint = `${supabaseUrl}/rest/v1/articles?${params.toString()}`;
-    const res = await fetch(endpoint, {
-      headers: {
-        apikey: supabaseKey,
-        Authorization: `Bearer ${supabaseKey}`,
-      },
-      cache: "no-store",
-    });
-    if (!res.ok) return null;
+    // Paginate past PostgREST's 1,000-row cap so ALL ~51 papers are loaded
+    const maxTotal = Math.min(2500, Math.max(1, filters?.limit ?? 2500));
+    const pageSize = Math.min(1000, maxTotal);
+    const rows: JoinedArticleRow[] = [];
 
-    const rows = (await res.json()) as JoinedArticleRow[];
-    if (!Array.isArray(rows) || rows.length === 0) return null;
+    for (let offset = 0; offset < maxTotal; offset += pageSize) {
+      const params = new URLSearchParams(baseParams);
+      params.set("limit", String(Math.min(pageSize, maxTotal - offset)));
+      params.set("offset", String(offset));
+
+      const endpoint = `${supabaseUrl}/rest/v1/articles?${params.toString()}`;
+      const res = await fetch(endpoint, {
+        headers: {
+          apikey: supabaseKey,
+          Authorization: `Bearer ${supabaseKey}`,
+        },
+        cache: "no-store",
+      });
+      if (!res.ok) break;
+
+      const chunk = (await res.json()) as JoinedArticleRow[];
+      if (!Array.isArray(chunk) || chunk.length === 0) break;
+      rows.push(...chunk);
+      if (chunk.length < pageSize) break;
+    }
+
+    if (rows.length === 0) return null;
 
     let articles: SmartNewsArticle[] = rows.map((row) => ({
       id: row.id,
@@ -258,8 +299,8 @@ async function loadFromArticlesTable(
       fullTextEn: row.english_content,
       originalHeadline: row.original_headline,
       category: mapCategory(row.category),
-      engine: "pipeline-tesseract",
-      effectiveDpi: 250,
+      engine: "gemini-vision",
+      effectiveDpi: 160,
       extractedAt: row.created_at,
       regionState: row.epapers?.region_state,
     }));
@@ -273,9 +314,12 @@ async function loadFromArticlesTable(
       });
     }
 
+    // Round-robin interleave across all newspapers so every paper appears evenly
+    articles = interleaveByPaper(articles);
+
     return {
       source: "supabase",
-      generatedAt: articles[0]?.extractedAt ?? new Date().toISOString(),
+      generatedAt: rows[0]?.created_at ?? new Date().toISOString(),
       totalPapers: new Set(articles.map((a) => a.paperSlug)).size,
       totalArticles: articles.length,
       pipeline: {
