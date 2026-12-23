@@ -1,4 +1,4 @@
-export type ViewMode = "epaper" | "online";
+export type ViewMode = "epaper" | "online" | "pulse";
 
 export type Language =
   | "English"

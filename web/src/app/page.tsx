@@ -5,6 +5,7 @@ import Link from "next/link";
 import { FileCheck2, Lock, LogIn, Newspaper, Search, Sparkles, UserPlus } from "lucide-react";
 import { CategoryBar } from "@/components/CategoryBar";
 import { FlashNewsHub } from "@/components/FlashNewsHub";
+import { IndiaPulseView } from "@/components/india-pulse/IndiaPulseView";
 import {
   LanguageSidebar,
   type LanguageFilter,
@@ -293,7 +294,9 @@ export default function NewsstandDashboardPage() {
             </section>
 
             {/* Primary Content Area */}
-            {mode === "epaper" ? (
+            {mode === "pulse" ? (
+              <IndiaPulseView />
+            ) : mode === "epaper" ? (
               filteredPapers.length > 0 ? (
                 <section
                   aria-label="Newspaper editions"
