@@ -297,48 +297,6 @@ export function Navbar({
           )}
         </div>
       </div>
-
-      {/* Mobile Mode Bar */}
-      <div className="flex items-center justify-between gap-2 border-t border-[var(--ink-border)] px-4 py-2 md:hidden">
-        <div className="grid flex-1 grid-cols-3 rounded-lg border border-[var(--ink-border)] bg-[var(--paper-subtle)] p-0.5">
-          <button
-            type="button"
-            onClick={() => onModeChange("epaper")}
-            className={`inline-flex items-center justify-center gap-1 rounded-md py-1.5 text-xs font-semibold ${
-              mode === "epaper"
-                ? "bg-[var(--paper-surface)] text-[var(--ink-primary)] shadow-sm"
-                : "text-[var(--ink-secondary)]"
-            }`}
-          >
-            <Newspaper className="h-3.5 w-3.5" />
-            ePaper
-          </button>
-          <button
-            type="button"
-            onClick={() => onModeChange("online")}
-            className={`inline-flex items-center justify-center gap-1 rounded-md py-1.5 text-xs font-semibold ${
-              mode === "online"
-                ? "bg-[var(--paper-surface)] text-[var(--ink-primary)] shadow-sm"
-                : "text-[var(--ink-secondary)]"
-            }`}
-          >
-            <Rss className="h-3.5 w-3.5" />
-            Online
-          </button>
-          <button
-            type="button"
-            onClick={() => onModeChange("pulse")}
-            className={`inline-flex items-center justify-center gap-1 rounded-md py-1.5 text-xs font-semibold ${
-              mode === "pulse"
-                ? "bg-[var(--paper-surface)] text-[var(--ink-primary)] shadow-sm"
-                : "text-[var(--ink-secondary)]"
-            }`}
-          >
-            <Activity className="h-3.5 w-3.5" />
-            Pulse
-          </button>
-        </div>
-      </div>
     </header>
   );
 }

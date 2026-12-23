@@ -217,7 +217,7 @@ export default function NewsstandDashboardPage() {
           <CategoryBar
             selected={category}
             onSelect={setCategory}
-            stickyOffsetClass="top-[109px] md:top-[61px]"
+            stickyOffsetClass="top-[61px]"
           />
 
           <div className="p-4 lg:p-6 space-y-6">
