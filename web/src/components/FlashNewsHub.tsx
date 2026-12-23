@@ -10,7 +10,6 @@ import {
   Copy,
   ExternalLink,
   Layers,
-  Loader2,
   Pause,
   Play,
   Radio,
@@ -22,7 +21,9 @@ import {
   X,
 } from "lucide-react";
 import type { LiveOnlineNewsItem } from "@/app/api/online-news/live/route";
+import { FeaturedStoryCard } from "@/components/FeaturedStoryCard";
 import type { LanguageFilter } from "@/components/LanguageSidebar";
+import { ArticleGridSkeleton, HeroGridSkeleton } from "@/components/NewsSkeletons";
 import { formatRelativeTime } from "@/lib/data";
 import type { NewsCategory } from "@/types/epaper";
 
@@ -243,9 +244,9 @@ export function FlashNewsHub({
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[var(--ink-border)] bg-[var(--paper-surface)] py-20 text-sm text-[var(--ink-secondary)]">
-        <Loader2 className="h-6 w-6 animate-spin text-[var(--accent-press)]" />
-        <span>Fetching live online news streams…</span>
+      <div className="space-y-5">
+        <HeroGridSkeleton />
+        <ArticleGridSkeleton count={6} />
       </div>
     );
   }
@@ -389,13 +390,61 @@ export function FlashNewsHub({
         </section>
       )}
 
-      {/* Articles Grid */}
+      {/* Articles Grid (Top 2 promoted as Featured Hero Cards) */}
       {filteredArticles.length > 0 ? (
-        <section
-          aria-label="Live Flash News feed"
-          className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
-        >
-          {filteredArticles.map((article) => {
+        <div className="space-y-5">
+          <section
+            aria-label="Featured live stories"
+            className="grid grid-cols-1 gap-4 md:grid-cols-2"
+          >
+            {filteredArticles.slice(0, 2).map((article) => {
+              const isSaved = bookmarks.includes(article.id);
+              const clusterCount = article.coveredBy?.length ?? 1;
+              return (
+                <FeaturedStoryCard
+                  key={article.id}
+                  headline={article.headline}
+                  summary={article.summary}
+                  category={article.category}
+                  sourceName={article.sourceName}
+                  language={article.language}
+                  metaLabel={formatRelativeTime(article.publishedAt)}
+                  eyebrowBadge={
+                    <>
+                      {article.isBreaking && (
+                        <span className="inline-flex items-center rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                          Breaking
+                        </span>
+                      )}
+                      {clusterCount > 1 && (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700 dark:border-indigo-900 dark:bg-indigo-950/50 dark:text-indigo-300">
+                          <Layers className="h-2.5 w-2.5" />
+                          {clusterCount} sources
+                        </span>
+                      )}
+                    </>
+                  }
+                  onRead={() => setActiveArticle(article)}
+                  onClip={() => toggleBookmark(article.id)}
+                  isClipped={isSaved}
+                  clipMode="bookmark"
+                  onWhatsApp={() => {
+                    const shareText = encodeURIComponent(
+                      `${article.headline}\n${article.summary}\n— ${article.sourceName}${article.sourceUrl ? `\n${article.sourceUrl}` : ""}`
+                    );
+                    window.open(`https://wa.me/?text=${shareText}`, "_blank", "noopener,noreferrer");
+                  }}
+                />
+              );
+            })}
+          </section>
+
+          {filteredArticles.length > 2 && (
+            <section
+              aria-label="Live Flash News feed"
+              className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
+            >
+              {filteredArticles.slice(2).map((article) => {
             const pillStyle =
               CATEGORY_STYLES[article.category] ?? CATEGORY_STYLES.National;
             const isSaved = bookmarks.includes(article.id);
@@ -473,7 +522,9 @@ export function FlashNewsHub({
               </article>
             );
           })}
-        </section>
+            </section>
+          )}
+        </div>
       ) : (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--ink-border)] bg-[var(--paper-surface)] py-16 text-center px-4">
           <Radio className="h-10 w-10 text-[var(--ink-secondary)]/60" />

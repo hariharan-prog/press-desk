@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Activity, Loader2, Lock, LogIn, RefreshCw, Sparkles } from "lucide-react";
+import { Activity, Lock, LogIn, RefreshCw, Sparkles } from "lucide-react";
 import { ClusterCompareModal } from "@/components/india-pulse/ClusterCompareModal";
 import { MorningAudioBrief } from "@/components/india-pulse/MorningAudioBrief";
 import { RegionalHeatmap } from "@/components/india-pulse/RegionalHeatmap";
 import { StoryClustersGrid } from "@/components/india-pulse/StoryClustersGrid";
+import { IndiaPulseSkeleton } from "@/components/NewsSkeletons";
 import {
   buildMorningBrief,
   buildRegionalHeatmap,
@@ -104,12 +105,7 @@ export function IndiaPulseView() {
   );
 
   if (loading) {
-    return (
-      <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[var(--ink-border)] bg-[var(--paper-surface)] py-20 text-sm text-[var(--ink-secondary)]">
-        <Loader2 className="h-6 w-6 animate-spin text-[var(--accent-press)]" />
-        <span>Computing India Pulse clusters &amp; regional heatmap…</span>
-      </div>
-    );
+    return <IndiaPulseSkeleton />;
   }
 
   if (requiresAuth) {

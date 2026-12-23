@@ -10,6 +10,7 @@ import {
   LanguageSidebar,
   type LanguageFilter,
 } from "@/components/LanguageSidebar";
+import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { Navbar } from "@/components/Navbar";
 import { NewspaperCard } from "@/components/NewspaperCard";
 import { ALL_LANGUAGES, MOCK_NEWSPAPERS } from "@/data/mockNews";
@@ -50,9 +51,14 @@ export default function NewsstandDashboardPage() {
   const [isDark, setIsDark] = useState(false);
   const [user, setUser] = useState<{ name: string; email: string } | null>(null);
 
-  // Sync theme state from DOM & check session
+  // Sync theme state from DOM, optional ?mode= query, & check session
   useEffect(() => {
     setIsDark(document.documentElement.classList.contains("dark"));
+    const params = new URLSearchParams(window.location.search);
+    const requestedMode = params.get("mode");
+    if (requestedMode === "online" || requestedMode === "pulse" || requestedMode === "epaper") {
+      setMode(requestedMode);
+    }
     try {
       const raw = localStorage.getItem(FAVORITES_STORAGE_KEY);
       if (raw) {
@@ -176,7 +182,7 @@ export default function NewsstandDashboardPage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--paper-bg)]">
+    <div className="min-h-screen flex flex-col bg-[var(--paper-bg)] pb-20 md:pb-0">
       <Navbar
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
@@ -373,6 +379,8 @@ export default function NewsstandDashboardPage() {
           </div>
         </main>
       </div>
+
+      <MobileBottomNav activeTab={mode} onModeSelect={setMode} />
     </div>
   );
 }

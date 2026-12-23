@@ -21,8 +21,11 @@ import {
   Sun,
   X,
 } from "lucide-react";
+import { FeaturedStoryCard } from "@/components/FeaturedStoryCard";
 import { KeywordWatchlist } from "@/components/KeywordWatchlist";
 import { LocalScrapbook } from "@/components/LocalScrapbook";
+import { MobileBottomNav } from "@/components/MobileBottomNav";
+import { ArticleGridSkeleton, HeroGridSkeleton } from "@/components/NewsSkeletons";
 import { ReadingStreakBar } from "@/components/ReadingStreakBar";
 import { useKeywordWatchlist } from "@/hooks/useKeywordWatchlist";
 import { useLocalScrapbook } from "@/hooks/useLocalScrapbook";
@@ -312,7 +315,7 @@ export default function SmartNewsHomePage() {
   });
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--paper-bg)]">
+    <div className="min-h-screen flex flex-col bg-[var(--paper-bg)] pb-20 md:pb-0">
       <header className="sticky top-0 z-30 border-b border-[var(--ink-border)] bg-[var(--paper-surface)]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-3 lg:px-6">
           <div className="flex items-center gap-3 min-w-0">
@@ -388,9 +391,9 @@ export default function SmartNewsHomePage() {
 
       <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 lg:px-6 space-y-6">
         {isLoading ? (
-          <div className="flex items-center justify-center gap-2.5 rounded-2xl border border-[var(--ink-border)] bg-[var(--paper-surface)] py-20 text-sm text-[var(--ink-secondary)]">
-            <Loader2 className="h-5 w-5 animate-spin text-[var(--accent-press)]" />
-            Loading your personalized Smart News feed…
+          <div className="space-y-5">
+            <HeroGridSkeleton />
+            <ArticleGridSkeleton count={6} />
           </div>
         ) : !preferences ? (
           <section className="mx-auto flex max-w-lg flex-col items-center rounded-2xl border border-[var(--ink-border)] bg-[var(--paper-surface)] px-6 py-12 text-center shadow-sm">
@@ -561,10 +564,71 @@ export default function SmartNewsHomePage() {
               </div>
             </section>
 
-            {/* Articles Grid */}
+            {/* Articles Grid (Top 2 promoted as Featured Hero Cards) */}
             {visibleArticles.length > 0 ? (
-              <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {visibleArticles.map((article, idx) => {
+              <div className="space-y-5">
+                <section
+                  aria-label="Featured Smart News stories"
+                  className="grid grid-cols-1 gap-4 md:grid-cols-2"
+                >
+                  {visibleArticles.slice(0, 2).map((article, idx) => {
+                    const watchlistMatch = watchlist.findMatch(article);
+                    const clipped = scrapbook.isClipped(article.id);
+                    const isFocused = focusedIndex === idx;
+                    return (
+                      <FeaturedStoryCard
+                        key={article.id}
+                        dataCardIndex={idx}
+                        isFocused={isFocused}
+                        headline={article.headlineEn}
+                        secondaryHeadline={
+                          article.originalHeadline &&
+                          article.originalHeadline !== article.headlineEn
+                            ? article.originalHeadline
+                            : undefined
+                        }
+                        summary={article.summaryEn}
+                        category={article.category}
+                        sourceName={article.paperName}
+                        language={article.language}
+                        metaLabel={`p.${article.pageNumber}`}
+                        eyebrowBadge={
+                          watchlistMatch ? (
+                            <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200">
+                              <Star className="h-2.5 w-2.5 fill-current" />
+                              Watchlist: {watchlistMatch}
+                            </span>
+                          ) : undefined
+                        }
+                        onRead={() => handleOpenArticle(article, idx)}
+                        onClip={() => handleClipArticle(article)}
+                        isClipped={clipped}
+                        onEmail={
+                          emailEnabled
+                            ? () => void handleSendSingleArticle(article)
+                            : undefined
+                        }
+                        isSendingEmail={sendingArticleId === article.id}
+                        isEmailSent={sentArticleIds.includes(article.id)}
+                        onWhatsApp={() => {
+                          const shareText = encodeURIComponent(
+                            `${article.headlineEn}\n${article.summaryEn}\n— ${article.paperName}`
+                          );
+                          window.open(
+                            `https://wa.me/?text=${shareText}`,
+                            "_blank",
+                            "noopener,noreferrer"
+                          );
+                        }}
+                      />
+                    );
+                  })}
+                </section>
+
+                {visibleArticles.length > 2 && (
+                  <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                    {visibleArticles.slice(2).map((article, offsetIdx) => {
+                      const idx = offsetIdx + 2;
                   const pill =
                     CATEGORY_STYLES[article.category] ?? CATEGORY_STYLES.National;
                   const watchlistMatch = watchlist.findMatch(article);
@@ -676,7 +740,9 @@ export default function SmartNewsHomePage() {
                     </article>
                   );
                 })}
-              </section>
+                  </section>
+                )}
+              </div>
             ) : (
               <div className="flex flex-col items-center rounded-2xl border border-dashed border-[var(--ink-border)] bg-[var(--paper-surface)] py-14 text-center px-4">
                 <Newspaper className="h-9 w-9 text-[var(--ink-secondary)]/60" />
@@ -865,6 +931,7 @@ export default function SmartNewsHomePage() {
           </div>
         </div>
       )}
+      <MobileBottomNav activeTab="smart-news" />
     </div>
   );
 }
